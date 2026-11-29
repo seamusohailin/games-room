@@ -24,7 +24,7 @@ window.GAMES = [
     blurb: "Five minutes of remembering. Every fact you know by heart sews a square of your quilt.",
     players: ["maggie", "maeve"],
     subject: "Maths",
-    source: "Times table fluency, 5 minutes every lesson day straight after Quick Burst. Adaptive spaced recall that remembers which facts each girl finds hardest. Maggie: all facts to 12 × 12, checking the 1s to 5s and 10s first. Maeve: the 2s, 10s and 5s to × 10, with a short tour of 'groups of' the first time (ahead of Maths 2B Lesson 49). Keep each girl on the same device: her record is kept on the device",
+    source: "Times table fluency, 5 minutes every lesson day straight after Quick Burst. Adaptive spaced recall that remembers which facts each girl finds hardest. Maggie: all facts to 12 × 12, checking the 1s to 5s and 10s first. Maeve: all facts to 12 × 12, starting with the 2s, 10s and 5s, with a short tour of 'groups of' the first time (ahead of Maths 2B Lesson 49). Keep each girl on the same device: her record is kept on the device. Grown-ups area: press and hold the title, then the PIN",
     added: "2026-11-29",
     colour: "#B5476B",
     href: "games/times-table-quilt/index.html"

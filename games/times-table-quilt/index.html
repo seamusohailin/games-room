@@ -109,11 +109,11 @@ if (G.testing && G.testing()) document.body.classList.add("testing");
 
 /* ---------- settings for each girl ---------- */
 var CFG = MAEVE ? {
-  name: "Maeve", tables: [2, 10, 5], top: 10, fast: 4, minQ: 12, maxQ: 30, startQ: 16,
-  learnCap: 4, newPerSession: 3, presumed: [], checksPerSession: 0
+  name: "Maeve", tables: [2, 10, 5, 1, 3, 4, 11, 9, 6, 8, 12, 7], top: 12, fast: 4, minQ: 12, maxQ: 30, startQ: 16,
+  learnCap: 4, newPerSession: 3, presumed: [], checksPerSession: 0, startWith: [2, 10, 5]
 } : {
   name: WHO === "maggie" ? "Maggie" : "you", tables: [1, 2, 10, 5, 11, 3, 4, 9, 6, 8, 12, 7], top: 12, fast: 3, minQ: 15, maxQ: 45, startQ: 24,
-  learnCap: 6, newPerSession: 3, presumed: [1, 2, 3, 4, 5, 10], checksPerSession: 10
+  learnCap: 6, newPerSession: 3, presumed: [1, 2, 3, 4, 5, 10], checksPerSession: 10, startWith: []
 };
 var TARGET_SECS = 285;   // aim for about five minutes
 var HARD_STOP = 420;     // never run past seven minutes
@@ -323,7 +323,7 @@ function home() {
   var met = allKeys().filter(function (k) { return lv(k) >= 1; }).length, secure = allKeys().filter(function (k) { return lv(k) >= SECURE; }).length;
   var practisedToday = S.log.length && S.log[S.log.length - 1].day === today();
   var kids = [
-    h("div", { class: "top" }, [h("h1", { text: "The Times Table Quilt" }), h("span", { class: "who", text: CFG.name === "you" ? "" : CFG.name + "’s quilt" })]),
+    h("div", { class: "top" }, [holdTitle(), h("span", { class: "who", text: CFG.name === "you" ? "" : CFG.name + "’s quilt" })]),
     h("div", { class: "card stack" }, [
       quilt(null), legend(),
       h("p", { class: "muted", style: "text-align:center", text: met === 0 ? "Each fact you know by heart sews a square. A fact and its turnaround share one." :
@@ -337,18 +337,22 @@ function home() {
     h("button", { class: "btn", type: "button", text: "Start today’s practice", onclick: function () { begin(false); } }),
     MAEVE ? h("button", { class: "btn ghost", type: "button", text: "Easier today", onclick: function () { begin(true); } }) : null
   ]));
-  kids.push(h("div", { class: "row" }, [h("button", { class: "link", type: "button", text: "For grown-ups", onclick: grownUps })]));
   kids.forEach(function (k) { app.appendChild(k); });
 }
 
 /* she chooses the next table once the current one has all been introduced */
+function startersLeft() {
+  return (CFG.startWith || []).filter(function (t) { return tables().indexOf(t) >= 0 && !familyAllIn(t); });
+}
 function nextTables() {
+  var st = startersLeft(); if (st.length) return st;
   return tables().filter(function (t) { return !familyAllIn(t) && !(CFG.presumed.length && CFG.presumed.indexOf(t) >= 0); });
 }
 function focusDone() { return !S.focus || familyAllIn(S.focus) || tables().indexOf(S.focus) < 0; }
 function choiceBlock() {
   var opts = nextTables();
   if (!opts.length || !focusDone()) return null;
+  if (startersLeft().length) { S.focus = opts[0]; save(); return null; }  // her starting tables come in order, without asking
   // the first time, start with the suggested table without asking
   if (!allKeys().some(function (k) { return !!rec(k) && !presumed(k); }) && !S.focus) { S.focus = opts[0]; save(); return null; }
   var suggested = opts[0];
@@ -433,8 +437,7 @@ function begin(easy) {
   if (!easy) {
     if (focusDone()) { var o = nextTables(); if (o.length) S.focus = o[0]; }
     var room = Math.max(0, Math.min(CFG.newPerSession, CFG.learnCap - learning.length));
-    var pool = S.focus ? familyKeys(S.focus) : [];
-    tables().forEach(function (tb) { if (tb !== S.focus && familyStarted(tb)) pool = pool.concat(familyKeys(tb)); });
+    var pool = newPool();
     pool.forEach(function (k) { if (fresh.length < room && !rec(k) && !presumed(k) && fresh.indexOf(k) < 0) fresh.push(k); });
   }
   // quick checks of tables she is expected to know already (Magnolia's first few days)
@@ -451,6 +454,11 @@ function begin(easy) {
   keys.forEach(function (k) { R.lvStart[k] = lv(k); });
   G.start(GAME); G.part(easy ? "Easier practice" : "Practice");
   next();
+}
+function newPool() {
+  var pool = S.focus ? familyKeys(S.focus) : [];
+  nextTables().forEach(function (t) { if (t !== S.focus) pool = pool.concat(familyKeys(t)); });
+  return pool;
 }
 function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 function notRecent(k) { return R.recent.slice(-2).indexOf(k) < 0; }
@@ -482,7 +490,7 @@ function choose() {
   if (R.checks.length) return { k: R.checks.shift(), check: true };
   // her first days, with too few facts to mix: bring in another new fact rather than cycle the same few
   if (!R.easy && R.fill.length < 4 && R.spare < 3 && Object.keys(R.asked).length >= 2 && R.i % 2 === 0) {
-    var pool = (S.focus ? familyKeys(S.focus) : []).concat(allKeys());
+    var pool = newPool();
     for (var i = 0; i < pool.length; i++) if (!rec(pool[i]) && !presumed(pool[i])) { R.spare++; return { k: pool[i], intro: true }; }
   }
   var f = pickFill(); if (f) return { k: f };
@@ -670,6 +678,56 @@ function end() {
 }
 function nice(k) { var p = parts(k); return p[1] + " × " + p[0]; }
 
+/* ---------- the way into the grown-ups area ----------
+   There is no visible link. A grown-up presses and holds the title for two seconds, then enters a 4-digit PIN.
+   The PIN is set the first time, is the same for both girls on this device, and only a hash of it is kept. */
+var PINKEY = "times-table-quilt-grownup-pin";
+function holdTitle() {
+  var t = h("h1", { text: "The Times Table Quilt", style: "-webkit-user-select:none;user-select:none;-webkit-touch-callout:none" }), timer = null;
+  function stop() { clearTimeout(timer); timer = null; }
+  t.addEventListener("pointerdown", function () { stop(); timer = setTimeout(function () { timer = null; gate(); }, 2000); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { t.addEventListener(ev, stop); });
+  t.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  return t;
+}
+function hashPin(pin, cb) {
+  var text = "ttq-grownup:" + pin;
+  try {
+    crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+      cb(Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""));
+    }, function () { cb(simpleHash(text)); });
+  } catch (e) { cb(simpleHash(text)); }
+}
+function simpleHash(t) { var x = 5381; for (var i = 0; i < t.length; i++) x = ((x * 33) ^ t.charCodeAt(i)) >>> 0; return "s" + x.toString(16); }
+function storedPin() { try { return localStorage.getItem(PINKEY); } catch (e) { return null; } }
+function gate(changing) {
+  keyHandler = null; clear();
+  var setting = changing || !storedPin(), first = null, typed = "", fails = 0;
+  var title = h("h2", { text: setting ? "Choose a grown-up PIN" : "Grown-up PIN" });
+  var note = h("p", { class: "muted", text: setting ? "Four digits. You’ll need it each time you open this area on this device." : "" });
+  var dots = h("div", { class: "q", "aria-label": "PIN" }, [h("span", { class: "ans", text: "" })]);
+  var fb = h("div", { class: "fb" });
+  function show() { dots.firstChild.textContent = "•".repeat(typed.length); }
+  var card = h("div", { class: "card stack" }, [title, note, dots, fb, numberPad(function (k) {
+    if (k === "del") { typed = typed.slice(0, -1); show(); return; }
+    if (k !== "go") { if (typed.length < 4) typed += k; show(); if (typed.length < 4) return; }
+    if (typed.length < 4) return;
+    var pin = typed; typed = ""; show();
+    if (setting) {
+      if (first === null) { first = pin; fb.className = "fb info"; fb.textContent = "Type it again to check."; return; }
+      if (pin !== first) { first = null; fb.className = "fb hmm"; fb.textContent = "Those didn’t match. Start again."; return; }
+      hashPin(pin, function (hv) { try { localStorage.setItem(PINKEY, hv); } catch (e) {} grownUps(); });
+      return;
+    }
+    hashPin(pin, function (hv) {
+      if (hv === storedPin()) { grownUps(); return; }
+      fails++; fb.className = "fb hmm"; fb.textContent = "That’s not it.";
+      if (fails >= 3) setTimeout(home, 900);
+    });
+  }), h("div", { class: "row" }, [h("button", { class: "btn ghost small", type: "button", text: "Back", onclick: home })])]);
+  app.appendChild(card);
+}
+
 /* ---------- for grown-ups ---------- */
 function grownUps() {
   keyHandler = null; clear();
@@ -753,6 +811,7 @@ function grownUps() {
   var confirmBox = h("div");
   card.appendChild(h("div", { class: "row" }, [
     h("button", { class: "btn ghost small", type: "button", text: "Show the first-time tour again", onclick: function () { S.tourDone = false; save(); home(); } }),
+    h("button", { class: "btn ghost small", type: "button", text: "Change the PIN", onclick: function () { gate(true); } }),
     h("button", { class: "btn ghost small", type: "button", text: "Clear her record", onclick: function () {
       confirmBox.textContent = "";
       confirmBox.appendChild(h("p", { class: "warn", text: "This clears every square on this device. It can’t be undone." }));
