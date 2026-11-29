@@ -19,6 +19,17 @@ window.PLAYERS = [
 
 window.GAMES = [
   {
+    id: "danube-concert-tour",
+    title: "The Danube Concert Tour",
+    blurb: "Join András’s orchestra on the Danube, from the Black Forest to the Black Sea, and solve the river of capitals.",
+    players: ["maggie"],
+    subject: "Geography",
+    source: "Exploring Europe (Pleasant Talk of Places), Lesson 4: The Heart of the Danube, Austria, Hungary, Serbia and Romania (ebook pp. 18 to 22; map p. 62). Opens with the whole DW Travel video Let's explore Europe along the Danube! (7 min 42 s) and the reading, then five short parts and a closing page with writing and the printed Map Work from memory. About 40 minutes in all (about 18 of play)",
+    added: "2026-11-29",
+    colour: "#2E6B4F",
+    href: "games/danube-concert-tour/index.html"
+  },
+  {
     id: "ashcombe-watch",
     title: "The Ashcombe Watch",
     blurb: "Thomas says the glasses leak and Cook blames the sun. Keep watch on your own glass of ice and find out where the water really goes.",
