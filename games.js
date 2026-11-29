@@ -19,6 +19,17 @@ window.PLAYERS = [
 
 window.GAMES = [
   {
+    id: "ashcombe-watch",
+    title: "The Ashcombe Watch",
+    blurb: "Thomas says the glasses leak and Cook blames the sun. Keep watch on your own glass of ice and find out where the water really goes.",
+    players: ["maggie"],
+    subject: "Science",
+    source: "Science Strands Year 5, Lesson 14: Mini Investigation, Watch Water Change (ebook p. 38). Sequel to The Puzzles of Ashcombe House. Opens with the two whole videos (States of Matter: Liquids; Melting Matter read-aloud), then she sets up a real ice cube (with an optional covered glass as a fair test), checks it when melted and again later, and writes a short report. About 25 minutes on Monday, 3 minutes when the ice has melted, and 10 minutes at the later look",
+    added: "2026-11-29",
+    colour: "#2F6F8F",
+    href: "games/ashcombe-watch/index.html"
+  },
+  {
     id: "over-the-bridge",
     title: "Over the Bridge",
     blurb: "Why don’t you land on your head in a walkover? Find your balance point, learn the beats, then find your first step.",

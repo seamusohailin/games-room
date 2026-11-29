@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The Ashcombe Watch</title>
+<script src="../../results.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Ashcombe House again: cream paper, plum and copper, with a sky-blue accent for the morning-room window. */
+:root{
+  --paper:#F5EFE3; --card:#FFFDF8; --ink:#2B2420; --ink-soft:#655A50; --line:#DDD0B8;
+  --plum:#5E2A4A; --plum-dark:#3D1A30; --copper:#B5652B; --copper-dark:#7F4318; --sky:#2F6F8F; --sky-pale:#E3EEF4;
+  --sage-pale:#E5ECDF; --glass:#1E2B3A;
+  --ok:#2E7D4F; --okbg:#E6F3EA; --bad:#B4462F; --badbg:#FBEAE4; --tip:#FFF5DA; --tip-edge:#D9A63A;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Lexend","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);line-height:1.04;color:var(--plum-dark)}
+h2{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.15;color:var(--plum-dark)}
+h3{font-size:1.1rem;line-height:1.25;color:var(--plum-dark)}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 100px max(16px,env(safe-area-inset-left,0px))}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-dark)}
+.muted{color:var(--ink-soft)}
+.note{font-size:.9rem;color:var(--ink-soft)}
+.stack>*+*{margin-top:14px}
+.screen[hidden]{display:none!important}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 10px;border-bottom:2px dashed var(--line);margin-bottom:16px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.2rem;color:var(--plum-dark)}
+.pips{display:flex;gap:6px;align-items:center}
+.pip{width:14px;height:14px;border-radius:50%;border:2px solid var(--plum);background:transparent}
+.pip.on{background:var(--plum)}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-weight:600;background:var(--plum);color:#fff;box-shadow:0 4px 0 var(--plum-dark);min-height:50px;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--plum-dark)}
+.btn.copper{background:var(--copper);box-shadow:0 4px 0 var(--copper-dark)}
+.btn.sky{background:var(--sky);box-shadow:0 4px 0 #1C4A61}
+.btn.ghost{background:var(--card);color:var(--plum-dark);border:2px solid var(--plum);box-shadow:none}
+.btn.small{min-height:42px;padding:8px 14px;font-size:.92rem}
+.btn[disabled]{opacity:.45;cursor:default}
+.linkish{background:none;border:0;padding:6px 0;color:var(--ink-soft);text-decoration:underline;font-size:.9rem}
+
+/* intro */
+.intro{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center;padding-top:20px}
+.letter{background:var(--card);border-left:6px solid var(--copper);border-radius:12px;padding:14px 18px;font-family:var(--display);font-style:italic;font-size:1.12rem;line-height:1.5}
+.bigq{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,3vw,1.8rem);color:var(--plum);line-height:1.18}
+.pic{background:var(--card);border-radius:18px;padding:8px;box-shadow:0 0 0 2px var(--line) inset}
+.pic svg{display:block;width:100%;height:auto;border-radius:12px}
+
+/* hub */
+.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.room{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 10px 16px;min-height:190px}
+.room .ico{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--sky-pale)}
+.room .ico svg{width:60px;height:60px}
+.room .t{font-weight:700;line-height:1.2}
+.room .s{font-size:.84rem;color:var(--ink-soft);line-height:1.3}
+.room .st{font-size:.8rem;font-weight:700;color:var(--plum)}
+.room.done{border-color:var(--plum)}
+.room.done .ico{background:#EADCE4}
+.room[disabled]{opacity:.5;cursor:default}
+.room .n{position:absolute;top:8px;left:12px;font-family:var(--display);font-weight:700;color:var(--ink-soft)}
+.when{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.04em;color:var(--sky);background:var(--sky-pale);border-radius:999px;padding:2px 10px}
+
+/* play */
+.play{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}
+.journal{background:var(--card);border-radius:18px;padding:18px;border:2px solid var(--line);position:sticky;top:12px}
+.qcount{font-size:.78rem;font-weight:700;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase}
+.prompt{font-size:1.08rem;font-weight:500;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:#F7F2E8;border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:52px;font-weight:500;line-height:1.35}
+.opt.on{border-color:var(--plum);background:#F1E6EC}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);opacity:.75}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:.98rem}
+.fb.bad{background:var(--badbg);border-left:5px solid var(--bad)}
+.fb.ok{background:var(--okbg);border-left:5px solid var(--ok)}
+.fb.info{background:var(--sky-pale);border-left:5px solid var(--sky)}
+.fb .h,.helpbox .h{font-weight:700;display:block;margin-bottom:2px}
+.helpbox{margin-top:12px;background:var(--tip);border-left:5px solid var(--tip-edge);border-radius:12px;padding:12px 14px;font-size:.96rem}
+.helpbtn{margin-top:12px;background:none;border:2px dashed var(--tip-edge);color:#7A5410;border-radius:12px;padding:8px 14px;font-weight:600;min-height:44px}
+.helpbtn.nudge{background:#FFEFC2}
+.speech{background:#F7F2E8;border-radius:14px;padding:12px 14px;margin-top:10px}
+.speech b{color:var(--plum)}
+.notes{margin-top:14px;background:var(--sage-pale);border-radius:12px;padding:10px 14px}
+.notes summary{font-weight:600;cursor:pointer;color:#3F5A3B}
+.notes ul{margin:8px 0 0;padding-left:20px;font-size:.93rem}
+
+/* stage */
+.stagecard{background:var(--card);border-radius:18px;padding:8px;box-shadow:0 0 0 2px var(--line) inset}
+.stagecard svg{display:block;width:100%;height:auto;border-radius:12px}
+.stagecard .row svg{width:auto;max-width:46%;flex:1 1 0}
+.stagefoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.82rem;color:var(--ink-soft);padding:6px 6px 0}
+svg text{font-family:var(--body)}
+
+/* video */
+.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.films{display:grid;gap:8px;margin-top:10px}
+.film{display:flex;gap:12px;align-items:center;text-align:left;background:#F7F2E8;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:56px}
+.film.on{border-color:var(--copper);background:#FBEEE3}
+.film .k{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--copper);color:#fff;font-weight:700}
+.film .w{margin-left:auto;font-size:.82rem;font-weight:700;color:var(--ok)}
+.tickline{display:flex;align-items:flex-start;gap:10px;margin-top:10px;font-weight:600}
+.tickline input{flex:0 0 26px;width:26px;height:26px;accent-color:var(--plum);margin-top:1px}
+
+/* model */
+.box{background:var(--glass);border-radius:14px;padding:10px}
+.box canvas{display:block;width:100%;height:auto;border-radius:8px}
+.counter{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;color:#E6EEF3;font-size:.86rem;padding:8px 4px 0}
+.counter b{color:#FBE7A1}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* choice tiles and pictures */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;background:#F7F2E8;border:2px solid var(--line);border-radius:14px;padding:12px;min-height:84px}
+.tile .tt{font-weight:700}
+.tile .ts{font-size:.85rem;color:var(--ink-soft)}
+.tile.on{border-color:var(--plum);background:#F1E6EC}
+.tile.wrong{border-color:var(--bad);background:var(--badbg);opacity:.75}
+.tile.right{border-color:var(--ok);background:var(--okbg)}
+.pics3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.picbtn{background:#F7F2E8;border:2px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:600;font-size:.88rem}
+.picbtn svg{display:block;width:100%;height:auto}
+.picbtn.on{border-color:var(--sky);background:var(--sky-pale)}
+.field{display:grid;gap:6px;margin-top:12px}
+.field label{font-weight:600}
+textarea,input[type=number],input[type=text]{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=number]{max-width:160px}
+.looks{display:grid;gap:6px;margin-top:10px}
+.look{background:#F7F2E8;border-radius:10px;padding:8px 12px;font-size:.92rem}
+.mine{background:var(--sky-pale);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:.95rem}
+.mine b{color:var(--sky)}
+.extra{margin-top:10px;background:var(--tip);border-radius:12px;padding:10px 14px}
+.extra summary{font-weight:600;cursor:pointer;color:#7A5410}
+.extra ul{margin:8px 0 0;padding-left:20px}
+.steps{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;background:#F7F2E8;border-radius:12px;margin-top:8px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:700}
+
+/* end */
+.endgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.talk{background:#FBEEE3;border-radius:18px;padding:16px 18px;border:2px solid #EBCDB2}
+
+/* parent notes (full copy only) */
+.panel{background:var(--card);border-radius:18px;border:2px solid var(--line);padding:20px}
+.parent h3{margin:16px 0 6px}
+.parent dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:10px 0}
+.parent dt{font-weight:600}.parent dd{margin:0}
+.parent ul,.parent ol{margin:0 0 10px;padding-left:22px}
+.parent table{border-collapse:collapse;width:100%;font-size:.92rem;margin:6px 0 10px}
+.parent td,.parent th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+
+@media (max-width:900px){
+  .intro,.play,.endgrid{grid-template-columns:1fr}
+  .journal{position:static}
+  .rooms{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .tiles{grid-template-columns:1fr}
+  .parent dl{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- INTRO -->
+<section class="screen" id="sIntro">
+  <div class="intro">
+    <div class="stack">
+      <p class="eyebrow">Science Strands · Lesson 14: Watch Water Change</p>
+      <h1>The Ashcombe Watch</h1>
+      <p class="letter" id="introLetter"></p>
+      <p class="bigq">Where does the water in the morning-room glasses go?</p>
+      <p>This one is a real investigation with your own glass of ice. Two films first, then you set up your glass and come back to it twice: once when the ice has melted, and again later. About 25 minutes today and 10 minutes at your later look.</p>
+      <p class="note">You can stop whenever you like: each part you finish is saved on this device. Ashcombe House and the people in it are made up. The science, and your glass, are real.</p>
+      <div class="row"><button class="btn copper" id="btnBegin">Open the letter</button><span id="parentLink"></span></div>
+    </div>
+    <div class="pic" id="introPic"></div>
+  </div>
+</section>
+
+<!-- HUB -->
+<section class="screen" id="sHub" hidden>
+  <div class="topbar"><span class="brand">The Ashcombe Watch</span><div class="pips" id="pipsHub"></div></div>
+  <div class="stack">
+    <h2>Your watch</h2>
+    <p class="muted" id="hubNote"></p>
+    <div class="rooms" id="rooms"></div>
+    <div id="hubEnd"></div>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section class="screen" id="sPlay" hidden>
+  <div class="topbar"><span class="brand" id="playTitle"></span><div class="row"><div class="pips" id="pipsPlay"></div><button class="btn ghost small" id="btnToHub">Back to the watch</button></div></div>
+  <div class="play">
+    <div id="stage"></div>
+    <div class="journal" id="journal" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- END -->
+<section class="screen" id="sEnd" hidden>
+  <div class="topbar"><span class="brand">The Ashcombe Watch</span><div class="pips" id="pipsEnd"></div></div>
+  <div class="endgrid">
+    <div class="pic" id="endPic"></div>
+    <div class="stack" id="endText"></div>
+  </div>
+</section>
+
+<!-- PARENT -->
+<section class="screen" id="sParent" hidden>
+  <div class="topbar"><span class="brand">For the parent</span><button class="btn ghost small" id="btnParentBack">Back</button></div>
+  <div id="parentBody"></div>
+</section>
+</div>
+
+
+
+<script>
+'use strict';
+/* ===================== Setup ===================== */
+const GAME = 'ashcombe-watch';
+const GR = window.GR || {player:()=>'unknown', key:k=>k, testing:()=>false, start(){}, part(){}, partDone(){}, finish(){}, ask(){return {miss(){},hint(){},done(){},giveUp(){}};}, write(){}};
+const SAVE = GR.key('ashcombe-watch-v1');
+let S = {done:{}, watched:{}, spot:'', covered:null, pred:{}, setupAt:0, meltedAt:0, outside:'', meltMins:null, depth:'', looks:[], report:'', next:'', finished:false};
+try { const raw = localStorage.getItem(SAVE); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
+function save(){ try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch(e) {} }
+const NAME = ({maggie:'Maggie', maeve:'Maeve'})[GR.player()] || 'friend';
+const AREA = 'SC';
+const FILMS = [
+  {id:'EOtzL2Z3FEs', t:'States of Matter: Liquids', s:'Bow Tie Guy and Wife'},
+  {id:'Jk-m-cDX3es', t:'Melting Matter', s:'A read-aloud (Molly Paxson)'}
+];
+const PARTS = [
+  {id:'p1', name:'Two films', sub:'Watch both, all the way through', icon:'film', when:'Now'},
+  {id:'p2', name:'Mrs Hartley’s letter', sub:'The mystery, and three quick checks', icon:'letter', when:'Now'},
+  {id:'p3', name:'Set up the watch', sub:'Your real glass, and your predictions', icon:'glass', when:'Now'},
+  {id:'p4', name:'While it melts', sub:'A particle model of your glass', icon:'box', when:'Now'},
+  {id:'p5', name:'The ice has melted', sub:'Look, mark the level, measure', icon:'drop', when:'When it’s melted'},
+  {id:'p6', name:'The later look', sub:'Has the level changed? Decide why', icon:'eye', when:'Later today or tomorrow'},
+  {id:'p7', name:'Your report', sub:'Write to Mrs Hartley', icon:'pen', when:'After your look'}
+];
+
+/* ===================== Helpers ===================== */
+const $ = id => document.getElementById(id);
+function h(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  if (attrs) for (const [k,v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'class') e.className = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat(3)) { if (k == null || k === false || k === '') continue; e.append(k.nodeType ? k : document.createTextNode(String(k))); }
+  return e;
+}
+/* SVG built from this file's own fixed strings only (never from anything typed). */
+function svgFrom(str){ const t = document.createElement('template'); t.innerHTML = str.trim(); return t.content.firstChild; }
+function show(id){ ['sIntro','sHub','sPlay','sEnd','sParent'].forEach(s => $(s).hidden = (s !== id)); window.scrollTo(0,0); if (id !== 'sPlay') stopSim(); }
+function pips(el){ el.replaceChildren(...PARTS.map(p => h('span',{class:'pip'+(S.done[p.id]?' on':''),title:p.name}))); }
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function stage(...kids){ stopSim(); $('stage').replaceChildren(...kids); }
+function stagePic(svg, foot){ stage(h('div',{class:'stagecard'}, svgFrom(svg), foot ? h('div',{class:'stagefoot'}, h('span',null,foot)) : '')); }
+function journal(...kids){ $('journal').replaceChildren(...kids); }
+function clock(t){ const d = new Date(t); let hr = d.getHours(), m = d.getMinutes(); const ap = hr >= 12 ? 'pm' : 'am'; hr = hr % 12 || 12; return `${hr}:${String(m).padStart(2,'0')}${ap}`; }
+function dayName(t){ return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(t).getDay()]; }
+function sinceText(t){
+  const mins = Math.max(1, Math.round((Date.now() - t) / 60000));
+  if (mins < 60) return `${mins} minute${mins === 1 ? '' : 's'}`;
+  const hrs = Math.round(mins / 6) / 10;
+  return `${hrs} hours`;
+}
+function notesBox(){
+  return h('details',{class:'notes'}, h('summary',null,'Mrs Hartley’s notes'),
+    h('ul',null,
+      h('li',null,'Warming gives particles more energy, so they move faster. The particles themselves never change.'),
+      h('li',null,'Melting: a solid’s particles vibrate so hard they break free of their places and slide past one another.'),
+      h('li',null,'Evaporation: a few of the fastest particles at the surface of a liquid escape into the air, even when it isn’t hot.'),
+      h('li',null,'Condensation: water vapour in the air touches something cold, slows down, and turns back into liquid drops.')));
+}
+
+/* ===================== Question runner =====================
+   The answer is never shown until she has had a real try: help comes only when she asks. */
+function runQ(box, q, next){
+  box.replaceChildren();
+  const rec = GR.ask({item:q.item, concept:q.concept, area:q.area || AREA});
+  let misses = 0, helpN = 0, solved = false;
+  const body = h('div',{class:'opts'});
+  const fb = h('div');
+  const helpArea = h('div');
+  const helpBtn = h('button',{class:'helpbtn', onclick: giveHelp}, 'I’d like a hint');
+  box.append(
+    q.count ? h('p',{class:'qcount'}, q.count) : '',
+    q.lead || '',
+    h('p',{class:'prompt'}, q.prompt),
+    body, fb, helpArea, q.help && q.help.length ? helpBtn : '');
+  function wrong(why, choice){
+    if (solved) return;
+    misses++; rec.miss(String(choice || ''));
+    fb.replaceChildren(h('div',{class:'fb bad'}, h('span',{class:'h'}, 'Not quite.'), why || 'Have another look.'));
+    if (misses >= 2 && helpN < (q.help||[]).length) helpBtn.classList.add('nudge');
+  }
+  function right(){
+    if (solved) return; solved = true; rec.done();
+    helpBtn.remove();
+    fb.replaceChildren(h('div',{class:'fb ok'}, h('span',{class:'h'}, q.okHead || 'Yes.'), q.right),
+      next ? h('div',{class:'row',style:'margin-top:12px'}, h('button',{class:'btn', onclick: next}, q.nextLabel || 'Next')) : '');
+    if (q.onRight) q.onRight();
+  }
+  function giveHelp(){
+    if (!q.help || helpN >= q.help.length) return;
+    const t = q.help[helpN]; helpN++; rec.hint();
+    helpArea.append(h('div',{class:'helpbox'}, h('span',{class:'h'}, ['A reminder','A hint','Here’s how'][helpN-1]), t));
+    helpBtn.classList.remove('nudge');
+    if (helpN >= q.help.length) helpBtn.remove(); else helpBtn.textContent = 'Another hint';
+  }
+  if (q.type === 'custom') q.mount(body, {right, wrong});
+  else (q.shuffle === false ? q.options : shuffle(q.options)).forEach(o => {
+    const b = h('button',{class:'opt'}, h('span',null,o.t));
+    b.addEventListener('click', () => {
+      if (solved || b.disabled) return;
+      if (o.ok) { b.classList.add('right'); [...body.children].forEach(x => x.disabled = true); right(); }
+      else { b.classList.add('wrong'); b.disabled = true; wrong(o.why, o.t); }
+    });
+    body.append(b);
+  });
+}
+function chain(steps, done){
+  let i = 0;
+  function go(){ if (i < steps.length) { const f = steps[i++]; f(go); } else if (done) done(); }
+  go();
+}
+/* An ungraded choice: what she decided or saw. */
+function pickOne(box, o){
+  box.replaceChildren();
+  const fb = h('div');
+  const grid = h('div',{class: o.pics ? 'pics3' : 'opts'});
+  o.options.forEach(op => {
+    const b = o.pics ? h('button',{class:'picbtn'}, svgFrom(op.pic), h('span',null,op.t)) : h('button',{class:'opt'}, h('span',null,op.t));
+    b.addEventListener('click', () => {
+      [...grid.children].forEach(x => x.classList.remove('on')); b.classList.add('on');
+      fb.replaceChildren(op.say ? h('div',{class:'fb info'}, op.say) : '',
+        h('div',{class:'row',style:'margin-top:12px'}, h('button',{class:'btn', onclick: () => o.then(op.v)}, o.nextLabel || 'Next')));
+    });
+    grid.append(b);
+  });
+  box.append(o.count ? h('p',{class:'qcount'}, o.count) : '', o.lead || '', h('p',{class:'prompt'}, o.prompt), grid, fb);
+}
+function finishPart(id){
+  S.done[id] = true; save(); GR.partDone(PARTS.find(p => p.id === id).name);
+  if (PARTS.every(p => S.done[p.id])) { S.finished = true; save(); GR.finish(); showEnd(); }
+  else hub();
+}
+
+/* ===================== Pictures ===================== */
+/* A glass beside a pen mark. level: 'lower' | 'same' | 'higher' | 'ice'; lid: cling wrap; drops: on the outside; mist: under the lid */
+function glassPic(level, lid, drops, mist, w){
+  w = w || 200;
+  const top = 40, bot = 200, L = 50, R = 150, mark = 150;
+  const lv = level === 'lower' ? mark + 14 : (level === 'higher' ? mark - 14 : mark);
+  let s = `<svg viewBox="0 0 236 230" width="${w}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A glass">`;
+  s += `<rect width="236" height="230" fill="#FFFDF8"/>`;
+  if (level === 'ice') {
+    s += `<rect x="78" y="${bot-46}" width="44" height="42" rx="6" fill="#E8F4FA" stroke="#7FA6C0" stroke-width="3"/><path d="M86 ${bot-38} h14" stroke="#fff" stroke-width="4"/>`;
+  } else {
+    s += `<path d="M${L+3} ${lv} H${R-3} L${R-5} ${bot-2} H${L+5}Z" fill="#9CC9E6" opacity=".85"/>`;
+  }
+  s += `<path d="M${L} ${top} L${L+4} ${bot} H${R-4} L${R} ${top}" fill="none" stroke="#5B6F7E" stroke-width="4" stroke-linejoin="round"/>`;
+  if (level !== 'ice') s += `<path d="M${R+2} ${mark} H${R+22}" stroke="#B5652B" stroke-width="4"/><text x="${R+24}" y="${mark+5}" font-size="13" font-weight="700" fill="#7F4318">mark</text>`;
+  if (lid) s += `<path d="M${L-8} ${top-2} Q100 ${top-10} ${R+8} ${top-2}" fill="none" stroke="#7FA6C0" stroke-width="4"/>`;
+  if (mist) s += `<g fill="#BFD7E6" stroke="#5B8FB0" stroke-width="1"><circle cx="70" cy="${top+6}" r="3"/><circle cx="88" cy="${top+9}" r="2.5"/><circle cx="106" cy="${top+7}" r="3"/><circle cx="124" cy="${top+9}" r="2.5"/><circle cx="96" cy="${top+15}" r="2"/></g>`;
+  if (drops) s += `<g fill="#FFFFFF" stroke="#5B8FB0" stroke-width="1.5"><circle cx="${L-4}" cy="150" r="4"/><circle cx="${L-2}" cy="176" r="4"/><circle cx="${R+4}" cy="166" r="4"/><circle cx="${R+2}" cy="186" r="3.5"/><circle cx="${L-1}" cy="192" r="3.5"/></g>`;
+  return s + `</svg>`;
+}
+const INTRO_PIC = `<svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The morning room at Ashcombe House on a sunny day. Two glasses of water stand on the windowsill in the sun. A pencil mark on each shows where the water used to reach.">
+<rect width="800" height="560" fill="#EFE3CC"/>
+<rect x="150" y="40" width="500" height="340" rx="8" fill="#CFE3EE" stroke="#6B4A2E" stroke-width="12"/>
+<path d="M400 40 V380 M150 210 H650" stroke="#6B4A2E" stroke-width="9"/>
+<circle cx="540" cy="110" r="38" fill="#FBE7A1"/>
+<g stroke="#FBE7A1" stroke-width="5" opacity=".9"><path d="M540 52 V36 M540 168 V184 M482 110 H466 M598 110 H614 M500 70 L489 59 M580 70 L591 59 M500 150 L489 161 M580 150 L591 161"/></g>
+<rect x="162" y="290" width="226" height="80" fill="#B8C9A4"/><rect x="412" y="290" width="226" height="80" fill="#B8C9A4"/>
+<path d="M110 30 Q140 200 100 400 L60 400 L60 30Z" fill="#8E4A6B"/><path d="M690 30 Q660 200 700 400 L740 400 L740 30Z" fill="#8E4A6B"/>
+<rect x="120" y="380" width="560" height="26" fill="#8A6542"/>
+<g opacity=".35" fill="#FBE7A1"><path d="M430 380 L560 380 L640 540 L470 540Z"/></g>
+<g transform="translate(300 290)">
+ <path d="M-34 0 L-30 90 H30 L34 0" fill="none" stroke="#5B6F7E" stroke-width="5"/>
+ <path d="M-31 40 H31 L29 87 H-29Z" fill="#9CC9E6" opacity=".9"/>
+ <path d="M36 30 H54" stroke="#B5652B" stroke-width="4"/>
+</g>
+<g transform="translate(500 290)">
+ <path d="M-34 0 L-30 90 H30 L34 0" fill="none" stroke="#5B6F7E" stroke-width="5"/>
+ <path d="M-31 52 H31 L29 87 H-29Z" fill="#9CC9E6" opacity=".9"/>
+ <path d="M36 30 H54" stroke="#B5652B" stroke-width="4"/>
+</g>
+<g transform="translate(160 470)"><rect width="110" height="56" rx="6" fill="#FFFDF8" stroke="#BFAE90" stroke-width="3"/><path d="M14 18 H96 M14 30 H80 M14 42 H90" stroke="#655A50" stroke-width="3"/></g>
+<text x="400" y="545" text-anchor="middle" font-size="18" font-weight="600" fill="#5E2A4A">Ashcombe House, the morning room, summer 1811</text>
+</svg>`;
+const ICONS = {
+  film:`<svg viewBox="0 0 80 80"><rect x="10" y="18" width="60" height="44" rx="6" fill="#5E2A4A"/><path d="M34 30 L52 40 L34 50Z" fill="#FFFDF8"/></svg>`,
+  letter:`<svg viewBox="0 0 80 80"><rect x="12" y="20" width="56" height="40" rx="4" fill="#FFFDF8" stroke="#5E2A4A" stroke-width="3"/><path d="M12 22 L40 44 L68 22" fill="none" stroke="#5E2A4A" stroke-width="3"/><circle cx="40" cy="48" r="6" fill="#B5652B"/></svg>`,
+  glass:`<svg viewBox="0 0 80 80"><path d="M22 14 L26 66 H54 L58 14" fill="none" stroke="#5E2A4A" stroke-width="4"/><rect x="32" y="46" width="16" height="16" rx="3" fill="#E8F4FA" stroke="#3F7FA6" stroke-width="2"/><path d="M60 40 H70" stroke="#B5652B" stroke-width="4"/></svg>`,
+  box:`<svg viewBox="0 0 80 80"><rect x="14" y="14" width="52" height="52" rx="6" fill="#1E2B3A"/><g fill="#9CC9E6"><circle cx="28" cy="54" r="5"/><circle cx="40" cy="54" r="5"/><circle cx="52" cy="54" r="5"/><circle cx="34" cy="43" r="5"/><circle cx="46" cy="43" r="5"/><circle cx="40" cy="24" r="5"/></g></svg>`,
+  drop:`<svg viewBox="0 0 80 80"><path d="M40 12 C52 30 60 40 60 52 A20 20 0 0 1 20 52 C20 40 28 30 40 12Z" fill="#9CC9E6" stroke="#3F7FA6" stroke-width="3"/></svg>`,
+  eye:`<svg viewBox="0 0 80 80"><path d="M8 40 Q40 10 72 40 Q40 70 8 40Z" fill="#FFFDF8" stroke="#5E2A4A" stroke-width="4"/><circle cx="40" cy="40" r="11" fill="#2F6F8F"/><circle cx="44" cy="36" r="3" fill="#fff"/></svg>`,
+  pen:`<svg viewBox="0 0 80 80"><rect x="14" y="16" width="44" height="52" rx="4" fill="#FFFDF8" stroke="#5E2A4A" stroke-width="3"/><path d="M22 30 H48 M22 40 H48 M22 50 H40" stroke="#B5652B" stroke-width="3"/><path d="M50 58 L68 28 L74 32 L56 62 L48 66Z" fill="#B5652B" stroke="#7F4318" stroke-width="2"/></svg>`
+};
+
+/* ===================== The particle model of a glass ===================== */
+let SIM = null;
+function stopSim(){ if (SIM) { SIM.stop(); SIM = null; } }
+function makeSim(canvas, mode){
+  const W = 360, H = 330, R = 7, gap = 2*R + 1;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W*dpr; canvas.height = H*dpr;
+  const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
+  const XL = 110, XR = 250, GT = 110, GB = 300, WT = 6;  /* glass inside edges, wall thickness */
+  const perRow = Math.floor((XR - XL) / gap);
+  const N = 25;
+  let P = [], running = true, heating = false, frames = 0, meltT = 0, coldFor = 0, lid = false;
+  let escaped = 0, markY = 0, listeners = {};
+  const emit = (k, v) => (listeners[k] || []).slice().forEach(f => f(v));
+  const levelY = n => GB - (n / perRow) * gap;
+  function spawnAir(fromEdge){
+    let x, y;
+    if (fromEdge) { const side = Math.floor(Math.random()*3); x = side === 0 ? R+2 : (side === 1 ? W-R-2 : 20 + Math.random()*(W-40)); y = side === 2 ? R+2 : 20 + Math.random()*(H-60); }
+    else { do { x = R + Math.random()*(W-2*R); y = R + Math.random()*(H-2*R); } while (x > XL-WT-R && x < XR+WT+R && y > GT-R); }
+    const a = Math.random()*Math.PI*2, sp = 1.6 + Math.random()*1.2;
+    P.push({k:'vap', from:'air', x, y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, jx:0, jy:0, flash:0});
+  }
+  function reset(){
+    P = []; escaped = 0; frames = 0; meltT = 0; heating = false;
+    if (mode === 'melt') {
+      const cols = 5, x0 = (XL+XR)/2 - (cols-1)*gap/2;
+      for (let i=0;i<N;i++){ const c = i%cols, r = Math.floor(i/cols); const x = x0 + c*gap, y = GB - R - r*gap; P.push({k:'ice', x, y, hx:x, hy:y, vx:0, vy:0, jx:0, jy:0, flash:0}); }
+      coldFor = 1e9;
+    } else {
+      for (let i=0;i<N;i++){ const c = i%perRow, r = Math.floor(i/perRow); const x = XL + R + 1 + c*gap + (r%2 ? R/2 : 0), y = GB - R - r*gap; P.push({k:'liq', x:Math.min(x, XR-R), y, vx:0, vy:0, jx:0, jy:0, flash:0}); }
+      coldFor = 0;
+    }
+    for (let i=0;i<9;i++) spawnAir(false);
+    markY = levelY(N);
+  }
+  /* walls as rectangles: [x1,y1,x2,y2] */
+  function rects(){
+    const r = [[XL-WT, GT, XL, GB+WT], [XR, GT, XR+WT, GB+WT], [XL-WT, GB, XR+WT, GB+WT]];
+    if (lid) r.push([XL-WT-4, GT-5, XR+WT+4, GT]);
+    return r;
+  }
+  function inside(p){ return p.x > XL && p.x < XR && p.y > GT && p.y < GB; }
+  function collide(p, onHit){
+    for (const [x1,y1,x2,y2] of rects()) {
+      const cx = Math.max(x1, Math.min(p.x, x2)), cy = Math.max(y1, Math.min(p.y, y2));
+      const dx = p.x - cx, dy = p.y - cy, d = Math.hypot(dx, dy);
+      if (d < R) {
+        let nx, ny;
+        if (d > 0.001) { nx = dx/d; ny = dy/d; }
+        else { /* centre inside the wall: push out the shortest way */
+          const o = [[p.x - x1, -1, 0], [x2 - p.x, 1, 0], [p.y - y1, 0, -1], [y2 - p.y, 0, 1]].sort((a,b) => a[0]-b[0])[0]; nx = o[1]; ny = o[2];
+        }
+        p.x = cx + nx*R; p.y = cy + ny*R;
+        const vn = p.vx*nx + p.vy*ny; if (vn < 0) { p.vx -= 2*vn*nx; p.vy -= 2*vn*ny; }
+        if (onHit) onHit(p, nx, ny, [x1,y1,x2,y2]);
+      }
+    }
+  }
+  function edges(p){
+    if (p.x < R) { p.x = R; p.vx = Math.abs(p.vx); }
+    if (p.x > W-R) { p.x = W-R; p.vx = -Math.abs(p.vx); }
+    if (p.y > H-R) { p.y = H-R; p.vy = -Math.abs(p.vy); }
+  }
+  function liquidWalls(p){
+    if (p.x < XL + R) { p.x = XL + R; p.vx = Math.abs(p.vx); }
+    if (p.x > XR - R) { p.x = XR - R; p.vx = -Math.abs(p.vx); }
+    if (p.y > GB - R) { p.y = GB - R; p.vy = -Math.abs(p.vy) * .4; }
+    if (lid && p.y < GT + R) { p.y = GT + R; p.vy = Math.abs(p.vy); }
+  }
+  function repelLiquid(){
+    const L = P.filter(p => p.k === 'liq');
+    for (let i=0;i<L.length;i++) for (let j=i+1;j<L.length;j++) {
+      const a = L[i], b = L[j], dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || .01, d = 2*R + 1;
+      if (dist < d) { const push = (d - dist)/2 * .9, nx = dx/dist, ny = dy/dist; a.x -= nx*push; a.y -= ny*push; b.x += nx*push; b.y += ny*push; }
+    }
+  }
+  function liqCount(){ return P.filter(p => p.k === 'liq' || p.k === 'ice' || p.k === 'fall').length; }
+  function step(){
+    frames++;
+    if (coldFor > 0 && coldFor < 1e9) coldFor--;
+    const cold = coldFor > 0;
+    /* ice */
+    if (mode === 'melt' && P.some(p => p.k === 'ice')) {
+      if (heating) meltT++;
+      const amp = 0.6 + Math.min(meltT, 300) / 300 * 3.2;
+      P.forEach(p => { if (p.k !== 'ice') return; p.x += (p.hx - p.x)*.12; p.y += (p.hy - p.y)*.12; p.jx = (Math.random()*2-1)*amp; p.jy = (Math.random()*2-1)*amp; });
+      if (meltT === 160) emit('shaking');
+      if (meltT >= 320) {
+        P.forEach(p => { if (p.k === 'ice') { p.k = 'liq'; p.vx = (Math.random()-.5)*2; p.vy = 0; p.jx = p.jy = 0; } });
+        markY = levelY(N); coldFor = 900; emit('melted');
+      }
+    }
+    /* evaporation: now and then one of the fastest particles at the surface breaks away */
+    if (mode === 'evap' && heating) {
+      const L = P.filter(p => p.k === 'liq');
+      if (L.length && Math.random() < .022) {
+        const top = L.slice().sort((a,b) => a.y - b.y).slice(0, Math.min(5, L.length));
+        const p = top[Math.floor(Math.random()*top.length)];
+        p.k = 'vap'; p.from = 'glass'; p.vy = -2.6 - Math.random()*1.4; p.vx = (Math.random()-.5)*2.4; p.flash = 40;
+      }
+    }
+    /* liquid */
+    P.forEach(p => {
+      if (p.k === 'liq' || p.k === 'fall') {
+        p.vx += (Math.random()*2-1)*.5; p.vy += (Math.random()*2-1)*.3 + .45;
+        const sp = Math.hypot(p.vx, p.vy), vmax = 2.4; if (sp > vmax) { p.vx *= vmax/sp; p.vy *= vmax/sp; }
+        p.vx *= .92; p.vy *= .92; p.x += p.vx; p.y += p.vy; liquidWalls(p); p.jx = p.jy = 0;
+        if (p.k === 'fall' && p.y > levelY(liqCount()) - 2*R) p.k = 'liq';
+      }
+    });
+    for (let k=0;k<3;k++) { repelLiquid(); P.forEach(p => { if (p.k === 'liq') liquidWalls(p); }); }
+    /* drops under the lid fall back in when they've gathered */
+    P.forEach(p => { if (p.k === 'lidDrop') { p.t--; if (p.t <= 0 || !lid) { p.k = 'fall'; p.vy = 1; p.vx = 0; } } });
+    /* vapour */
+    const lvl = levelY(liqCount());
+    P.forEach(p => {
+      if (p.k !== 'vap') return;
+      const sp = Math.hypot(p.vx, p.vy) || 1, want = p.from === 'glass' ? 2.8 : 2.2; p.vx = p.vx/sp*want; p.vy = p.vy/sp*want;
+      p.x += p.vx; p.y += p.vy;
+      if (p.flash) p.flash--;
+      collide(p, (q, nx, ny, r) => {
+        /* water vapour touching the cold glass from outside slows and sticks: condensation */
+        const outerFace = (r[0] === XL-WT && nx < 0) || (r[0] === XR && nx > 0) || (r[1] === GB && ny > 0);
+        if (cold && outerFace && Math.random() < .5) { q.k = 'stuck'; q.vx = q.vy = 0; if (q.from === 'air') spawnAir(true); emit('drop'); }
+        /* under the lid: some gather as drops */
+        else if (lid && r[1] === GT-5 && ny > 0 && Math.random() < .35) { q.k = 'lidDrop'; q.y = GT + R; q.vx = q.vy = 0; q.t = 120 + Math.random()*160; }
+      });
+      edges(p);
+      /* a vapour particle inside the glass that comes down to the water can rejoin it */
+      if (p.from === 'glass' && inside(p) && p.y > lvl - R && p.vy > 0 && Math.random() < .5) { p.k = 'liq'; p.flash = 0; }
+      if (p.y < -R) { /* gone off into the room */
+        if (p.from === 'glass') { escaped++; emit('escape', escaped); }
+        p.dead = true; if (p.from === 'air') spawnAir(true);
+      }
+    });
+    P = P.filter(p => !p.dead);
+    if (mode === 'evap' && heating && !lid && liqCount() <= Math.floor(N*0.55)) { heating = false; emit('stopped'); }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = '#1E2B3A'; ctx.fillRect(0,0,W,H);
+    /* sun */
+    ctx.fillStyle = 'rgba(251,231,161,' + (heating ? .9 : .35) + ')'; ctx.beginPath(); ctx.arc(330, 30, 18, 0, Math.PI*2); ctx.fill();
+    /* water fill */
+    const n = P.filter(p => p.k === 'liq' || p.k === 'fall').length;
+    if (n) { const ly = levelY(n); ctx.fillStyle = 'rgba(156,201,230,.16)'; ctx.fillRect(XL, ly, XR-XL, GB-ly); }
+    /* glass */
+    ctx.fillStyle = '#7FA6C0';
+    rects().forEach(([x1,y1,x2,y2], i) => { ctx.fillStyle = (lid && i === 3) ? '#B7D3E4' : '#7FA6C0'; ctx.globalAlpha = (lid && i === 3) ? .8 : .55; ctx.fillRect(x1, y1, x2-x1, y2-y1); });
+    ctx.globalAlpha = 1;
+    /* pen mark */
+    if (mode === 'evap' || !P.some(p => p.k === 'ice')) {
+      ctx.strokeStyle = '#E0894A'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(XR+WT+2, markY); ctx.lineTo(XR+WT+26, markY); ctx.stroke();
+      ctx.fillStyle = '#F2B58A'; ctx.font = '600 12px Lexend, system-ui, sans-serif'; ctx.fillText('your mark', XR+WT+28, markY+4);
+    }
+    ctx.fillStyle = '#A9BCC9'; ctx.font = '500 12px Lexend, system-ui, sans-serif';
+    ctx.fillText('the room’s air', 12, 20);
+    /* particles (all of them water particles) */
+    ctx.lineWidth = 2;
+    P.forEach(p => {
+      ctx.beginPath(); ctx.arc(p.x + p.jx, p.y + p.jy, R, 0, Math.PI*2);
+      ctx.fillStyle = '#9CC9E6'; ctx.fill(); ctx.strokeStyle = p.flash ? '#FBE7A1' : '#3F7FA6'; ctx.lineWidth = p.flash ? 3 : 2; ctx.stroke();
+    });
+  }
+  function loop(){ if (!running) return; step(); draw(); requestAnimationFrame(loop); }
+  reset(); loop();
+  return {
+    heat(on){ heating = on; }, setLid(on){ lid = !!on; }, reset(){ reset(); },
+    stats: () => ({escaped, water: liqCount(), stuck: P.filter(p => p.k === 'stuck').length, lidDrops: P.filter(p => p.k === 'lidDrop').length, n: N}),
+    on(k, f){ (listeners[k] = listeners[k] || []).push(f); },
+    stop(){ running = false; listeners = {}; }
+  };
+}
+function simStage(mode, foot){
+  stage();
+  const canvas = h('canvas',{'aria-label':'A particle model of a glass on a sunny windowsill. Only the water particles are drawn, as circles.'});
+  const counter = h('div',{class:'counter'});
+  const ctrls = h('div',{class:'ctrls'});
+  $('stage').replaceChildren(h('div',{class:'stagecard'},
+    h('div',{class:'box'}, canvas, counter, ctrls),
+    h('div',{class:'stagefoot'}, h('span',null, foot || 'Only the water particles are drawn. The air’s own particles are left out. The model runs thousands of times faster than real life.'))));
+  SIM = makeSim(canvas, mode);
+  return {sim: SIM, counter, ctrls};
+}
+
+/* ===================== Screens ===================== */
+function intro(){
+  $('introLetter').textContent = `My dear Miss ${NAME}, a new puzzle. The glasses of water left on the morning-room sill keep going down, though nobody drinks from them. Thomas says the glasses are cracked and leak (he said the same of the lemonade jug). Cook says the sun burns water away to nothing. Will you keep watch on a glass of your own and tell me who is right? Your servant, Mrs Hartley.`;
+  $('introPic').replaceChildren(svgFrom(INTRO_PIC));
+  const pt = document.getElementById('parent-notes');
+  if (pt) $('parentLink').replaceChildren(h('button',{class:'linkish', onclick: parentScreen}, 'For the parent'));
+  show('sIntro');
+}
+function parentScreen(){
+  const t = document.getElementById('parent-notes'); if (!t) return;
+  $('parentBody').replaceChildren(t.content.cloneNode(true));
+  show('sParent');
+}
+function hub(){
+  GR.start(GAME);
+  pips($('pipsHub'));
+  const nDone = PARTS.filter(p => S.done[p.id]).length;
+  let note;
+  if (nDone === 0) note = 'Start with the two films. Each part opens when you finish the one before. Parts 5 and 6 happen later, when your glass is ready.';
+  else if (S.done.p4 && !S.done.p5) note = `Your ice went in at ${clock(S.setupAt)}. Go and look at it now and then. When it has all melted, open part 5.`;
+  else if (S.done.p5 && !S.done.p6) note = `You marked the level at ${clock(S.meltedAt)} on ${dayName(S.meltedAt)}. Come back for part 6 later today, after quiet time, or tomorrow morning. The longer you wait, the easier any change is to see.`;
+  else if (nDone < PARTS.length) note = `${nDone} of ${PARTS.length} done. Your progress is saved, so you can stop here and come back.`;
+  else note = 'Every part is done. The mystery is solved.';
+  $('hubNote').textContent = note;
+  $('rooms').replaceChildren(...PARTS.map((p,i) => {
+    const open = i === 0 || S.done[PARTS[i-1].id];
+    const b = h('button',{class:'room' + (S.done[p.id] ? ' done' : ''), disabled: !open},
+      h('span',{class:'n'}, String(i+1)),
+      h('span',{class:'ico'}, svgFrom(ICONS[p.icon])),
+      h('span',{class:'t'}, p.name), h('span',{class:'s'}, p.sub), h('span',{class:'when'}, p.when),
+      h('span',{class:'st'}, S.done[p.id] ? 'Done ✓' : (open ? 'Open' : 'Locked')));
+    b.addEventListener('click', () => openPart(p.id));
+    return b;
+  }));
+  $('hubEnd').replaceChildren(S.finished ? h('button',{class:'btn copper', onclick: showEnd}, 'See Mrs Hartley’s answer') : '');
+  show('sHub');
+}
+function openPart(id){
+  const p = PARTS.find(x => x.id === id);
+  GR.start(GAME); GR.part(p.name);
+  $('playTitle').textContent = p.name;
+  pips($('pipsPlay'));
+  show('sPlay');
+  ({p1, p2, p3, p4, p5, p6, p7})[id]();
+}
+
+/* ---------- Part 1: two films ---------- */
+function p1(){
+  let cur = 0;
+  const frame = h('div',{class:'video'});
+  const list = h('div',{class:'films'});
+  const tick = h('label',{class:'tickline'});
+  const nextArea = h('div',{style:'margin-top:12px'});
+  function play(i){
+    cur = i;
+    const f = FILMS[i];
+    const src = `https://www.youtube-nocookie.com/embed/${f.id}?rel=0&playsinline=1&modestbranding=1`;
+    frame.replaceChildren(h('iframe',{src, title:f.t, allow:'encrypted-media; picture-in-picture; fullscreen', allowfullscreen:true, referrerpolicy:'strict-origin-when-cross-origin'}));
+    render();
+  }
+  function render(){
+    list.replaceChildren(...FILMS.map((f,i) => h('button',{class:'film' + (i === cur ? ' on' : ''), onclick: () => play(i)},
+      h('span',{class:'k'}, String(i+1)), h('span',null, h('b',null,f.t), h('br'), h('span',{class:'note'}, f.s)),
+      S.watched[f.id] ? h('span',{class:'w'}, 'Watched ✓') : '')));
+    const f = FILMS[cur];
+    const box = h('input',{type:'checkbox'}); box.checked = !!S.watched[f.id];
+    box.addEventListener('change', () => { S.watched[f.id] = box.checked; save(); render(); });
+    tick.replaceChildren(box, h('span',null,`I’ve watched film ${cur+1} all the way through`));
+    const all = FILMS.every(x => S.watched[x.id]);
+    nextArea.replaceChildren(
+      !all && S.watched[f.id] && cur < FILMS.length - 1 ? h('button',{class:'btn', onclick: () => play(cur+1)}, 'Now film 2') : '',
+      all ? h('button',{class:'btn copper', onclick: () => finishPart('p1')}, 'Both watched. On to Mrs Hartley’s letter') : '');
+  }
+  stage(h('div',{class:'stagecard'}, frame,
+    h('div',{class:'stagefoot'}, h('span',null,'If a film won’t play here:'),
+      h('span',null, ...FILMS.map((f,i) => [h('a',{href:`https://www.youtube.com/watch?v=${f.id}`, target:'_blank', rel:'noopener'}, `open film ${i+1} on YouTube`), i === 0 ? ' · ' : ''])))));
+  journal(
+    h('p',{class:'eyebrow'}, 'Part 1'),
+    h('h3',null,'Two films before you begin'),
+    h('p',{style:'margin-top:8px'}, 'You saw these before Ashcombe House. Watch them again, all the way through. This time, listen for what makes a solid melt, and what a liquid does that a solid can’t.'),
+    h('p',{class:'note',style:'margin-top:6px'}, 'Don’t put your ice cube out yet. That comes in part 3, so you can time it.'),
+    list, tick, nextArea);
+  play(FILMS.findIndex(f => !S.watched[f.id]) >= 0 ? FILMS.findIndex(f => !S.watched[f.id]) : 0);
+}
+
+/* ---------- Part 2: the letter and three checks ---------- */
+function p2(){
+  stagePic(INTRO_PIC, 'The two glasses on the morning-room sill. Each had its level marked when it was filled.');
+  const box = $('journal');
+  journal(
+    h('p',{class:'eyebrow'}, 'Part 2'),
+    h('h3',null,'Thomas, Cook and the vanishing water'),
+    h('div',{class:'speech'}, h('b',null,'Thomas: '), '“Cracked, miss, the pair of them. The water seeps out through the glass. I said so about the jug.”'),
+    h('div',{class:'speech'}, h('b',null,'Cook: '), '“Nonsense. It’s the sun. Leave water in the sun and it burns away to nothing.”'),
+    h('div',{class:'speech'}, h('b',null,'Mrs Hartley: '), '“At the end of the lemonade puzzle, you guessed whether a glass of melted ice would stay at its mark. Now we find out. But first, three quick questions, with my notes put away.”'),
+    h('div',{class:'row',style:'margin-top:14px'}, h('button',{class:'btn', onclick: checks}, 'Ready')));
+  function checks(){
+    chain([
+      next => runQ(box, {item:'Particles in an ice cube', concept:'Particles are always moving', count:'Quick check 1 of 3',
+        prompt:'In an ice cube straight from the freezer, what are the particles doing?',
+        options:[
+          {t:'Vibrating on the spot, packed tightly together', ok:true},
+          {t:'Not moving at all', why:'Particles are never completely still. They can’t leave their places in a solid, but they still move a little. How?'},
+          {t:'Sliding past one another', why:'That’s a liquid. In ice, the particles are held in their places.'},
+          {t:'Spread far apart, flying about', why:'That’s a gas. Ice is a solid, with its particles packed close.'}],
+        help:['Ice is a solid. How tightly packed are a solid’s particles?','They’re stuck in their places, but they’re never still.','Packed tightly, vibrating on the spot.'],
+        right:'Held in place, but always vibrating. Warm them and they vibrate harder.'}, next),
+      next => runQ(box, {item:'The vanishing puddle', concept:'Evaporation and boiling', count:'Quick check 2 of 3',
+        prompt:'A puddle on the stone path is gone by lunchtime. It never got anywhere near boiling. Where did the water go?',
+        options:[
+          {t:'Into the air, as invisible water vapour, a few particles at a time', ok:true},
+          {t:'It soaked into the stones', why:'Stones soak up a little, but a puddle on a tin tray, which soaks up nothing, dries up too. The water must go somewhere else.'},
+          {t:'The sun destroyed it', why:'Particles aren’t destroyed. The same water particles must still be somewhere.'},
+          {t:'Nowhere: puddles only dry once they reach 100 °C', why:'That’s boiling. Puddles dry at ordinary temperatures, much more slowly.'}],
+        help:['Which change turns a liquid into a gas without boiling?','Think of the fastest particles at the top of the puddle.','Evaporation: the fastest particles at the surface escape into the air as water vapour.'],
+        right:'Evaporation. The same water particles, now spread out in the air where you can’t see them.'}, next),
+      next => runQ(box, {item:'Where evaporation happens', concept:'Evaporation and boiling', count:'Quick check 3 of 3',
+        prompt:'Where in a glass of water does evaporation happen?',
+        options:[
+          {t:'Only at the surface, where particles can break away into the air', ok:true},
+          {t:'All through the water, with bubbles', why:'That’s boiling. Bubbles form all through the liquid once it is hot enough.'},
+          {t:'At the bottom, where the glass is warmest', why:'Particles at the bottom are surrounded by other particles. Where could one escape into the air?'},
+          {t:'Only inside the ice cube', why:'Ice melts. Evaporation is a liquid turning into a gas.'}],
+        help:['Evaporation is a liquid turning into a gas without boiling.','To escape into the air, a particle has to be next to the air.','At the surface. Only a particle at the top can break away into the air.'],
+        right:'Only at the surface. Keep that in mind when you guess how fast your glass will change.', nextLabel:'Finish the letter'}, next)
+    ], () => finishPart('p2'));
+  }
+}
+
+/* ---------- Part 3: set up the watch ---------- */
+function p3(){
+  stage(h('div',{class:'stagecard'}, svgFrom(glassPic('ice', false, false, false, 360)), h('div',{class:'stagefoot'}, h('span',null,'One ice cube in a small clear glass. Lesson 14, ebook p. 38.'))));
+  const box = $('journal');
+  chain([
+    next => runQ(box, {item:'Choosing a warm spot', concept:'Planning a fair test', count:'Step 1',
+      lead: h('p',{class:'note'}, 'The lesson says to put the glass in a warm place. Where in our house will you put it?'),
+      prompt:'Choose a spot for your glass.', type:'custom',
+      mount(body, ctl){
+        const spots = [
+          {v:'sill', t:'A sunny windowsill', s:'Warm, and you can see it easily', ok:true, say:'Good choice. The sun through the window will warm it, and you can check it without moving it.'},
+          {v:'shelf', t:'A shady shelf inside', s:'Out of the way', ok:true, say:'That works, though it will be slower. Make sure it’s somewhere nobody knocks it.'},
+          {v:'fridge', t:'In the fridge', s:'Safe from being knocked', ok:false, why:'The fridge is cold, so the ice would barely melt. Lesson 14 needs a warm place.'},
+          {v:'freezer', t:'In the freezer', s:'Keeps it clean', ok:false, why:'In the freezer, the ice won’t melt at all. Choose a warm place.'}];
+        const grid = h('div',{class:'tiles'});
+        spots.forEach(sp => {
+          const b = h('button',{class:'tile'}, h('span',{class:'tt'}, sp.t), h('span',{class:'ts'}, sp.s));
+          b.addEventListener('click', () => {
+            if (b.disabled) return;
+            if (sp.ok) { S.spot = sp.t; save(); b.classList.add('right'); [...grid.children].forEach(x => x.disabled = true); ctl.right(); grid.after(h('div',{class:'fb info'}, sp.say)); }
+            else { b.classList.add('wrong'); b.disabled = true; ctl.wrong(sp.why, sp.t); }
+          });
+          grid.append(b);
+        });
+        body.append(grid);
+      },
+      help:['Ice melts when it’s warmed.','Which of these places is warm?','A sunny windowsill is best: warm, and easy to check.'],
+      right:'Your glass will stay there all the way through, so don’t move it.'}, next),
+    next => {
+      stage(h('div',{class:'stagecard'}, h('div',{class:'row',style:'justify-content:center'}, svgFrom(glassPic('ice', false, false, false, 180)), svgFrom(glassPic('ice', true, false, false, 180))),
+        h('div',{class:'stagefoot'}, h('span',null,'Thomas’s challenge: the same glass twice, one with a cover.'))));
+      pickOne(box, {count:'Step 2',
+        lead: h('div',{class:'speech'}, h('b',null,'Mrs Hartley: '), '“Thomas says a crack lets the water out. Here’s a way to test him. Set up a second glass, the same as the first, but cover its top with cling wrap or a saucer. If a crack lets the water out, would a cover stop it? Think about it. You can decide.”'),
+        prompt:'Will you set up the covered glass too?',
+        options:[
+          {v:true, t:'Yes: two glasses, one covered', say:'You’ll need a second glass of the same kind, a second ice cube of the same size, and cling wrap (best) or a saucer.'},
+          {v:false, t:'No: just one glass, as in the book', say:'That’s fine. You’ll still see what happens, though it will be harder to prove Thomas wrong. You can try the covered glass another day.'}],
+        then(v){ S.covered = v; save(); next(); }});
+    },
+    next => {
+      if (!S.covered) { next(); return; }
+      runQ(box, {item:'What stays the same in a fair test', concept:'Planning a fair test', count:'Step 3 of 5',
+        lead: h('p',{class:'note'}, 'Thomas will say your covered glass is a trick unless it’s a fair test. Only the cover should be different.'),
+        prompt:'Tap everything that must be the same for both glasses, then check.', type:'custom',
+        mount(body, ctl){
+          const items = [
+            {k:'spot', t:'The spot they stand in', same:true},
+            {k:'cube', t:'The size of the ice cube', same:true},
+            {k:'glass', t:'The kind of glass', same:true},
+            {k:'cover', t:'Whether it has a cover', same:false},
+            {k:'start', t:'The time you put the ice in', same:true}];
+          const on = {};
+          const grid = h('div',{class:'opts'});
+          items.forEach(it => { const b = h('button',{class:'opt'}, h('span',null,it.t)); b.addEventListener('click', () => { on[it.k] = !on[it.k]; b.classList.toggle('on', !!on[it.k]); }); grid.append(b); });
+          const check = h('button',{class:'btn sky', style:'margin-top:10px'}, 'Check');
+          check.addEventListener('click', () => {
+            const wrongOn = items.filter(it => on[it.k] && !it.same), missed = items.filter(it => !on[it.k] && it.same);
+            if (!wrongOn.length && !missed.length) { [...grid.children].forEach(x => x.disabled = true); check.remove(); ctl.right(); return; }
+            let why = '';
+            if (wrongOn.length) why = 'The cover is the one thing that’s meant to be different. That’s what you’re testing. ';
+            if (missed.length) why += `Something else would make it unfair if it were different: think about ${missed.length === 1 ? 'one more thing' : missed.length + ' more things'} on the list.`;
+            ctl.wrong(why.trim(), 'chose ' + items.filter(it => on[it.k]).map(it => it.k).join(', '));
+          });
+          body.append(grid, check);
+        },
+        help:['Only the thing you’re testing should be different.','What are you testing? Then everything else must match, including when you start.','Same spot, same size ice cube, same kind of glass, same start time. Only the cover is different.'],
+        right:'Only the cover differs. So if the two glasses end up different, the cover must be the reason.'}, next);
+    },
+    next => {
+      const two = !!S.covered;
+      box.replaceChildren(
+        h('p',{class:'qcount'}, S.covered ? 'Step 4 of 5' : 'Step 3 of 4'),
+        h('p',{class:'prompt'}, 'Your predictions. There are no wrong answers here: you’ll check them against what really happens.'));
+      const choose = (label, key) => {
+        const grid = h('div',{class:'pics3'});
+        const opts = [['lower','Lower than the mark'],['same','At the mark'],['higher','Higher than the mark']];
+        opts.forEach(([v,t]) => {
+          const b = h('button',{class:'picbtn' + (S.pred[key] === v ? ' on' : '')}, svgFrom(glassPic(v, key === 'covered', false, false)), h('span',null,t));
+          b.addEventListener('click', () => { S.pred[key] = v; save(); [...grid.children].forEach(x => x.classList.remove('on')); b.classList.add('on'); ready(); });
+          grid.append(b);
+        });
+        return [h('p',{style:'font-weight:600;margin-top:10px'}, label), grid];
+      };
+      const why = h('textarea',{'aria-label':'Because'});
+      why.value = S.pred.because || '';
+      why.addEventListener('input', () => { S.pred.because = why.value; save(); GR.write({prompt:'Prediction: because', text: why.value, area:'SC'}); ready(); });
+      const go = h('button',{class:'btn'}, 'Next');
+      go.addEventListener('click', () => {
+        GR.write({prompt:'Prediction: open glass', text: S.pred.open || '', area:'SC'});
+        if (two) GR.write({prompt:'Prediction: covered glass', text: S.pred.covered || '', area:'SC'});
+        next();
+      });
+      function ready(){ go.disabled = !(S.pred.open && (!two || S.pred.covered) && (S.pred.because || '').trim().length >= 8); }
+      box.append(
+        ...choose(two ? 'At my later look, the open glass will be…' : 'At my later look, my glass will be…', 'open'),
+        ...(two ? choose('…and the covered glass will be…', 'covered') : []),
+        h('div',{class:'field'}, h('label',null,'Because…'), why, h('span',{class:'note'}, 'One sentence is enough. Say what you think the particles will do.')),
+        h('div',{class:'row',style:'margin-top:12px'}, go));
+      ready();
+    },
+    next => {
+      const two = !!S.covered;
+      stage(h('div',{class:'stagecard'}, h('div',{class:'row',style:'justify-content:center'}, svgFrom(glassPic('ice', false, false, false, 180)), two ? svgFrom(glassPic('ice', true, false, false, 180)) : ''),
+        h('div',{class:'stagefoot'}, h('span',null, `Your spot: ${S.spot || 'a warm place'}.`))));
+      const ticks = [
+        two ? 'Two glasses of the same kind, side by side' : 'A small clear glass',
+        two ? 'One ice cube in each, the same size' : 'One ice cube in it',
+        two ? 'Cling wrap or a saucer over one of them' : null,
+        `On your spot: ${S.spot || 'a warm place'}`].filter(Boolean);
+      const boxes = ticks.map(t => { const c = h('input',{type:'checkbox'}); c.addEventListener('change', ready); return [c, h('label',{class:'tickline'}, c, h('span',null,t))]; });
+      const go = h('button',{class:'btn copper'}, 'The ice is in. Start the watch');
+      function ready(){ go.disabled = !boxes.every(([c]) => c.checked); }
+      go.addEventListener('click', () => { S.setupAt = Date.now(); save(); next(); });
+      box.replaceChildren(h('p',{class:'qcount'}, S.covered ? 'Step 5 of 5' : 'Step 4 of 4'), h('p',{class:'prompt'}, 'Now set it up for real. Tick each one as you do it.'), ...boxes.map(b => b[1]), h('div',{class:'row',style:'margin-top:14px'}, go));
+      ready();
+    }
+  ], () => finishPart('p3'));
+}
+
+/* ---------- Part 4: the model, while it melts ---------- */
+function p4(){
+  const {sim, counter, ctrls} = simStage('melt');
+  const box = $('journal');
+  const warm = h('button',{class:'btn copper small'}, 'Let the sun warm the glass');
+  warm.addEventListener('click', () => { sim.heat(true); warm.disabled = true; warm.textContent = 'Warming…'; });
+  ctrls.append(warm);
+  let melted = false, drops = 0;
+  const showCount = () => counter.replaceChildren(h('span',null, melted ? 'Melted' : 'Ice'), h('span',null,'Drops on the outside: ', h('b',null,String(drops))));
+  showCount();
+  sim.on('drop', () => { drops++; showCount(); });
+  journal(
+    h('p',{class:'eyebrow'}, `Part 4 · your ice went in at ${clock(S.setupAt || Date.now())}`),
+    h('h3',null,'A model of your glass'),
+    h('p',{style:'margin-top:8px'}, 'This is a pretend magnifying glass on your glass, sped up. The block at the bottom is your ice cube. The loose particles outside are water vapour that’s always in the room’s air.'),
+    h('p',{style:'margin-top:8px'}, 'Tap “Let the sun warm the glass”, and watch the ice and the outside of the glass closely.'),
+    h('p',{class:'note',style:'margin-top:8px',id:'waitNote'}, 'Watch until the ice has melted.'));
+  sim.on('shaking', () => { const n = $('waitNote'); if (n) n.textContent = 'Keep watching…'; });
+  sim.on('melted', () => {
+    melted = true; showCount();
+    setTimeout(() => chain([
+      next => runQ(box, {item:'How the ice melted in the model', concept:'Melting and freezing', count:'Question 1 of 2',
+        prompt:'What happened to the ice’s particles as the sun warmed them?',
+        options:[
+          {t:'They vibrated harder and harder, then broke free and slid past one another', ok:true},
+          {t:'They stayed still, then suddenly melted', why:'Look again at the model: the ice was never still. What happened to its vibrating as it warmed?'},
+          {t:'They turned into new water particles', why:'Count them: the same particles are there. Only how they move has changed.'},
+          {t:'They got bigger until they filled the glass', why:'Particles don’t grow. They spread across the bottom because they can now slide.'}],
+        help:['What were the particles in the ice doing before you tapped the button?','Warming gives particles more energy. What would more energy do to vibrating particles?','They vibrated harder until they broke free of their places and could slide: melting.'],
+        right:'That’s melting. The same particles, now free to slide, which is why the water spreads across the bottom of the glass.'}, next),
+      next => runQ(box, {item:'Drops on the outside of the glass', concept:'Condensation', count:'Question 2 of 2',
+        lead: drops ? h('p',{class:'note'}, `In the model, ${drops} water particle${drops === 1 ? '' : 's'} stuck to the outside of the glass.`) : '',
+        prompt:'Particles stuck to the outside of the cold glass. Where did they come from?',
+        options:[
+          {t:'Water vapour in the room’s air, which slowed down on the cold glass and turned back into liquid', ok:true},
+          {t:'Water from the ice, seeping out through the glass', why:'Watch the model again: did any particle go through the glass wall? Glass doesn’t let water through.'},
+          {t:'The cold glass made new water', why:'Nothing makes new water particles. These came from somewhere. Where were they before they stuck?'},
+          {t:'It’s the ice sweating', why:'Ice doesn’t sweat. Where were those particles before they landed on the glass?'}],
+        help:['Before they stuck, those particles were flying about outside the glass.','The air has invisible water vapour in it. What happens to vapour that touches something cold?','Water vapour from the air touched the cold glass, slowed down, and turned back into liquid: condensation.'],
+        right:'Condensation. That was the sweating lemonade jug, too.', nextLabel:'Go and look at your real glass'}, next)
+    ], () => {
+      box.replaceChildren(
+        h('p',{class:'eyebrow'}, 'Now, the real thing'),
+        h('h3',null,'Go and look at your glass'),
+        h('p',{style:'margin-top:8px'}, `Your ice went in at ${clock(S.setupAt || Date.now())}. Is it melting yet? Is the outside of the glass wet or dry? Look closely, but don’t move the glass or touch the ice.`),
+        h('p',{style:'margin-top:8px'}, 'Real ice takes much longer than the model, often half an hour to an hour. Look now and then. When all the ice has melted, come back and open part 5.'),
+        h('div',{class:'row',style:'margin-top:14px'}, h('button',{class:'btn copper', onclick: () => finishPart('p4')}, 'I’ll come back when it’s melted')));
+    }), 900);
+  });
+}
+
+/* ---------- Part 5: the ice has melted ---------- */
+function p5(){
+  const two = !!S.covered;
+  const box = $('journal');
+  const glasses = (lvl, drops) => h('div',{class:'row',style:'justify-content:center'}, svgFrom(glassPic(lvl, false, drops, false, 180)), two ? svgFrom(glassPic(lvl, true, drops, false, 180)) : '');
+  stage(h('div',{class:'stagecard'}, glasses('ice', false), h('div',{class:'stagefoot'}, h('span',null,'Look at your real glass, not this picture.'))));
+  chain([
+    next => {
+      box.replaceChildren(h('p',{class:'qcount'}, 'Check 1'), h('p',{class:'prompt'}, 'Has all the ice melted?'),
+        h('div',{class:'row'},
+          h('button',{class:'btn', onclick: next}, 'Yes, it’s all water now'),
+          h('button',{class:'btn ghost', onclick: () => {
+            box.append(h('div',{class:'fb info'}, `That’s fine. It went in ${S.setupAt ? sinceText(S.setupAt) + ' ago' : 'a little while ago'}. Ice in a glass often takes half an hour to an hour. Come back when it has all melted.`),
+              h('div',{class:'row',style:'margin-top:10px'}, h('button',{class:'btn ghost', onclick: hub}, 'Back to the watch')));
+          }}, 'Not yet')));
+    },
+    next => {
+      S.meltedAt = Date.now();
+      if (S.setupAt) S.meltMins = Math.max(1, Math.round((S.meltedAt - S.setupAt) / 60000));
+      save();
+      pickOne(box, {count:'Check 2',
+        prompt: two ? 'Look at the outside of your glasses, especially low down. What do you see?' : 'Look at the outside of your glass, especially low down. What do you see?',
+        options:[
+          {v:'drops', t:'Drops or mist on the outside'},
+          {v:'dry', t:'It’s dry', say:'That’s a real result too. On a dry day, there’s less water vapour in the air, so fewer drops form. The drops may also have formed and dried again while the glass warmed up.'},
+          {v:'unsure', t:'I can’t tell'}],
+        then(v){ S.outside = v; save(); GR.write({prompt:'What I saw on the outside of the glass', text: v, area:'SC'}); next(); }});
+    },
+    next => runQ(box, {item:'Drops on my real glass', concept:'Condensation', count:'Check 3',
+      lead: h('p',{class:'note'}, S.outside === 'drops' ? 'You saw drops on the outside of your glass.' : 'Whether or not you saw any today:'),
+      prompt: S.outside === 'drops' ? 'Where did the drops on the outside of your glass come from?' : 'When drops do form on the outside of a cold glass, where do they come from?',
+      options:[
+        {t:'Water vapour in the air, cooled by the cold glass', ok:true},
+        {t:'Meltwater seeping through the glass', why:'If water could seep through, Thomas would be right about the morning-room glasses. Glass doesn’t let water through. The model showed where the particles came from.'},
+        {t:'The cold made new water on the glass', why:'Nothing makes new water particles. Where were they before they landed on the glass?'},
+        {t:'Water I spilt putting the ice in', why:'Possibly, if you spilt some. But drops form on cold glasses even when nobody spills anything. Think back to the lemonade jug.'}],
+      help:['Think back to the model in part 4.','The particles were flying about outside before they stuck.','Water vapour from the room’s air touched the cold glass and condensed into drops.'],
+      right:'Condensation, from the room’s air. Nothing came through the glass.'}, next),
+    next => {
+      stage(h('div',{class:'stagecard'}, glasses('same', S.outside === 'drops'), h('div',{class:'stagefoot'}, h('span',null,'Mark the level on the side of the glass, level with the top of the water.'))));
+      const mins = S.meltMins;
+      const minsIn = h('input',{type:'number', min:'1', max:'600', inputmode:'numeric', value: mins ? String(mins) : ''});
+      const depth = h('input',{type:'number', min:'0', max:'200', inputmode:'numeric', value: S.depth || ''});
+      const c1 = h('input',{type:'checkbox'});
+      const go = h('button',{class:'btn copper'}, 'Level marked');
+      const ready = () => { go.disabled = !c1.checked; };
+      c1.addEventListener('change', ready);
+      go.addEventListener('click', () => {
+        S.meltMins = Number(minsIn.value) || S.meltMins; S.depth = depth.value; S.meltedAt = Date.now(); save();
+        GR.write({prompt:'Minutes for the ice to melt', text: String(S.meltMins || ''), area:'SC'});
+        if (S.depth) GR.write({prompt:'Water depth when melted (mm)', text: String(S.depth), area:'MA'});
+        next();
+      });
+      box.replaceChildren(
+        h('p',{class:'qcount'}, 'Check 4'),
+        h('p',{class:'prompt'}, 'Now mark the water level, and note what you found.'),
+        h('label',{class:'tickline'}, c1, h('span',null, two ? 'I’ve marked the water level on both glasses, with a pen line or the top edge of a sticky note' : 'I’ve marked the water level with a pen line or the top edge of a sticky note')),
+        h('div',{class:'field'}, h('label',null,'How many minutes did your ice take to melt?'), minsIn,
+          h('span',{class:'note'}, S.setupAt ? `It went in at ${clock(S.setupAt)}. It’s now ${clock(Date.now())}, so about ${mins} minutes. Change it if you noticed earlier.` : 'Your best guess is fine.')),
+        h('div',{class:'field'}, h('label',null,'If you have a ruler: how deep is the water, in millimetres? (You can skip this.)'), depth,
+          h('span',{class:'note'}, 'Stand the ruler outside the glass, with 0 at the inside bottom of the glass, not the table.')),
+        h('div',{class:'row',style:'margin-top:14px'}, go));
+      ready();
+    },
+    next => runQ(box, {item:'Same particles after melting', concept:'Particles stay the same when matter changes state', count:'Check 5',
+      prompt:'Is the water now in your glass made of the same particles that were in the ice cube?',
+      options:[
+        {t:'Yes, the same particles, now sliding past one another', ok:true},
+        {t:'No, melting made new water particles', why:'No new particles are made when ice melts. Only how they move changes.'},
+        {t:'Only half of them; the rest were destroyed', why:'Particles aren’t destroyed. All of the ice’s particles are still there.'}],
+      help:['Think of the model in part 4: did the number of particles change?','Melting changes how particles move, not what they are.','Yes. The same particles, now free to slide.'],
+      right:'Yes. Keep watching them. The question now is whether they’ll all stay in your glass.', nextLabel:'Done for now'}, next)
+  ], () => {
+    box.replaceChildren(
+      h('p',{class:'eyebrow'}, 'Leave it now'),
+      h('h3',null,'Don’t move your glass'),
+      h('p',{style:'margin-top:8px'}, `You marked the level at ${clock(S.meltedAt)}. Leave ${two ? 'both glasses' : 'your glass'} exactly where ${two ? 'they are' : 'it is'}.`),
+      h('p',{style:'margin-top:8px'}, 'Come back for part 6 after quiet time this afternoon, and look again tomorrow morning. You can record more than one look.'),
+      h('div',{class:'row',style:'margin-top:14px'}, h('button',{class:'btn copper', onclick: () => finishPart('p5')}, 'See you later')));
+  });
+}
+
+/* ---------- Part 6: the later look, and the decision ---------- */
+function p6(){
+  const two = !!S.covered;
+  const box = $('journal');
+  function lookLine(l){ return `${dayName(l.t)} ${clock(l.t)}: open glass ${({lower:'lower than the mark',same:'at the mark',higher:'higher than the mark'})[l.open]}` + (two ? `; covered glass ${({lower:'lower than the mark',same:'at the mark',higher:'higher than the mark'})[l.covered]}${l.mist ? ', with drops under the cover' : ''}` : ''); }
+  function looks(){
+    stage(h('div',{class:'stagecard'}, h('div',{class:'row',style:'justify-content:center'}, svgFrom(glassPic('same', false, false, false, 180)), two ? svgFrom(glassPic('same', true, false, false, 180)) : ''),
+      h('div',{class:'stagefoot'}, h('span',null,`You marked the level at ${clock(S.meltedAt || Date.now())} on ${dayName(S.meltedAt || Date.now())}.`))));
+    const since = S.meltedAt ? (Date.now() - S.meltedAt) / 3600000 : 99;
+    box.replaceChildren(
+      h('p',{class:'eyebrow'}, 'Part 6'),
+      h('h3',null,'The later look'),
+      since < 2 ? h('div',{class:'fb info'}, `You marked the level only ${sinceText(S.meltedAt)} ago. Evaporation is slow, so there may be nothing to see yet. You can record a look now anyway, and another later.`) : '',
+      h('p',{style:'margin-top:8px'}, 'Get down level with the mark and look closely at the top of the water.'),
+      S.looks.length ? h('div',{class:'looks'}, h('p',{style:'font-weight:600'}, 'Your looks so far'), ...S.looks.map(l => h('div',{class:'look'}, lookLine(l)))) : '',
+      h('div',{class:'row',style:'margin-top:14px'},
+        h('button',{class:'btn', onclick: record}, S.looks.length ? 'Record another look' : 'Record a look'),
+        S.looks.length ? h('button',{class:'btn copper', onclick: decide}, 'I’m ready to decide what happened') : ''),
+      S.looks.length ? h('p',{class:'note',style:'margin-top:8px'}, 'If you can’t see a change yet, leave it and look again tomorrow. Your looks are saved.') : '');
+  }
+  function record(){
+    const look = {t: Date.now()};
+    chain([
+      next => pickOne(box, {pics:true, count:'Your look',
+        prompt: two ? 'The open glass: where is the top of the water now?' : 'Where is the top of the water now?',
+        options:[
+          {v:'lower', t:'Lower than the mark', pic: glassPic('lower', false, false, false)},
+          {v:'same', t:'At the mark', pic: glassPic('same', false, false, false)},
+          {v:'higher', t:'Higher than the mark', pic: glassPic('higher', false, false, false)}],
+        then(v){ look.open = v; next(); }}),
+      next => { if (!two) { next(); return; } pickOne(box, {pics:true, count:'Your look',
+        prompt:'The covered glass: where is the top of the water now?',
+        options:[
+          {v:'lower', t:'Lower than the mark', pic: glassPic('lower', true, false, false)},
+          {v:'same', t:'At the mark', pic: glassPic('same', true, false, false)},
+          {v:'higher', t:'Higher than the mark', pic: glassPic('higher', true, false, false)}],
+        then(v){ look.covered = v; next(); }}); },
+      next => { if (!two) { next(); return; } pickOne(box, {count:'Your look',
+        prompt:'Look at the underside of the cover and the inside of the glass above the water. Any drops or mist?',
+        options:[{v:true, t:'Yes, drops or mist'}, {v:false, t:'No'}],
+        then(v){ look.mist = v; next(); }}); }
+    ], () => {
+      S.looks.push(look); save();
+      GR.write({prompt:'Look ' + S.looks.length, text: lookLine(look), area:'SC'});
+      looks();
+    });
+  }
+  function decide(){
+    const last = S.looks[S.looks.length - 1];
+    const anyLower = S.looks.some(l => l.open === 'lower');
+    const coverHeld = two && last.covered !== 'lower';
+    let caseK;
+    if (anyLower && two && coverHeld) caseK = 'clean';
+    else if (anyLower && two && !coverHeld) caseK = 'leakyCover';
+    else if (anyLower) caseK = 'oneGlass';
+    else if (S.looks.some(l => l.open === 'higher')) caseK = 'higher';
+    else caseK = 'noChange';
+    const steps = [];
+    /* compare with her prediction */
+    steps.push(next => {
+      const say = {open: S.pred.open, covered: S.pred.covered};
+      const word = v => ({lower:'lower than the mark', same:'at the mark', higher:'higher than the mark'})[v] || 'not chosen';
+      box.replaceChildren(
+        h('p',{class:'qcount'}, 'Your prediction'),
+        h('div',{class:'mine'}, h('b',null,'You predicted: '), `the open glass ${word(say.open)}` + (two ? `, the covered glass ${word(say.covered)}` : '') + '.'),
+        S.pred.because ? h('div',{class:'mine'}, h('b',null,'Because: '), S.pred.because) : '',
+        h('div',{class:'mine'}, h('b',null,'You saw: '), lookLine(last) + '.'),
+        h('p',{style:'margin-top:10px'}, say.open === last.open && (!two || say.covered === last.covered) ? 'Your prediction matched what happened.' : 'What happened wasn’t quite what you predicted. That’s what investigations are for: now you know something you didn’t before.'),
+        h('div',{class:'row',style:'margin-top:12px'}, h('button',{class:'btn', onclick: next}, 'Next')));
+    });
+    if (caseK === 'noChange') {
+      steps.push(next => {
+        box.replaceChildren(
+          h('p',{class:'qcount'}, 'No change you can see'),
+          h('div',{class:'fb info'}, 'That’s a real result. Evaporation is slow: only a few of the fastest particles at the surface escape at a time, and a small glass has only a little surface. In a day, the level may drop by a millimetre or less.'),
+          h('p',{style:'margin-top:10px'}, 'You could look again tomorrow, or carry on with the model and come back to your glass later.'),
+          h('div',{class:'row',style:'margin-top:12px'},
+            h('button',{class:'btn ghost', onclick: hub}, 'I’ll look again tomorrow'),
+            h('button',{class:'btn', onclick: next}, 'Carry on with the model')));
+      });
+    }
+    if (caseK === 'leakyCover') {
+      steps.push(next => {
+        box.replaceChildren(h('p',{class:'qcount'}, 'A puzzle'),
+          h('div',{class:'fb info'}, 'Your covered glass went down too. Check the cover: is it sealed all the way round? A saucer leaves a gap, and cling wrap can come loose. Vapour can slip out through any gap. If the cover is sealed and it still went down, tell whoever is teaching. It’s worth a second try.'),
+          h('div',{class:'row',style:'margin-top:12px'}, h('button',{class:'btn', onclick: next}, 'Next')));
+      });
+    }
+    if (caseK === 'higher') {
+      steps.push(next => {
+        box.replaceChildren(h('p',{class:'qcount'}, 'A puzzle'),
+          h('div',{class:'fb info'}, 'Higher than the mark is a surprise. Did someone top it up, or did the sticky note slip? Did a drink get poured in by mistake? Water can’t appear from nowhere, so something has changed. Look again tomorrow, or carry on with the model.'),
+          h('div',{class:'row',style:'margin-top:12px'}, h('button',{class:'btn ghost', onclick: hub}, 'I’ll look again tomorrow'), h('button',{class:'btn', onclick: next}, 'Carry on')));
+      });
+    }
+    /* the best clue (only when the covered glass gave a clean result) */
+    if (caseK === 'clean') steps.push(next => runQ(box, {item:'The best clue', concept:'Testing explanations with evidence', count:'Decide 1 of 3',
+      prompt:'Which of your observations is the best clue to where the water went?',
+      options:[
+        {t:'The covered glass stayed at its mark, but the open glass went down', ok:true},
+        {t:'The ice melted first', why:'True, but both glasses melted. Which observation was different between them?'},
+        {t:'The water still looks clear', why:'True, but it doesn’t tell you where the missing water went. What was different between your two glasses?'},
+        {t:'The glasses felt warm', why:'Both were warm. Look for the observation that was different between them.'}],
+      help:['Your fair test had only one difference between the glasses.','The cover was the only difference. So what did the cover change?','The covered glass kept its water and the open one didn’t. Whatever took the water was stopped by the cover.'],
+      right:'Only the cover was different, so the cover made the difference. Whatever took the water couldn’t get past a cover.'}, next));
+    /* the three explanations */
+    steps.push(next => {
+      const fb = {
+        clean: {T:'If the glass leaked, would a cover on top stop a crack in the side? Your covered glass kept its water.', C:'The sun shone on your covered glass just as much. If the sun burnt water away, that one would have gone down too.'},
+        oneGlass: {T:'Look under and around your glass. Is there a puddle, or a crack? Water seeping out would have to go somewhere you could see.', C:'Particles aren’t burnt away to nothing. They’re never destroyed. So where could they be?'},
+        other: {T:'Glass doesn’t let water through, and a crack would leave a puddle you could see.', C:'Particles aren’t burnt away to nothing. They’re never destroyed. So where could they be?'}
+      }[caseK === 'clean' ? 'clean' : (caseK === 'oneGlass' ? 'oneGlass' : 'other')];
+      runQ(box, {item:'Who is right', concept:'Testing explanations with evidence', count: caseK === 'clean' ? 'Decide 2 of 3' : 'Decide',
+        lead: caseK === 'oneGlass' ? h('p',{class:'note'}, 'With one glass, you can’t prove it as strongly as with a covered one. But you can still reason it out.') : (caseK === 'noChange' || caseK === 'higher' ? h('p',{class:'note'}, 'Think about the morning-room glasses, which did go down.') : ''),
+        prompt:'So who is right about the morning-room glasses?',
+        options:[
+          {t:'Thomas: the glasses leak through a crack', why: fb.T},
+          {t:'Cook: the sun burns the water away to nothing', why: fb.C},
+          {t:'Neither: the water evaporates into the air, a few particles at a time', ok:true}],
+        help:['Think about the vanishing puddle in part 2.','Where do particles go when they escape from the surface of a liquid?','The water evaporates. The same particles escape from the surface into the air as invisible water vapour.'],
+        right: caseK === 'clean' ? 'Evaporation. Your covered glass proved it: the cover trapped the escaping particles, so they couldn’t leave.' : 'Evaporation. The same particles escape from the surface into the air.', nextLabel:'See it in the model'}, next);
+    });
+    /* the model: open and covered */
+    steps.push(next => {
+      const {sim, counter, ctrls} = simStage('evap');
+      let lidOn = false;
+      const lidBtn = h('button',{class:'btn ghost small'}, 'Put the cover on');
+      const again = h('button',{class:'btn copper small'}, 'Start again from the mark');
+      const showC = () => { const st = sim.stats(); counter.replaceChildren(h('span',null,'Escaped into the room: ', h('b',null,String(st.escaped))), h('span',null, lidOn ? 'Cover on' : 'Cover off')); };
+      lidBtn.addEventListener('click', () => { lidOn = !lidOn; sim.setLid(lidOn); lidBtn.textContent = lidOn ? 'Take the cover off' : 'Put the cover on'; showC(); });
+      again.addEventListener('click', () => { sim.reset(); sim.setLid(lidOn); sim.heat(true); showC(); });
+      ctrls.append(lidBtn, again);
+      sim.on('escape', showC);
+      sim.heat(true); showC();
+      const tried = {open:false, lid:false};
+      const t0 = Date.now();
+      const tick = setInterval(() => { if (!SIM) { clearInterval(tick); return; } if (lidOn) tried.lid = true; else if (Date.now() - t0 > 4000) tried.open = true; if (tried.open && tried.lid) { clearInterval(tick); askLid(); } }, 1000);
+      box.replaceChildren(
+        h('p',{class:'eyebrow'}, 'The model'),
+        h('h3',null,'Your glass, magnified and sped up'),
+        h('p',{style:'margin-top:8px'}, 'Watch the surface of the water. A particle that breaks away flashes yellow. Watch the level against your mark.'),
+        h('p',{style:'margin-top:8px'}, 'Then put the cover on, start again from the mark, and watch what the escaping particles do now.'),
+        h('p',{class:'note',style:'margin-top:8px'}, 'A question appears once you’ve tried it with the cover off and on.'));
+      function askLid(){
+        runQ(box, {item:'Why the covered glass keeps its water', concept:'Explaining with the particle model', count:'Decide',
+          prompt:'With the cover on, why does the water stay near the mark?',
+          options:[
+            {t:'Escaping particles hit the cover, gather as drops and fall back in, so none leave the glass', ok:true},
+            {t:'The cover stops the particles moving', why:'Watch again: particles still break away from the surface. What happens to them next?'},
+            {t:'The cover keeps the sun off', why:'The sun shines through cling wrap, and in the model the warming is the same with the cover on. What do the escaping particles do?'},
+            {t:'The cover pushes the water down', why:'The cover doesn’t touch the water. Watch where the escaping particles go.'}],
+          help:['Particles still escape from the surface with the cover on.','Where do they go when they reach the cover?','They hit the cover, gather as drops, and fall back in. Nothing leaves, so the level holds.'],
+          right:'The drops under your real cover were those particles, caught on their way out.', nextLabel:'One last question'}, next);
+      }
+    });
+    steps.push(next => runQ(box, {item:'Where the missing water is now', concept:'Particles stay the same when matter changes state', count:'Decide',
+      prompt:'The water particles that left your open glass: where are they now?',
+      options:[
+        {t:'Spread through the air of the house, as invisible water vapour', ok:true},
+        {t:'Gone for ever: destroyed', why:'Particles are never destroyed. They’re somewhere. Where did they go when they escaped?'},
+        {t:'Inside the glass itself', why:'Glass doesn’t soak up water. Watch the model: where do the escaping particles go?'},
+        {t:'They turned into air', why:'They’re still water particles, mixed in with the air. They don’t turn into something else.'}],
+      help:['They escaped from the surface. Then where did they go?','In the model, they flew off into the room.','Into the room’s air as water vapour. The same water particles, just spread out and invisible.'],
+      right:'They’re in the air around you. Some might even end up as drops on the next cold glass in the kitchen.', nextLabel:'On to my report'}, next));
+    chain(steps, () => finishPart('p6'));
+  }
+  looks();
+}
+
+/* ---------- Part 7: the report ---------- */
+function p7(){
+  stagePic(INTRO_PIC, 'Mrs Hartley is waiting for your report.');
+  const box = $('journal');
+  chain([
+    next => {
+      const ta = h('textarea',{'aria-label':'My report to Mrs Hartley'});
+      ta.value = S.report || '';
+      const go = h('button',{class:'btn'}, 'Send my report');
+      const ready = () => { go.disabled = ta.value.trim().length < 40; };
+      ta.addEventListener('input', () => { S.report = ta.value; save(); GR.write({prompt:'Report to Mrs Hartley', text: ta.value, area:'EN'}); ready(); });
+      go.addEventListener('click', () => { GR.write({prompt:'Report to Mrs Hartley', text: ta.value, area:'EN'}); next(); });
+      box.replaceChildren(
+        h('p',{class:'eyebrow'}, 'Part 7'),
+        h('h3',null,'Your report to Mrs Hartley'),
+        h('p',{style:'margin-top:8px'}, 'Write three or four sentences: what you did, what happened, and why. Put at least one “because” in, using particles.'),
+        S.looks.length ? h('div',{class:'mine'}, h('b',null,'Your last look: '), `${dayName(S.looks[S.looks.length-1].t)} ${clock(S.looks[S.looks.length-1].t)}.`) : '',
+        h('details',{class:'extra'}, h('summary',null,'Stuck starting a sentence? Tap for some starters'),
+          h('ul',null, h('li',null,'I put an ice cube in a glass on…'), h('li',null,'First the ice…, because its particles…'), h('li',null,'By the next morning the water was…'), h('li',null,'The covered glass…, which shows that…'), h('li',null,'So Thomas and Cook are wrong, because…'))),
+        h('div',{class:'field'}, ta, h('span',{class:'note'}, 'It saves as you type.')),
+        h('div',{class:'row',style:'margin-top:12px'}, go));
+      ready();
+    },
+    next => runQ(box, {item:'Wide tray or tall jug', concept:'Evaporation and boiling', count:'A fresh puzzle',
+      lead: h('div',{class:'speech'}, h('b',null,'Cook: '), '“Very well, miss. Then tell me this. I’ve the same amount of water in a wide, flat baking tray and in a tall, narrow jug, side by side on the sill. Which will dry out first?”'),
+      prompt:'Which dries out first?',
+      options:[
+        {t:'The wide tray, because more of its water is at the surface, where particles can escape', ok:true},
+        {t:'The tall jug, because it’s closer to the sun', why:'They’re side by side on the same sill. Think about where particles escape from.'},
+        {t:'Both at the same time, because it’s the same amount of water', why:'Same amount, but spread differently. Where can particles escape from?'},
+        {t:'Neither: water only dries if it boils', why:'Your own glass went down without boiling. That’s evaporation.'}],
+      help:['Remember part 2: where does evaporation happen?','Only particles at the surface can escape. Which has more surface?','The wide tray: it has much more surface, so more particles can escape at once.'],
+      right:'More surface, more escaping. That’s why puddles dry faster than ponds, and why washing is spread out on the line.'}, next),
+    next => {
+      const ta = h('input',{type:'text', 'aria-label':'What I’d like to test next', maxlength:'300'});
+      ta.value = S.next || '';
+      ta.addEventListener('input', () => { S.next = ta.value; save(); GR.write({prompt:'What I would test next', text: ta.value, area:'SC'}); });
+      box.replaceChildren(
+        h('p',{class:'qcount'}, 'Last of all'),
+        h('p',{class:'prompt'}, 'Is there anything about water you’d like to test next? (You can skip this.)'),
+        ta,
+        h('p',{class:'note',style:'margin-top:6px'}, 'Some ideas: Does a breeze make it faster? Does salty water evaporate? Where does the salt go?'),
+        h('div',{class:'row',style:'margin-top:12px'}, h('button',{class:'btn copper', onclick: next}, 'Finish')));
+    }
+  ], () => finishPart('p7'));
+}
+
+/* ---------- End ---------- */
+function showEnd(){
+  pips($('pipsEnd'));
+  $('endPic').replaceChildren(svgFrom(INTRO_PIC));
+  $('endText').replaceChildren(
+    h('p',{class:'eyebrow'}, 'Mystery solved'),
+    h('h2',null, 'No crack, and nothing burnt away'),
+    h('p',null, 'The water in the morning-room glasses was evaporating. A few of the fastest particles at the surface kept breaking away into the air, warmed by the sun and the room. They weren’t destroyed, and they didn’t seep through the glass. They’re in the air of the house now, as invisible water vapour, and some of them will turn up again as drops on the next cold glass.'),
+    h('div',{class:'speech'}, h('b',null,'Mrs Hartley: '), '“Thomas has gone very quiet. Cook says she always suspected as much.”'),
+    h('div',{class:'talk'},
+      h('h3',null,'Before you go'),
+      h('p',{style:'margin-top:6px'}, 'Show your report to whoever is teaching today, and tell them what your glass showed. Then the water can go on a plant.')),
+    h('div',{class:'row'}, h('button',{class:'btn ghost', onclick: hub}, 'Back to the watch')));
+  show('sEnd');
+}
+
+/* ===================== Start ===================== */
+$('btnBegin').addEventListener('click', hub);
+$('btnToHub').addEventListener('click', hub);
+$('btnParentBack').addEventListener('click', intro);
+intro();
+</script>
+<script src="../../home.js"></script>
+</body>
+</html>
