@@ -74,7 +74,8 @@ p{margin:.5em 0}
 .pad button{min-height:66px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:1.8rem;font-weight:700;box-shadow:0 4px 0 var(--bg-2)}
 .pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bg-2)}
 .pad .go{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 0 var(--accent-deep)}
-.pad .del{font-size:1.3rem}
+.pad .del{font-size:1.15rem;background:#fff4d6;border-color:#E3BE5C;display:flex;align-items:center;justify-content:center;gap:6px}
+.pad .del span{font-size:1.5rem;line-height:1}
 .help{display:flex;justify-content:center;margin-top:12px}
 .helpbtn{min-height:48px;border-radius:999px;border:2px solid #E3BE5C;background:#fff4d6;font-weight:700;padding:6px 18px}
 .helpbtn[disabled]{opacity:.4;cursor:default}
@@ -306,7 +307,8 @@ function numberPad(onKey) {
   var pad = h("div", { class: "pad" });
   ["1", "2", "3", "4", "5", "6", "7", "8", "9", "del", "0", "go"].forEach(function (k) {
     var b = h("button", { type: "button", class: k === "go" ? "go" : (k === "del" ? "del" : ""), "aria-label": k === "go" ? "Check" : (k === "del" ? "Delete" : k),
-      text: k === "go" ? "✓" : (k === "del" ? "⌫" : k), onclick: function () { onKey(k); } });
+      text: k === "go" ? "✓" : (k === "del" ? "" : k), onclick: function () { onKey(k); } });
+    if (k === "del") { b.appendChild(h("span", { "aria-hidden": "true", text: "⌫" })); b.appendChild(document.createTextNode("Delete")); }
     pad.appendChild(b);
   });
   keyHandler = function (e) {
