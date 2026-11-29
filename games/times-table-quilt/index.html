@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The Times Table Quilt</title>
+<script src="../../results.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fraunces:opsz,wght@9..144,700&display=swap">
+<style>
+/* The Times Table Quilt: five minutes a day of adaptive, spaced recall of times table facts.
+   Each fact known by heart sews a square of her quilt. Turnarounds share a square.
+   No timer on screen, no points, no streaks. Response times are measured quietly and only
+   used to decide which facts come back and when. */
+:root{
+  --bg:#f6efe1; --bg-2:#efe4cc; --card:#fffaf0; --ink:#2b2420; --muted:#6f6254; --line:#d9c9a8;
+  --accent:#E2557A; --accent-deep:#a83457; --accent-soft:#f8d5df;
+  --ok:#2f7d4f; --ok-bg:#e1f1e2; --hmm:#7a4a12; --hmm-bg:#fbecd2; --gold:#d9a521;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Andika","Trebuchet MS",system-ui,sans-serif;
+  color-scheme:light;
+}
+body.maeve{--accent:#16A08F; --accent-deep:#0c6b5f; --accent-soft:#cfeee9}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.018) 0 2px,transparent 2px 9px);
+  color:var(--ink);font-family:var(--body);font-size:1.15rem;line-height:1.4;min-height:100vh;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(90px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+body.testing .wrap{padding-top:44px}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);color:var(--accent-deep);line-height:1.1}
+h2{font-size:clamp(1.3rem,4vw,1.7rem);color:var(--accent-deep)}
+p{margin:.5em 0}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 5px 0 var(--bg-2)}
+.stack>*+*{margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.btn{font-weight:700;font-size:1.25rem;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:.5em 1.6em;min-height:58px;box-shadow:0 4px 0 var(--accent-deep)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-deep)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line),0 4px 0 var(--bg-2)}
+.btn.small{font-size:1rem;min-height:46px;padding:.4em 1.1em}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:.95rem;padding:8px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.who{font-weight:700;color:var(--muted)}
+
+/* the quilt */
+.quilt{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;touch-action:manipulation}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.95rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:22px;height:22px}
+
+/* choice chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{min-width:64px;min-height:52px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:1.15rem;padding:6px 14px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip small{display:block;font-weight:400;font-size:.75rem}
+
+/* practice */
+.beads{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;list-style:none;margin:0 0 10px;padding:0}
+.beads li{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:#fff}
+.beads li.on{background:var(--accent);border-color:var(--accent)}
+.q{display:flex;align-items:center;justify-content:center;gap:.35em;font-family:var(--display);font-size:clamp(2.8rem,11vw,4.6rem);line-height:1.1;margin:8px 0 6px}
+.ans{min-width:2.3em;border-bottom:5px solid var(--accent);text-align:center;color:var(--accent-deep);min-height:1.1em}
+.fb{min-height:64px;text-align:center;font-weight:700;font-size:1.25rem;border-radius:14px;padding:8px 12px;margin:4px auto 10px;max-width:560px}
+.fb.yes{background:var(--ok-bg);color:var(--ok)}
+.fb.hmm{background:var(--hmm-bg);color:var(--hmm)}
+.fb.info{background:#fff;border:2px solid var(--line)}
+.fb .way{display:block;font-weight:400;font-size:1.1rem;margin-top:4px;color:var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:360px;margin:0 auto}
+.pad button{min-height:66px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:1.8rem;font-weight:700;box-shadow:0 4px 0 var(--bg-2)}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bg-2)}
+.pad .go{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 0 var(--accent-deep)}
+.pad .del{font-size:1.3rem}
+.help{display:flex;justify-content:center;margin-top:12px}
+.helpbtn{min-height:48px;border-radius:999px;border:2px solid #E3BE5C;background:#fff4d6;font-weight:700;padding:6px 18px}
+.helpbtn[disabled]{opacity:.4;cursor:default}
+.pic{display:block;margin:6px auto 0;max-width:100%;height:auto}
+.intro .fact{font-family:var(--display);font-size:clamp(2.4rem,9vw,3.6rem);text-align:center;color:var(--accent-deep);margin:4px 0}
+.intro .way{text-align:center;font-size:1.25rem}
+.tour svg{display:block;margin:8px auto;max-width:100%;height:auto}
+
+/* grown-ups */
+.grown table{width:100%;border-collapse:collapse;font-size:1rem}
+.grown th,.grown td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.grown textarea{width:100%;min-height:90px;font:inherit;font-size:.85rem;border:2px solid var(--line);border-radius:10px;padding:8px}
+.warn{color:#9b2c2c;font-weight:700}
+@media (max-width:520px){ .pad button{min-height:58px} }
+</style>
+</head>
+<body>
+<div class="wrap" id="app" aria-live="polite"></div>
+<script>
+(function () {
+"use strict";
+var G = window.GR || { player: function(){return "unknown";}, key: function(k){return k;}, testing: function(){return false;},
+  start: function(){}, part: function(){}, partDone: function(){}, finish: function(){},
+  ask: function(){ return { miss: function(){}, hint: function(){}, done: function(){}, giveUp: function(){}, missed: function(){return 0;} }; },
+  write: function(){} };
+
+var GAME = "times-table-quilt";
+var WHO = G.player();
+var MAEVE = WHO === "maeve";
+if (MAEVE) document.body.classList.add("maeve");
+if (G.testing && G.testing()) document.body.classList.add("testing");
+
+/* ---------- settings for each girl ---------- */
+var CFG = MAEVE ? {
+  name: "Maeve", tables: [2, 10, 5], top: 10, fast: 4, minQ: 12, maxQ: 30, startQ: 16,
+  learnCap: 4, newPerSession: 3, presumed: [], checksPerSession: 0
+} : {
+  name: WHO === "maggie" ? "Maggie" : "you", tables: [1, 2, 10, 5, 11, 3, 4, 9, 6, 8, 12, 7], top: 12, fast: 3, minQ: 15, maxQ: 45, startQ: 24,
+  learnCap: 6, newPerSession: 3, presumed: [1, 2, 3, 4, 5, 10], checksPerSession: 10
+};
+var TARGET_SECS = 285;   // aim for about five minutes
+var HARD_STOP = 420;     // never run past seven minutes
+var INTERVAL = { 2: 1, 3: 2, 4: 4, 5: 7, 6: 14 };  // days until a fact comes back at each level (a starting point, adapted by her answers)
+var SECURE = 6;
+var PACE = (G.testing && G.testing() && /[?&]fast=1/.test(location.search)) ? 0.05 : 1; // quick pauses for automated testing only
+
+/* ---------- saved record (on this device, separate for each girl) ---------- */
+var KEY = G.key("times-table-quilt-v1");
+function today() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+function blank() { return { v: 1, facts: {}, focus: null, tourDone: false, avgQ: null, sessions: 0, settings: null, log: [] }; }
+function load() {
+  try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.v === 1 && s.facts) return Object.assign(blank(), s); } catch (e) {}
+  return blank();
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+var S = load();
+function tables() { return (S.settings && S.settings.tables) || CFG.tables; }
+function topN() { return (S.settings && S.settings.top) || CFG.top; }
+
+/* ---------- facts ---------- */
+function fk(a, b) { return Math.min(a, b) + "x" + Math.max(a, b); }
+function parts(k) { var p = k.split("x"); return [+p[0], +p[1]]; }
+function inSet(k) {
+  var p = parts(k), t = tables(), n = topN();
+  if (p[0] > n || p[1] > n) return false;
+  return t.indexOf(p[0]) >= 0 || t.indexOf(p[1]) >= 0;
+}
+function allKeys() {
+  var n = topN(), out = [];
+  for (var a = 1; a <= n; a++) for (var b = a; b <= n; b++) { var k = a + "x" + b; if (inSet(k)) out.push(k); }
+  return out;
+}
+function rec(k) { return S.facts[k] || null; }
+function lv(k) { var r = rec(k); return r ? r.lv : 0; }
+function newRec() { return { lv: 1, due: today(), seen: 0, right: 0, miss: 0, slow: 0, rm: 0, rs: 0, conf: {}, last: null, intro: today(), upDay: null }; }
+
+/* which facts belong to a table, in teaching order */
+function familyKeys(t) {
+  var n = topN(), out = [];
+  for (var b = 1; b <= n; b++) { var k = fk(t, b); if (inSet(k) && out.indexOf(k) < 0) out.push(k); }
+  return out;
+}
+function familyStarted(t) { return familyKeys(t).some(function (k) { return !!rec(k); }); }
+function familyAllIn(t) { return familyKeys(t).every(function (k) { return !!rec(k); }); }
+function presumed(k) {
+  var p = parts(k), P = CFG.presumed;
+  return (P.indexOf(p[0]) >= 0 && p[1] <= 10) || (P.indexOf(p[1]) >= 0 && p[0] <= 10);
+}
+
+/* how much work a fact needs: lower level, recent misses, slowness and overdue days all raise it */
+function need(k) {
+  var r = rec(k); if (!r) return 0;
+  var over = Math.max(0, today() - r.due);
+  var conf = 0; for (var c in r.conf) conf += r.conf[c];
+  return (SECURE - r.lv) * 1.5 + r.rm * 4 + r.rs * 2 + Math.min(over, 14) * 0.3 + Math.min(conf, 3) * 0.5;
+}
+
+/* ---------- ways to work a fact out (shown when introduced, and as a hint) ---------- */
+var RANK = [1, 10, 2, 5, 11, 9, 4, 3, 6, 8, 12, 7];
+function way(a, b) {
+  var f, n;
+  if (RANK.indexOf(a) <= RANK.indexOf(b)) { f = a; n = b; } else { f = b; n = a; }
+  var p = a * b;
+  switch (f) {
+    case 1: return "One group of " + n + " is " + n + ".";
+    case 10: return n + " tens make " + p + ".";
+    case 2: return "Double " + n + ": " + n + " + " + n + " = " + p + ".";
+    case 5: return "Half of 10 × " + n + ": half of " + (10 * n) + " is " + p + ".";
+    case 11: return "10 × " + n + " and one more " + n + ": " + (10 * n) + " + " + n + " = " + p + ".";
+    case 9: return "10 × " + n + ", take away one " + n + ": " + (10 * n) + " − " + n + " = " + p + ".";
+    case 4: return "Double " + n + ", then double again: " + (2 * n) + ", " + p + ".";
+    case 3: return "Double " + n + " and one more " + n + ": " + (2 * n) + " + " + n + " = " + p + ".";
+    case 6: return "5 × " + n + " and one more " + n + ": " + (5 * n) + " + " + n + " = " + p + ".";
+    case 8: return "Double " + n + " three times: " + (2 * n) + ", " + (4 * n) + ", " + p + ".";
+    case 12: return "10 × " + n + " and 2 × " + n + ": " + (10 * n) + " + " + (2 * n) + " = " + p + ".";
+    case 7: return "5 × " + n + " and 2 × " + n + ": " + (5 * n) + " + " + (2 * n) + " = " + p + ".";
+  }
+  return "";
+}
+/* what a wrong answer probably came from */
+function confusion(a, b, w) {
+  var c = [[a, b + 1], [a, b - 1], [a + 1, b], [a - 1, b]];
+  for (var i = 0; i < c.length; i++) if (c[i][0] > 0 && c[i][1] > 0 && c[i][0] * c[i][1] === w) return c[i][0] + " × " + c[i][1];
+  if (w === a + b) return a + " + " + b;
+  return null;
+}
+
+/* ---------- small DOM helpers (text only, never HTML from stored or typed text) ---------- */
+var app = document.getElementById("app");
+function h(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  if (attrs) for (var a in attrs) {
+    if (a === "class") e.className = attrs[a];
+    else if (a === "text") e.textContent = attrs[a];
+    else if (a.slice(0, 2) === "on") e.addEventListener(a.slice(2), attrs[a]);
+    else e.setAttribute(a, attrs[a]);
+  }
+  (kids || []).forEach(function (k) { if (k == null) return; e.appendChild(typeof k === "string" ? document.createTextNode(k) : k); });
+  return e;
+}
+var NS = "http://www.w3.org/2000/svg";
+function sv(tag, attrs, kids) {
+  var e = document.createElementNS(NS, tag);
+  for (var a in attrs) { if (a === "text") e.textContent = attrs[a]; else e.setAttribute(a, attrs[a]); }
+  (kids || []).forEach(function (k) { if (k) e.appendChild(k); });
+  return e;
+}
+function clear() { while (app.firstChild) app.removeChild(app.firstChild); window.scrollTo(0, 0); }
+function css(v) { return getComputedStyle(document.body).getPropertyValue(v).trim(); }
+
+/* ---------- the quilt ---------- */
+function quilt(highlight) {
+  var n = topN(), cell = 40, pad = 26, W = pad + n * cell + 6;
+  var acc = css("--accent"), deep = css("--accent-deep"), soft = css("--accent-soft");
+  var svg = sv("svg", { viewBox: "0 0 " + W + " " + W, class: "quilt", role: "img", "aria-label": "Your times table quilt" });
+  var defs = sv("defs", {});
+  var pat = sv("pattern", { id: "weave", width: "8", height: "8", patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" },
+    [sv("rect", { width: "8", height: "8", fill: acc }), sv("rect", { width: "3", height: "8", fill: deep, opacity: ".35" })]);
+  defs.appendChild(pat); svg.appendChild(defs);
+  for (var i = 1; i <= n; i++) {
+    svg.appendChild(sv("text", { x: pad + (i - 0.5) * cell, y: 18, "text-anchor": "middle", "font-size": "14", fill: css("--muted"), text: String(i) }));
+    svg.appendChild(sv("text", { x: 12, y: pad + (i - 0.5) * cell + 5, "text-anchor": "middle", "font-size": "14", fill: css("--muted"), text: String(i) }));
+  }
+  for (var r = 1; r <= n; r++) for (var c = 1; c <= n; c++) {
+    var k = fk(r, c), x = pad + (c - 1) * cell + 2, y = pad + (r - 1) * cell + 2, s = cell - 4;
+    if (!inSet(k)) { svg.appendChild(sv("rect", { x: x, y: y, width: s, height: s, rx: 5, fill: "#000", opacity: ".035" })); continue; }
+    var L = lv(k);
+    svg.appendChild(sv("rect", { x: x, y: y, width: s, height: s, rx: 5, fill: "#fff", stroke: css("--line"), "stroke-width": 1.5 }));
+    if (L >= 1 && L <= 2) svg.appendChild(sv("rect", { x: x + 4, y: y + 4, width: s - 8, height: s - 8, rx: 3, fill: "none", stroke: acc, "stroke-width": 2, "stroke-dasharray": "4 3" }));
+    else if (L >= 3 && L < SECURE) {
+      svg.appendChild(sv("rect", { x: x, y: y, width: s, height: s, rx: 5, fill: soft }));
+      var hgt = s * (L - 2) / 4;
+      svg.appendChild(sv("rect", { x: x, y: y + s - hgt, width: s, height: hgt, rx: 4, fill: acc, opacity: ".55" }));
+      svg.appendChild(sv("rect", { x: x + 3, y: y + 3, width: s - 6, height: s - 6, rx: 3, fill: "none", stroke: deep, "stroke-width": 1.5, "stroke-dasharray": "4 3" }));
+    } else if (L >= SECURE) {
+      svg.appendChild(sv("rect", { x: x, y: y, width: s, height: s, rx: 5, fill: "url(#weave)" }));
+      svg.appendChild(sv("rect", { x: x + 3, y: y + 3, width: s - 6, height: s - 6, rx: 3, fill: "none", stroke: "#fff", "stroke-width": 1.5, "stroke-dasharray": "4 3", opacity: ".8" }));
+    }
+    if (highlight && highlight[k]) svg.appendChild(sv("rect", { x: x - 1, y: y - 1, width: s + 2, height: s + 2, rx: 6, fill: "none", stroke: css("--gold"), "stroke-width": 4 }));
+  }
+  return svg;
+}
+function legendIcon(kind) {
+  var acc = css("--accent"), soft = css("--accent-soft"), deep = css("--accent-deep");
+  var s = sv("svg", { viewBox: "0 0 22 22" });
+  s.appendChild(sv("rect", { x: 1, y: 1, width: 20, height: 20, rx: 4, fill: kind === 3 ? acc : (kind === 2 ? soft : "#fff"), stroke: css("--line") }));
+  if (kind === 1) s.appendChild(sv("rect", { x: 4, y: 4, width: 14, height: 14, rx: 2, fill: "none", stroke: acc, "stroke-width": 1.5, "stroke-dasharray": "3 2" }));
+  if (kind === 2) s.appendChild(sv("rect", { x: 1, y: 11, width: 20, height: 10, rx: 3, fill: acc, opacity: ".55" }));
+  if (kind === 3) s.appendChild(sv("rect", { x: 4, y: 4, width: 14, height: 14, rx: 2, fill: "none", stroke: "#fff", "stroke-dasharray": "3 2" }));
+  return s;
+}
+function legend() {
+  return h("div", { class: "legend" }, [
+    h("span", null, [legendIcon(0), "not started"]), h("span", null, [legendIcon(1), "just met"]),
+    h("span", null, [legendIcon(2), "getting stronger"]), h("span", null, [legendIcon(3), "known by heart"])
+  ]);
+}
+
+/* ---------- an array picture: a rows of b ---------- */
+function arrayPic(a, b) {
+  var d = a * b > 60 ? 11 : 16, gap = 6, r = d * 0.36;
+  function off(i) { return i * d + Math.floor(i / 5) * gap; }
+  var W = off(b - 1) + d + 8, H = off(a - 1) + d + 8;
+  var s = sv("svg", { class: "pic", viewBox: "0 0 " + W + " " + H, width: Math.min(W * 1.4, 420), role: "img", "aria-label": a + " rows of " + b });
+  for (var i = 0; i < a; i++) for (var j = 0; j < b; j++)
+    s.appendChild(sv("circle", { cx: 4 + off(j) + d / 2, cy: 4 + off(i) + d / 2, r: r, fill: css("--accent") }));
+  return s;
+}
+/* buttons sewn on cards, for Maeve's tour: g cards of n buttons */
+function buttonCards(g, n) {
+  var cw = 30 + n * 26, W = g * (cw + 16) + 8, s = sv("svg", { viewBox: "0 0 " + W + " 80", width: Math.min(W * 1.3, 460), role: "img", "aria-label": g + " groups of " + n });
+  for (var i = 0; i < g; i++) {
+    var x = 8 + i * (cw + 16);
+    s.appendChild(sv("rect", { x: x, y: 8, width: cw, height: 64, rx: 10, fill: "#fff", stroke: css("--line"), "stroke-width": 2 }));
+    for (var j = 0; j < n; j++) {
+      var cx = x + 28 + j * 26;
+      s.appendChild(sv("circle", { cx: cx, cy: 40, r: 10, fill: css("--accent") }));
+      s.appendChild(sv("circle", { cx: cx - 3, cy: 37, r: 1.6, fill: "#fff" })); s.appendChild(sv("circle", { cx: cx + 3, cy: 37, r: 1.6, fill: "#fff" }));
+      s.appendChild(sv("circle", { cx: cx - 3, cy: 43, r: 1.6, fill: "#fff" })); s.appendChild(sv("circle", { cx: cx + 3, cy: 43, r: 1.6, fill: "#fff" }));
+    }
+  }
+  return s;
+}
+
+/* ---------- number pad (screen and keyboard) ---------- */
+var keyHandler = null;
+document.addEventListener("keydown", function (e) { if (keyHandler) keyHandler(e); });
+function numberPad(onKey) {
+  var pad = h("div", { class: "pad" });
+  ["1", "2", "3", "4", "5", "6", "7", "8", "9", "del", "0", "go"].forEach(function (k) {
+    var b = h("button", { type: "button", class: k === "go" ? "go" : (k === "del" ? "del" : ""), "aria-label": k === "go" ? "Check" : (k === "del" ? "Delete" : k),
+      text: k === "go" ? "✓" : (k === "del" ? "⌫" : k), onclick: function () { onKey(k); } });
+    pad.appendChild(b);
+  });
+  keyHandler = function (e) {
+    if (e.key >= "0" && e.key <= "9") { onKey(e.key); e.preventDefault(); }
+    else if (e.key === "Backspace") { onKey("del"); e.preventDefault(); }
+    else if (e.key === "Enter") { onKey("go"); e.preventDefault(); }
+  };
+  return pad;
+}
+
+/* ---------- start screen ---------- */
+function home() {
+  keyHandler = null; clear();
+  var met = allKeys().filter(function (k) { return lv(k) >= 1; }).length, secure = allKeys().filter(function (k) { return lv(k) >= SECURE; }).length;
+  var practisedToday = S.log.length && S.log[S.log.length - 1].day === today();
+  var kids = [
+    h("div", { class: "top" }, [h("h1", { text: "The Times Table Quilt" }), h("span", { class: "who", text: CFG.name === "you" ? "" : CFG.name + "’s quilt" })]),
+    h("div", { class: "card stack" }, [
+      quilt(null), legend(),
+      h("p", { class: "muted", style: "text-align:center", text: met === 0 ? "Each fact you know by heart sews a square. A fact and its turnaround share one." :
+        secure + " of " + allKeys().length + " squares known by heart." })
+    ])
+  ];
+  var choice = choiceBlock();
+  if (choice) kids.push(choice);
+  if (practisedToday) kids.push(h("p", { class: "muted", style: "text-align:center", text: "You’ve practised today. Squares grow on different days, so tomorrow counts more than another go now." }));
+  kids.push(h("div", { class: "row", style: "margin-top:16px" }, [
+    h("button", { class: "btn", type: "button", text: "Start today’s practice", onclick: function () { begin(false); } }),
+    MAEVE ? h("button", { class: "btn ghost", type: "button", text: "Easier today", onclick: function () { begin(true); } }) : null
+  ]));
+  kids.push(h("div", { class: "row" }, [h("button", { class: "link", type: "button", text: "For grown-ups", onclick: grownUps })]));
+  kids.forEach(function (k) { app.appendChild(k); });
+}
+
+/* she chooses the next table once the current one has all been introduced */
+function nextTables() {
+  return tables().filter(function (t) { return !familyAllIn(t) && !(CFG.presumed.length && CFG.presumed.indexOf(t) >= 0); });
+}
+function focusDone() { return !S.focus || familyAllIn(S.focus) || tables().indexOf(S.focus) < 0; }
+function choiceBlock() {
+  var opts = nextTables();
+  if (!opts.length || !focusDone()) return null;
+  // the first time, start with the suggested table without asking
+  if (!allKeys().some(function (k) { return !!rec(k) && !presumed(k); }) && !S.focus) { S.focus = opts[0]; save(); return null; }
+  var suggested = opts[0];
+  var box = h("div", { class: "card stack", style: "margin-top:14px" }, [h("h2", { text: "Which table next?" }),
+    h("p", { class: "muted", text: "New facts will come from the one you choose." })]);
+  var chips = h("div", { class: "chips" });
+  opts.forEach(function (t) {
+    var c = h("button", { class: "chip", type: "button", "aria-pressed": "false", onclick: function () {
+      S.focus = t; save(); home(); } }, [t + "s", t === suggested ? h("small", { text: "suggested" }) : null]);
+    chips.appendChild(c);
+  });
+  box.appendChild(chips);
+  return box;
+}
+
+/* ---------- tours (first time only) ---------- */
+function tour(done) {
+  keyHandler = null; clear();
+  if (!MAEVE) {
+    app.appendChild(h("div", { class: "card stack tour" }, [
+      h("h2", { text: "How the quilt works" }),
+      h("p", { text: "This is five minutes of remembering, every lesson day. Short and often is what makes facts stick." }),
+      h("p", { text: "Answer from memory if you can. If you can’t, tap “Help me” for a picture or a way to work it out. That’s fine: it comes back later until you know it." }),
+      h("p", { text: "Facts you know quickly come back less and less often. Facts that are tricky come back sooner. When you know one by heart on several different days, its square is sewn." }),
+      h("p", { text: "The first few days check the tables you already know, so they move quickly." }),
+      h("div", { class: "row" }, [h("button", { class: "btn", type: "button", text: "Let’s start", onclick: function () { S.tourDone = true; save(); done(); } })])
+    ]));
+    return;
+  }
+  var steps = [
+    function () { return [buttonCards(3, 2), h("p", { style: "text-align:center;font-weight:700", text: "3 cards. 2 buttons on each card. How many buttons?" })]; },
+    null,
+    function () { return [buttonCards(3, 2), h("p", { class: "intro" }, [h("span", { class: "fact", style: "display:block", text: "3 × 2 = 6" })]),
+      h("p", { style: "text-align:center", text: "× means “groups of”. 3 groups of 2 is 6." })]; },
+    function () { return [buttonCards(2, 3), h("p", { class: "intro" }, [h("span", { class: "fact", style: "display:block", text: "2 × 3 = 6" })]),
+      h("p", { style: "text-align:center", text: "Turn it round: 2 groups of 3 is 6 too." })]; },
+    function () { return [quilt(null), h("p", { style: "text-align:center", text: "When you know a fact by heart, it sews a square on your quilt." })]; }
+  ];
+  var i = 0;
+  function show() {
+    clear();
+    var card = h("div", { class: "card stack tour" });
+    if (i === 0) {
+      steps[0]().forEach(function (k) { card.appendChild(k); });
+      var typed = "", disp = h("div", { class: "q" }, [h("span", { class: "ans", text: "" })]), fb = h("div", { class: "fb" });
+      card.appendChild(disp); card.appendChild(fb);
+      card.appendChild(numberPad(function (k) {
+        if (k === "del") typed = typed.slice(0, -1);
+        else if (k === "go") {
+          if (!typed) return;
+          if (+typed === 6) { keyHandler = null; fb.className = "fb yes"; fb.textContent = "Yes, 6 buttons!"; setTimeout(function () { i = 2; show(); }, 900); return; }
+          fb.className = "fb hmm"; fb.textContent = "Count them with your finger, one card at a time."; typed = "";
+        } else if (typed.length < 2) typed += k;
+        disp.firstChild.textContent = typed;
+      }));
+    } else {
+      steps[i]().forEach(function (k) { card.appendChild(k); });
+      card.appendChild(h("div", { class: "row" }, [h("button", { class: "btn", type: "button", text: i === 4 ? "Let’s start" : "Next", onclick: function () {
+        if (i === 4) { S.tourDone = true; save(); done(); } else { i++; show(); } } })]));
+    }
+    app.appendChild(card);
+  }
+  show();
+}
+
+/* ---------- a practice session ---------- */
+var R = null; // the running session
+function begin(easy) {
+  if (!S.tourDone) { tour(function () { begin(easy); }); return; }
+  var t = today();
+  var n = S.avgQ ? Math.round(TARGET_SECS / S.avgQ) : CFG.startQ;
+  n = Math.max(CFG.minQ, Math.min(CFG.maxQ, n));
+  if (easy) n = Math.min(n, 10);
+  var keys = allKeys();
+  var met = keys.filter(function (k) { return !!rec(k); });
+  var byNeed = function (a, b) { return need(b) - need(a); };
+  var learning = met.filter(function (k) { return lv(k) <= 2; }).sort(byNeed);
+  var reviews = met.filter(function (k) { return lv(k) >= 3 && rec(k).due <= t; }).sort(byNeed);
+  var fill = met.filter(function (k) { return lv(k) >= 3 && rec(k).due > t; });
+  // new facts: from her chosen table, only while the number she is learning is small
+  var fresh = [];
+  if (!easy) {
+    if (focusDone()) { var o = nextTables(); if (o.length) S.focus = o[0]; }
+    var room = Math.max(0, Math.min(CFG.newPerSession, CFG.learnCap - learning.length));
+    var pool = S.focus ? familyKeys(S.focus) : [];
+    tables().forEach(function (tb) { if (tb !== S.focus && familyStarted(tb)) pool = pool.concat(familyKeys(tb)); });
+    pool.forEach(function (k) { if (fresh.length < room && !rec(k) && !presumed(k) && fresh.indexOf(k) < 0) fresh.push(k); });
+  }
+  // quick checks of tables she is expected to know already (Magnolia's first few days)
+  var checks = [];
+  if (!easy && CFG.checksPerSession) {
+    checks = shuffle(keys.filter(function (k) { return !rec(k) && presumed(k); })).slice(0, CFG.checksPerSession);
+  }
+  // the easier round still needs something to practise on her very first day
+  if (easy && met.length < 3) {
+    (S.focus ? familyKeys(S.focus) : allKeys()).forEach(function (k) { if (fresh.length < 2 && !rec(k) && !presumed(k)) fresh.push(k); });
+  }
+  R = { easy: easy, n: n, i: 0, t0: Date.now(), asked: {}, first: {}, lvStart: {}, recent: [], reasks: [],
+    learning: learning, reviews: reviews, fill: fill, fresh: fresh, checks: checks, spare: 0, done: false, stats: { right: 0, newIn: 0, up: {}, newKeys: {} } };
+  keys.forEach(function (k) { R.lvStart[k] = lv(k); });
+  G.start(GAME); G.part(easy ? "Easier practice" : "Practice");
+  next();
+}
+function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+function notRecent(k) { return R.recent.slice(-2).indexOf(k) < 0; }
+function takeFrom(list, pred) {
+  for (var i = 0; i < list.length; i++) if (notRecent(list[i]) && (!pred || pred(list[i]))) return list.splice(i, 1)[0];
+  return null;
+}
+function pickFill() {
+  // known facts as gentle company for the harder ones, weighted towards those needing more work
+  var c = R.fill.filter(notRecent);
+  if (!c.length) c = Object.keys(R.asked).filter(function (k) { return notRecent(k) && lv(k) >= 2; });
+  if (!c.length) return null;
+  var w = c.map(function (k) { return 1 + need(k); }), tot = w.reduce(function (a, b) { return a + b; }, 0), r = Math.random() * tot;
+  for (var i = 0; i < c.length; i++) { r -= w[i]; if (r <= 0) return c[i]; }
+  return c[c.length - 1];
+}
+function choose() {
+  // 1. a fact due to come back in this session after a miss or an introduction
+  for (var j = 0; j < R.reasks.length; j++) if (R.reasks[j].at <= R.i && notRecent(R.reasks[j].k)) return { k: R.reasks.splice(j, 1)[0].k };
+  // 2. no more than one fact still being learnt in each three questions
+  var hardSlot = (R.i % 3 === 1) || (R.i < 2 && !R.reviews.length && !R.fill.length);
+  if (hardSlot) {
+    var k = takeFrom(R.learning);
+    if (k) return { k: k };
+    if (R.fresh.length && notRecent(R.fresh[0])) return { k: R.fresh.shift(), intro: true };
+    if (R.checks.length) return { k: R.checks.shift(), check: true };
+  }
+  var r = takeFrom(R.reviews); if (r) return { k: r };
+  if (R.checks.length) return { k: R.checks.shift(), check: true };
+  // her first days, with too few facts to mix: bring in another new fact rather than cycle the same few
+  if (!R.easy && R.fill.length < 4 && R.spare < 3 && Object.keys(R.asked).length >= 2 && R.i % 2 === 0) {
+    var pool = (S.focus ? familyKeys(S.focus) : []).concat(allKeys());
+    for (var i = 0; i < pool.length; i++) if (!rec(pool[i]) && !presumed(pool[i])) { R.spare++; return { k: pool[i], intro: true }; }
+  }
+  var f = pickFill(); if (f) return { k: f };
+  var l = takeFrom(R.learning); if (l) return { k: l };
+  if (R.fresh.length) return { k: R.fresh.shift(), intro: true };
+  var any = Object.keys(R.asked).filter(notRecent);
+  if (any.length) return { k: any[Math.floor(Math.random() * any.length)] };
+  return null;
+}
+function next() {
+  if (R.done) return;
+  var elapsed = (Date.now() - R.t0) / 1000;
+  if (R.i >= R.n || elapsed > HARD_STOP) { end(); return; }
+  var c = choose();
+  if (!c) { end(); return; }
+  R.recent.push(c.k);
+  if (c.intro) introduce(c.k); else ask(c.k, !!c.check);
+}
+function beads() {
+  var ul = h("ul", { class: "beads", "aria-label": "Questions done" });
+  for (var i = 0; i < R.n; i++) ul.appendChild(h("li", { class: i < R.i ? "on" : "" }));
+  return ul;
+}
+function orient(k) { var p = parts(k); return Math.random() < 0.5 ? p : [p[1], p[0]]; }
+
+/* a new fact: show it with its picture and a way to work it out, then it comes back twice this session */
+function introduce(k) {
+  keyHandler = null; clear();
+  var p = orient(k);
+  if (!rec(k)) { S.facts[k] = newRec(); save(); R.stats.newIn++; R.stats.newKeys[k] = true; }
+  var card = h("div", { class: "card stack intro" }, [beads(),
+    h("h2", { style: "text-align:center", text: "A new fact" }),
+    h("div", { class: "fact", text: p[0] + " × " + p[1] + " = " + (p[0] * p[1]) }),
+    arrayPic(p[0], p[1]),
+    h("p", { class: "way", text: way(p[0], p[1]) }),
+    h("div", { class: "row" }, [h("button", { class: "btn", type: "button", text: "Got it", onclick: function () {
+      R.reasks.push({ k: k, at: R.i + 3 }, { k: k, at: R.i + 7 });
+      R.i++; next(); } })])
+  ]);
+  app.appendChild(card);
+  keyHandler = function (e) { if (e.key === "Enter") { e.preventDefault(); card.querySelector(".btn").click(); } };
+}
+
+function ask(k, isCheck) {
+  clear();
+  var p = orient(k), a = p[0], b = p[1], prod = a * b;
+  var q = G.ask({ item: a + " × " + b, concept: "times fact " + k.replace("x", "×"), area: "MA" });
+  var shownAt = Date.now(), firstKeyAt = null, typed = "", tries = 0, hints = 0, locked = false, mustCopy = false;
+  var ansEl = h("span", { class: "ans", text: "" });
+  var fb = h("div", { class: "fb" });
+  var picBox = h("div");
+  var helpBtn = h("button", { class: "helpbtn", type: "button", text: "Help me", onclick: help });
+  var card = h("div", { class: "card" }, [beads(), h("div", { class: "q", "aria-label": a + " times " + b }, [a + " × " + b + " =", ansEl]), fb, picBox,
+    numberPad(onKey), h("div", { class: "help" }, [helpBtn])]);
+  app.appendChild(card);
+  if (R.easy) { picBox.appendChild(arrayPic(a, b)); }
+
+  function help() {
+    if (locked) return;
+    hints++; q.hint();
+    if (hints === 1 && R.easy) hints = 2;
+    if (hints === 1) { picBox.textContent = ""; picBox.appendChild(arrayPic(a, b)); fb.className = "fb info"; fb.textContent = a + " rows of " + b + "."; }
+    else if (hints === 2) { fb.className = "fb info"; fb.textContent = ""; fb.appendChild(h("span", { class: "way", text: way(a, b) })); }
+    else { fb.className = "fb info"; fb.textContent = a + " × " + b + " = " + prod + ". Type it in."; mustCopy = true; helpBtn.disabled = true; }
+  }
+  function onKey(key) {
+    if (locked) return;
+    if (key === "del") { typed = typed.slice(0, -1); ansEl.textContent = typed; return; }
+    if (key === "go") { if (typed) check(); return; }
+    if (!firstKeyAt) firstKeyAt = Date.now();
+    if (typed.length < 3) typed += key;
+    ansEl.textContent = typed;
+  }
+  function check() {
+    var given = +typed;
+    if (given === prod) {
+      locked = true; keyHandler = null;
+      var latency = ((firstKeyAt || Date.now()) - shownAt) / 1000;
+      q.done();
+      score(k, true, tries === 0 && hints === 0 && !R.easy, latency, isCheck, null, hints > 0 || R.easy);
+      fb.className = "fb yes"; fb.textContent = "Yes. " + a + " × " + b + " = " + prod + ".";
+      R.stats.right++;
+      setTimeout(function () { R.i++; next(); }, (tries || hints ? 1300 : 750) * PACE);
+      return;
+    }
+    tries++; q.miss(typed);
+    if (tries === 1 && !mustCopy) {
+      score(k, false, false, 0, isCheck, given, false);
+      fb.className = "fb hmm"; fb.textContent = "Not quite. Here’s a way to work it out:";
+      fb.appendChild(h("span", { class: "way", text: way(a, b) }));
+      if (hints < 2) hints = 2;
+    } else {
+      if (tries === 1) score(k, false, false, 0, isCheck, given, false);
+      fb.className = "fb hmm"; fb.textContent = a + " × " + b + " = " + prod + ". Type it in, and it will come back soon.";
+      mustCopy = true; helpBtn.disabled = true;
+    }
+    typed = ""; ansEl.textContent = "";
+  }
+}
+
+/* update a fact's record after its first answer in this session */
+function score(k, right, clean, latency, isCheck, wrongValue, helped) {
+  var r = rec(k), t = today(), firstThisSession = !R.first[k];
+  if (!r) { r = S.facts[k] = newRec(); }
+  R.asked[k] = true;
+  if (!firstThisSession) {
+    // later in the same session: only a miss counts, and it never drops a level twice in one go
+    if (!right && !R.first[k].missed) { r.lv = Math.max(1, r.lv - 1); r.due = t + 1; R.first[k].missed = true; R.reasks.push({ k: k, at: R.i + 3 }); }
+    if (!right && wrongValue != null) noteConfusion(r, k, wrongValue);
+    save(); return;
+  }
+  R.first[k] = { right: right, missed: !right };
+  r.seen++; r.last = t;
+  if (right) {
+    var fast = latency <= CFG.fast;
+    r.right++;
+    r.rm = r.rm * 0.6;
+    r.rs = r.rs * 0.6 + (fast ? 0 : 0.4);
+    if (!fast) r.slow++;
+    if (isCheck && clean) {
+      if (fast) { r.lv = 4; r.due = t + INTERVAL[4]; } else { r.lv = 2; r.due = t + 1; }
+      r.upDay = t;
+    } else if (clean && fast && r.upDay !== t && !helped) {
+      r.lv = Math.min(SECURE, r.lv + 1); r.due = t + (r.lv >= SECURE && R.lvStart[k] >= SECURE ? 21 : INTERVAL[Math.max(2, r.lv)]); r.upDay = t;
+    } else if (r.lv <= 1 && !helped) {
+      r.lv = 2; r.due = t + 1; r.upDay = t;
+    } else {
+      r.due = t + 1;
+    }
+  } else {
+    r.miss++;
+    r.rm = r.rm * 0.6 + 0.4;
+    r.lv = isCheck ? 1 : Math.max(1, r.lv - 2);
+    r.due = t + 1;
+    if (wrongValue != null) noteConfusion(r, k, wrongValue);
+    R.reasks.push({ k: k, at: R.i + 3 }, { k: k, at: R.i + 7 });
+  }
+  // "grew stronger" counts facts she already had, and facts confirmed by a check; new facts are counted separately
+  if (r.lv > (R.lvStart[k] || 0) && !R.stats.newKeys[k]) R.stats.up[k] = true; else delete R.stats.up[k];
+  save();
+}
+function noteConfusion(r, k, w) {
+  var p = parts(k), c = confusion(p[0], p[1], w);
+  var label = c ? w + " (that’s " + c + ")" : String(w);
+  r.conf[label] = (r.conf[label] || 0) + 1;
+}
+
+/* ---------- end of the session ---------- */
+function end() {
+  if (R.done) return; R.done = true; keyHandler = null;
+  var secs = (Date.now() - R.t0) / 1000, per = secs / Math.max(1, R.i);
+  if (!R.easy && R.i >= 5) S.avgQ = S.avgQ ? S.avgQ * 0.6 + per * 0.4 : per;
+  S.sessions++;
+  S.log.push({ day: today(), q: R.i, secs: Math.round(secs), easy: R.easy, newIn: R.stats.newIn, up: Object.keys(R.stats.up).length });
+  if (S.log.length > 120) S.log = S.log.slice(-120);
+  save();
+  G.partDone(R.easy ? "Easier practice" : "Practice"); G.finish();
+  clear();
+  var ups = Object.keys(R.stats.up);
+  var sewn = ups.filter(function (k) { return lv(k) >= SECURE; });
+  var hard = Object.keys(R.first).filter(function (k) { return R.first[k].missed; });
+  var lines = [];
+  if (R.stats.newIn) lines.push(R.stats.newIn === 1 ? "You met 1 new fact." : "You met " + R.stats.newIn + " new facts.");
+  if (sewn.length) lines.push(sewn.length === 1 ? "1 square is now known by heart: " + nice(sewn[0]) + "." : sewn.length + " squares are now known by heart.");
+  else if (ups.length) lines.push(ups.length === 1 ? "1 square grew stronger." : ups.length + " squares grew stronger.");
+  if (hard.length) lines.push((hard.length === 1 ? nice(hard[0]) + " will" : hard.slice(0, 3).map(nice).join(", ") + " will") + " come back soon.");
+  var card = h("div", { class: "card stack" }, [
+    h("h2", { text: "That’s today’s practice" }),
+    quilt(Object.assign({}, R.stats.newKeys, R.stats.up))
+  ]);
+  lines.forEach(function (l) { card.appendChild(h("p", { text: l })); });
+  card.appendChild(h("p", { style: "font-weight:700", text: MAEVE ? "Tell a grown-up one fact from today, and how you could work it out if you forgot." :
+    "Tell someone one fact you found tricky today, and the way you’d work it out." }));
+  if (!MAEVE && hard.length) {
+    var prompt = "My way to remember " + nice(hard[0]);
+    var ta = h("textarea", { "aria-label": prompt, rows: "2", style: "width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:8px", placeholder: "Optional: your own trick for it" });
+    var dk = G.key("times-table-quilt-note-" + today());
+    try { ta.value = localStorage.getItem(dk) || ""; } catch (e) {}
+    ta.addEventListener("input", function () { try { localStorage.setItem(dk, ta.value); } catch (e) {} G.write({ prompt: prompt, text: ta.value, area: "MA" }); });
+    card.appendChild(h("label", { text: prompt + " (optional)" })); card.appendChild(ta);
+  }
+  card.appendChild(h("p", { class: "muted", text: "See you next lesson day." }));
+  card.appendChild(h("div", { class: "row" }, [h("button", { class: "btn ghost small", type: "button", text: "Back to my quilt", onclick: home })]));
+  app.appendChild(card);
+}
+function nice(k) { var p = parts(k); return p[1] + " × " + p[0]; }
+
+/* ---------- for grown-ups ---------- */
+function grownUps() {
+  keyHandler = null; clear();
+  var keys = allKeys(), met = keys.filter(function (k) { return !!rec(k); });
+  var c = [0, 0, 0, 0]; keys.forEach(function (k) { var L = lv(k); c[L === 0 ? 0 : L <= 2 ? 1 : L < SECURE ? 2 : 3]++; });
+  var card = h("div", { class: "card stack grown" }, [h("h2", { text: "For grown-ups: " + (CFG.name === "you" ? "this player" : CFG.name) })]);
+  card.appendChild(h("p", { text: "Of " + keys.length + " facts in her set: " + c[3] + " known by heart, " + c[2] + " getting stronger, " + c[1] + " just met, " + c[0] + " not started. Sessions so far: " + S.sessions + "." }));
+  card.appendChild(h("p", { class: "muted", text: "This record is kept on this device only. Keep her to one device for this game, or move the record with the box at the bottom." }));
+
+  // tables needing the most work
+  var fam = tables().map(function (t) {
+    var ks = familyKeys(t).filter(function (k) { return !!rec(k); });
+    if (!ks.length) return null;
+    return { t: t, n: ks.reduce(function (s, k) { return s + need(k); }, 0) / ks.length, met: ks.length, all: familyKeys(t).length,
+      sec: ks.filter(function (k) { return lv(k) >= SECURE; }).length };
+  }).filter(Boolean).sort(function (x, y) { return y.n - x.n; });
+  if (fam.length) {
+    card.appendChild(h("h2", { style: "font-size:1.2rem", text: "Tables needing most work" }));
+    card.appendChild(h("p", { text: fam.slice(0, 4).map(function (f) { return f.t + "s (" + f.sec + " of " + f.all + " known by heart, " + f.met + " met)"; }).join("; ") }));
+  }
+  var top = met.slice().sort(function (x, y) { return need(y) - need(x); }).slice(0, 10).filter(function (k) { return lv(k) < SECURE || rec(k).rm > 0.2; });
+  if (top.length) {
+    card.appendChild(h("h2", { style: "font-size:1.2rem", text: "Facts needing most work" }));
+    var tb = h("table", null, [h("tr", null, [h("th", { text: "Fact" }), h("th", { text: "Level" }), h("th", { text: "Missed" }), h("th", { text: "Slow" }), h("th", { text: "Wrong answers given" })])]);
+    top.forEach(function (k) {
+      var r = rec(k), conf = Object.keys(r.conf).sort(function (x, y) { return r.conf[y] - r.conf[x]; }).slice(0, 2).map(function (x) { return x + (r.conf[x] > 1 ? " ×" + r.conf[x] : ""); }).join("; ");
+      tb.appendChild(h("tr", null, [h("td", { text: nice(k) }), h("td", { text: r.lv + " of 6" }), h("td", { text: String(r.miss) }), h("td", { text: String(r.slow) }), h("td", { text: conf || "" })]));
+    });
+    card.appendChild(tb);
+  }
+
+  // settings
+  card.appendChild(h("h2", { style: "font-size:1.2rem", text: "Tables in her set" }));
+  var cur = tables().slice(), chips = h("div", { class: "chips" });
+  for (var t = 1; t <= 12; t++) (function (t) {
+    var on = cur.indexOf(t) >= 0;
+    var b = h("button", { class: "chip", type: "button", "aria-pressed": on ? "true" : "false", text: t + "s", onclick: function () {
+      var i = cur.indexOf(t); if (i >= 0) { if (cur.length > 1) cur.splice(i, 1); } else cur.push(t);
+      S.settings = { tables: cur, top: topN() }; save(); grownUps(); } });
+    chips.appendChild(b);
+  })(t);
+  card.appendChild(chips);
+  var topRow = h("div", { class: "row" }, [h("span", { text: "Up to:" })]);
+  [10, 12].forEach(function (n) {
+    topRow.appendChild(h("button", { class: "chip", type: "button", "aria-pressed": topN() === n ? "true" : "false", text: "× " + n, onclick: function () {
+      S.settings = { tables: tables(), top: n }; save(); grownUps(); } }));
+  });
+  card.appendChild(topRow);
+  card.appendChild(h("p", { class: "muted", text: "Adding a table brings its facts in a few at a time. Removing one hides it but keeps its record." }));
+
+  // move the record between devices
+  card.appendChild(h("h2", { style: "font-size:1.2rem", text: "Move her record to another device" }));
+  var box = h("textarea", { "aria-label": "Record", spellcheck: "false" });
+  box.value = JSON.stringify(S);
+  var msg = h("p", { class: "muted", text: "Copy this text and paste it into the same box on the other device (opened as the same girl), then tap Load." });
+  card.appendChild(box);
+  card.appendChild(h("div", { class: "row" }, [
+    h("button", { class: "btn ghost small", type: "button", text: "Copy", onclick: function () {
+      try { navigator.clipboard.writeText(box.value).then(function () { msg.textContent = "Copied."; }, function () { box.select(); msg.textContent = "Select all and copy."; }); }
+      catch (e) { box.select(); msg.textContent = "Select all and copy."; } } }),
+    h("button", { class: "btn ghost small", type: "button", text: "Load pasted record", onclick: function () {
+      try {
+        var v = JSON.parse(box.value);
+        if (!v || v.v !== 1 || typeof v.facts !== "object") throw 0;
+        var clean = blank(); Object.keys(clean).forEach(function (f) { if (v[f] !== undefined) clean[f] = v[f]; });
+        Object.keys(clean.facts).forEach(function (k) {
+          var f = clean.facts[k];
+          if (!/^\d{1,2}x\d{1,2}$/.test(k) || !f || typeof f.lv !== "number" || typeof f.due !== "number") { delete clean.facts[k]; return; }
+          if (!f.conf || typeof f.conf !== "object") f.conf = {};
+        });
+        if (!Array.isArray(clean.log)) clean.log = [];
+        if (clean.settings && !(Array.isArray(clean.settings.tables) && clean.settings.tables.every(function (t) { return t >= 1 && t <= 12; }) && (clean.settings.top === 10 || clean.settings.top === 12))) clean.settings = null;
+        if (clean.focus != null && !(clean.focus >= 1 && clean.focus <= 12)) clean.focus = null;
+        S = clean; save(); msg.textContent = "Loaded.";
+      } catch (e) { msg.textContent = "That text isn’t a quilt record. Nothing was changed."; }
+    } })
+  ]));
+  card.appendChild(msg);
+
+  // other
+  var confirmBox = h("div");
+  card.appendChild(h("div", { class: "row" }, [
+    h("button", { class: "btn ghost small", type: "button", text: "Show the first-time tour again", onclick: function () { S.tourDone = false; save(); home(); } }),
+    h("button", { class: "btn ghost small", type: "button", text: "Clear her record", onclick: function () {
+      confirmBox.textContent = "";
+      confirmBox.appendChild(h("p", { class: "warn", text: "This clears every square on this device. It can’t be undone." }));
+      confirmBox.appendChild(h("div", { class: "row" }, [
+        h("button", { class: "btn small", type: "button", text: "Yes, clear it", onclick: function () { S = blank(); save(); home(); } }),
+        h("button", { class: "btn ghost small", type: "button", text: "Keep it", onclick: function () { confirmBox.textContent = ""; } })
+      ]));
+    } })
+  ]));
+  card.appendChild(confirmBox);
+  card.appendChild(h("div", { class: "row" }, [h("button", { class: "btn small", type: "button", text: "Back to the quilt", onclick: home })]));
+  app.appendChild(card);
+}
+
+home();
+window.__ttq = { state: function () { return S; }, session: function () { return R; } }; // for testing
+})();
+</script>
+<script src="../../home.js"></script>
+</body>
+</html>

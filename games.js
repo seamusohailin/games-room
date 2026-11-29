@@ -19,6 +19,17 @@ window.PLAYERS = [
 
 window.GAMES = [
   {
+    id: "times-table-quilt",
+    title: "The Times Table Quilt",
+    blurb: "Five minutes of remembering. Every fact you know by heart sews a square of your quilt.",
+    players: ["maggie", "maeve"],
+    subject: "Maths",
+    source: "Times table fluency, 5 minutes every lesson day straight after Quick Burst. Adaptive spaced recall that remembers which facts each girl finds hardest. Maggie: all facts to 12 × 12, checking the 1s to 5s and 10s first. Maeve: the 2s, 10s and 5s to × 10, with a short tour of 'groups of' the first time (ahead of Maths 2B Lesson 49). Keep each girl on the same device: her record is kept on the device",
+    added: "2026-11-29",
+    colour: "#B5476B",
+    href: "games/times-table-quilt/index.html"
+  },
+  {
     id: "danube-concert-tour",
     title: "The Danube Concert Tour",
     blurb: "Join András’s orchestra on the Danube, from the Black Forest to the Black Sea, and solve the river of capitals.",
