@@ -125,7 +125,7 @@ var PACE = (G.testing && G.testing() && /[?&]fast=1/.test(location.search)) ? 0.
 /* ---------- saved record (on this device, separate for each girl) ---------- */
 var KEY = G.key("times-table-quilt-v1");
 function today() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
-function blank() { return { v: 1, facts: {}, focus: null, tourDone: false, avgQ: null, sessions: 0, settings: null, log: [] }; }
+function blank() { return { v: 1, facts: {}, focus: null, tourDone: false, avgQ: null, sessions: 0, settings: null, log: [], bloomed: {} }; }
 function load() {
   try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.v === 1 && s.facts) return Object.assign(blank(), s); } catch (e) {}
   return blank();
@@ -226,6 +226,70 @@ function sv(tag, attrs, kids) {
 function clear() { while (app.firstChild) app.removeChild(app.firstChild); window.scrollTo(0, 0); }
 function css(v) { return getComputedStyle(document.body).getPropertyValue(v).trim(); }
 
+/* ---------- bloomed tables ----------
+   When every fact in a table is known by heart, that table's row and column bloom with its own flower.
+   A bloom is kept once earned (a finished patch stays finished); any fact that slips still comes back for practice. */
+var FLOWERS = {
+  1:  { bg: "#fdf3dc", petal: "#ffffff", edge: "#e0cfa8", centre: "#f2b705", n: 8, w: .22 },  // daisy
+  2:  { bg: "#e4eefb", petal: "#6f9fe0", edge: "#4a78bd", centre: "#ffe066", n: 5, w: .36 },  // forget-me-not
+  3:  { bg: "#fde4ec", petal: "#f4a7bd", edge: "#d9718f", centre: "#c2185b", n: 5, w: .38 },  // cherry blossom
+  4:  { bg: "#efe6f8", petal: "#a77fd6", edge: "#7b52ad", centre: "#ffd54f", n: 5, w: .32 },  // violet
+  5:  { bg: "#fde6dc", petal: "#f28c6b", edge: "#c9573a", centre: "#ffe066", n: 5, w: .38 },  // coral bloom
+  6:  { bg: "#e2f3e8", petal: "#ffffff", edge: "#9cc7a9", centre: "#5aa36b", n: 6, w: .26 },  // star flower
+  7:  { bg: "#fbe2d6", petal: "#e2483d", edge: "#b02a22", centre: "#2b2420", n: 4, w: .46 },  // poppy
+  8:  { bg: "#e4f1df", petal: "#f5c518", edge: "#d6a400", centre: "#f5c518", n: 0, w: 0 },    // wattle
+  9:  { bg: "#f6e7e0", petal: "#e07a8f", edge: "#b44f66", centre: "#8c2f45", n: 6, w: .34, ring: true }, // rose
+  10: { bg: "#eaf3dc", petal: "#f6b91a", edge: "#cf8d00", centre: "#7a4a12", n: 10, w: .2 },  // sunflower
+  11: { bg: "#f3e4f2", petal: "#c46bb8", edge: "#97408c", centre: "#fff1a8", n: 6, w: .28 },  // lavender
+  12: { bg: "#dff0f1", petal: "#3fa7a4", edge: "#2a7d7a", centre: "#ffe9a8", n: 5, w: .34 }   // sea pink
+};
+function tableComplete(t) { var ks = familyKeys(t); return ks.length > 0 && ks.every(function (k) { return lv(k) >= SECURE; }); }
+function updateBlooms() {
+  if (!S.bloomed) S.bloomed = {};
+  var fresh = [];
+  tables().forEach(function (t) { if (!S.bloomed[t] && tableComplete(t)) { S.bloomed[t] = today(); fresh.push(t); } });
+  if (fresh.length) save();
+  return fresh;
+}
+function bloomedFor(r, c) {
+  var b = S.bloomed || {}, opts = [r, c].filter(function (t) { return b[t] && tables().indexOf(t) >= 0; });
+  return opts.length ? Math.min.apply(null, opts) : 0;
+}
+function flower(g, cx, cy, R, f) {
+  if (!f.n) { // wattle: a cluster of golden puffs
+    [[0, 0], [-.45, -.35], [.45, -.3], [-.35, .45], [.4, .4], [0, -.6], [0, .62], [-.62, .05], [.62, .08]].forEach(function (d, i) {
+      g.appendChild(sv("circle", { cx: cx + d[0] * R, cy: cy + d[1] * R, r: R * (i ? .26 : .32), fill: f.petal, stroke: f.edge, "stroke-width": .6 }));
+    });
+    return;
+  }
+  for (var ring = 0; ring < (f.ring ? 2 : 1); ring++) {
+    var len = ring ? R * .32 : R * .5, off = ring ? 180 / f.n : 0, w = R * f.w * (ring ? .8 : 1);
+    for (var i = 0; i < f.n; i++)
+      g.appendChild(sv("ellipse", { cx: cx, cy: cy - len, rx: w, ry: len, fill: ring ? f.edge : f.petal, stroke: f.edge, "stroke-width": .7,
+        transform: "rotate(" + (i * 360 / f.n + off) + " " + cx + " " + cy + ")" }));
+  }
+  g.appendChild(sv("circle", { cx: cx, cy: cy, r: R * (f.n >= 10 ? .34 : .22), fill: f.centre }));
+}
+function bloomPatch(svg, x, y, s, t) {
+  var f = FLOWERS[t] || FLOWERS[1];
+  svg.appendChild(sv("rect", { x: x, y: y, width: s, height: s, rx: 5, fill: f.bg }));
+  [[.14, .14], [.86, .14], [.14, .86], [.86, .86]].forEach(function (d) {
+    svg.appendChild(sv("circle", { cx: x + d[0] * s, cy: y + d[1] * s, r: 1.6, fill: f.edge, opacity: ".55" }));
+  });
+  var g = sv("g", {}); flower(g, x + s / 2, y + s / 2, s * .4, f); svg.appendChild(g);
+  svg.appendChild(sv("rect", { x: x + 2, y: y + 2, width: s - 4, height: s - 4, rx: 4, fill: "none", stroke: f.edge, "stroke-width": 1.2, "stroke-dasharray": "3 2.5", opacity: ".7" }));
+}
+
+function bloomLine() {
+  var b = Object.keys(S.bloomed || {}).map(Number).filter(function (t) { return tables().indexOf(t) >= 0; }).sort(function (a, c) { return a - c; });
+  if (!b.length) return "";
+  return " In bloom: " + listTables(b) + ".";
+}
+function listTables(b) {
+  var w = b.map(function (t) { return "the " + t + "s"; });
+  return w.length === 1 ? w[0] : w.slice(0, -1).join(", ") + " and " + w[w.length - 1];
+}
+
 /* ---------- the quilt ---------- */
 function quilt(highlight) {
   var n = topN(), cell = 40, pad = 26, W = pad + n * cell + 6;
@@ -242,7 +306,12 @@ function quilt(highlight) {
   for (var r = 1; r <= n; r++) for (var c = 1; c <= n; c++) {
     var k = fk(r, c), x = pad + (c - 1) * cell + 2, y = pad + (r - 1) * cell + 2, s = cell - 4;
     if (!inSet(k)) { svg.appendChild(sv("rect", { x: x, y: y, width: s, height: s, rx: 5, fill: "#000", opacity: ".035" })); continue; }
-    var L = lv(k);
+    var L = lv(k), bt = bloomedFor(r, c);
+    if (bt) {
+      bloomPatch(svg, x, y, s, bt);
+      if (highlight && highlight[k]) svg.appendChild(sv("rect", { x: x - 1, y: y - 1, width: s + 2, height: s + 2, rx: 6, fill: "none", stroke: css("--gold"), "stroke-width": 4 }));
+      continue;
+    }
     svg.appendChild(sv("rect", { x: x, y: y, width: s, height: s, rx: 5, fill: "#fff", stroke: css("--line"), "stroke-width": 1.5 }));
     if (L >= 1 && L <= 2) svg.appendChild(sv("rect", { x: x + 4, y: y + 4, width: s - 8, height: s - 8, rx: 3, fill: "none", stroke: acc, "stroke-width": 2, "stroke-dasharray": "4 3" }));
     else if (L >= 3 && L < SECURE) {
@@ -265,12 +334,14 @@ function legendIcon(kind) {
   if (kind === 1) s.appendChild(sv("rect", { x: 4, y: 4, width: 14, height: 14, rx: 2, fill: "none", stroke: acc, "stroke-width": 1.5, "stroke-dasharray": "3 2" }));
   if (kind === 2) s.appendChild(sv("rect", { x: 1, y: 11, width: 20, height: 10, rx: 3, fill: acc, opacity: ".55" }));
   if (kind === 3) s.appendChild(sv("rect", { x: 4, y: 4, width: 14, height: 14, rx: 2, fill: "none", stroke: "#fff", "stroke-dasharray": "3 2" }));
+  if (kind === 4) { var f = FLOWERS[3]; s.appendChild(sv("rect", { x: 1, y: 1, width: 20, height: 20, rx: 4, fill: f.bg, stroke: css("--line") })); var g = sv("g", {}); flower(g, 11, 11, 8.5, f); s.appendChild(g); }
   return s;
 }
 function legend() {
   return h("div", { class: "legend" }, [
     h("span", null, [legendIcon(0), "not started"]), h("span", null, [legendIcon(1), "just met"]),
-    h("span", null, [legendIcon(2), "getting stronger"]), h("span", null, [legendIcon(3), "known by heart"])
+    h("span", null, [legendIcon(2), "getting stronger"]), h("span", null, [legendIcon(3), "known by heart"]),
+    h("span", null, [legendIcon(4), "a whole table known: it blooms"])
   ]);
 }
 
@@ -321,7 +392,7 @@ function numberPad(onKey) {
 
 /* ---------- start screen ---------- */
 function home() {
-  keyHandler = null; clear();
+  keyHandler = null; clear(); updateBlooms();
   var met = allKeys().filter(function (k) { return lv(k) >= 1; }).length, secure = allKeys().filter(function (k) { return lv(k) >= SECURE; }).length;
   var practisedToday = S.log.length && S.log[S.log.length - 1].day === today();
   var kids = [
@@ -329,7 +400,7 @@ function home() {
     h("div", { class: "card stack" }, [
       quilt(null), legend(),
       h("p", { class: "muted", style: "text-align:center", text: met === 0 ? "Each fact you know by heart sews a square. A fact and its turnaround share one." :
-        secure + " of " + allKeys().length + " squares known by heart." })
+        secure + " of " + allKeys().length + " squares known by heart." + bloomLine() })
     ])
   ];
   var choice = choiceBlock();
@@ -655,6 +726,8 @@ function end() {
   var sewn = ups.filter(function (k) { return lv(k) >= SECURE; });
   var hard = Object.keys(R.first).filter(function (k) { return R.first[k].missed; });
   var lines = [];
+  var bloomedNow = updateBlooms();
+  if (bloomedNow.length) lines.push("You know " + listTables(bloomedNow) + " by heart. " + (bloomedNow.length === 1 ? "Its row and column have" : "Their rows and columns have") + " bloomed on your quilt.");
   if (R.stats.newIn) lines.push(R.stats.newIn === 1 ? "You met 1 new fact." : "You met " + R.stats.newIn + " new facts.");
   if (sewn.length) lines.push(sewn.length === 1 ? "1 square is now known by heart: " + nice(sewn[0]) + "." : sewn.length + " squares are now known by heart.");
   else if (ups.length) lines.push(ups.length === 1 ? "1 square grew stronger." : ups.length + " squares grew stronger.");
@@ -803,6 +876,7 @@ function grownUps() {
         if (!Array.isArray(clean.log)) clean.log = [];
         if (clean.settings && !(Array.isArray(clean.settings.tables) && clean.settings.tables.every(function (t) { return t >= 1 && t <= 12; }) && (clean.settings.top === 10 || clean.settings.top === 12))) clean.settings = null;
         if (clean.focus != null && !(clean.focus >= 1 && clean.focus <= 12)) clean.focus = null;
+        if (!clean.bloomed || typeof clean.bloomed !== "object" || Array.isArray(clean.bloomed)) clean.bloomed = {};
         S = clean; save(); msg.textContent = "Loaded.";
       } catch (e) { msg.textContent = "That text isn’t a quilt record. Nothing was changed."; }
     } })
