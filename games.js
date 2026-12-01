@@ -19,6 +19,17 @@ window.PLAYERS = [
 
 window.GAMES = [
   {
+    id: "missing-day",
+    title: "Captain Hale and the Missing Day",
+    blurb: "Magellan’s sailors wrote in their diary every day, but came home a day out. Where did the day go?",
+    players: ["maeve"],
+    subject: "Geography",
+    source: "Earth is Our Home, Lesson 12: Time Travel (Earth pp. 31 to 32; My Earth Notebook p. 17). Day and night as the Earth turns west to east, midday lines (meridians), two lines crossing to find a place, line 0 at Greenwich, the Date Line, and Magellan's lost day (Pigafetta, 1522). About 14 minutes of play in five parts, then about 3 minutes outside near 1 pm and the notebook page",
+    added: "2026-12-01",
+    colour: "#2F5F8F",
+    href: "games/missing-day/index.html"
+  },
+  {
     id: "times-table-quilt",
     title: "The Times Table Quilt",
     blurb: "Five minutes of remembering. Every fact you know by heart sews a square of your quilt.",

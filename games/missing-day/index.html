@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Captain Hale and the Missing Day</title>
+<script src="../../results.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fraunces:opsz,wght@9..144,700&display=swap">
+<style>
+/* Captain Hale and the Missing Day (Earth is Our Home, Lesson 12). Pictures and moves first, one short line of text. */
+/* Captain Hale's Sun Compass: find north with only the Sun. Pictures first, one short line of text, hands-on moves. Maeve's teal for every action. */
+:root{
+  --bg:#10263a; --bg-deep:#091726; --glow:#f2c75c; --parch:#f8efdc; --parch-2:#e8d9b6; --parch-3:#d6c193;
+  --ink:#2a2118; --muted:#6d5c44; --teal:#16A08F; --teal-deep:#0c6b5f; --wax:#a5302a; --rope:#b0864f;
+  --ok:#2f7d4f; --ok-bg:#e1f1e2; --hmm-bg:#fbecd2; --clue-bg:#fff4d6; --on-dark:#f4ead6;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Andika","Trebuchet MS",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 90% -5%,rgba(242,199,92,.22),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(22,160,143,.14),transparent 50%);
+  color:var(--on-dark);font-family:var(--body);font-size:1.15rem;line-height:1.4;min-height:100vh;-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:max(12px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(90px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+svg text{font-family:var(--body)}
+
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:12px;border-bottom:2px dashed rgba(242,199,92,.35)}
+.brand h1{color:var(--glow);font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.05}
+.status{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pips{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.pips li{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem;border:2px solid var(--parch-3);color:var(--parch-3)}
+.pips li.done{background:var(--teal);border-color:var(--teal);color:#fff}
+.pips li.now{background:var(--glow);border-color:var(--glow);color:var(--ink)}
+.toggle{display:inline-flex;align-items:center;gap:8px;background:var(--bg-deep);border:2px solid var(--parch-3);border-radius:999px;padding:6px 14px;min-height:46px;cursor:pointer;font-size:.95rem}
+.toggle .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--parch-3);display:grid;place-items:center}
+.toggle[aria-pressed="true"]{border-color:var(--teal)}
+.toggle[aria-pressed="true"] .box{background:var(--teal);border-color:var(--teal)}
+.toggle[aria-pressed="true"] .box::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+
+.panel{background:var(--parch);color:var(--ink);border-radius:14px;padding:14px 16px 16px;box-shadow:0 6px 0 var(--bg-deep)}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.phead h2{color:var(--wax);font-size:clamp(1.3rem,4vw,1.7rem)}
+.dots{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.dots li{width:16px;height:16px;border-radius:50%;border:2px solid var(--parch-3);background:#fff}
+.dots li.on{background:var(--teal);border-color:var(--teal)}
+.bubble{display:flex;gap:10px;align-items:center;margin:10px 0 0;min-height:52px}
+.bubble .who{flex:none;width:50px;height:50px;border-radius:50%;background:var(--bg);display:grid;place-items:center;border:2px solid var(--rope)}
+.bubble .who svg{width:38px;height:38px}
+.bubble p{flex:1;margin:0;font-size:1.3rem;line-height:1.35;font-weight:700;background:#fff;border-radius:14px;padding:8px 14px;border:2px solid var(--parch-2)}
+.qbtn{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #E3BE5C;background:var(--clue-bg);font-weight:700;font-size:1.3rem;cursor:pointer;color:var(--ink)}
+.qbtn[disabled]{opacity:.35;cursor:default}
+.clue{margin:8px 0 0 60px;background:var(--clue-bg);border-radius:12px;padding:8px 12px;font-size:1.1rem}
+
+.sw{position:relative;margin-top:10px;border-radius:14px;background:#0b1c2c;padding:5px;box-shadow:inset 0 0 0 2px rgba(176,134,79,.45)}
+.sw>svg{display:block;width:100%;height:auto;border-radius:10px;touch-action:manipulation}
+.ov{position:absolute;inset:5px;pointer-events:none}
+.ov>*{pointer-events:auto}
+.toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);max-width:88%;padding:8px 18px;border-radius:999px;font-weight:700;font-size:1.2rem;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.25);z-index:5;pointer-events:none}
+.toast.yes{background:var(--ok-bg);color:var(--ok);border:3px solid var(--ok)}
+.toast.hmm{background:var(--hmm-bg);color:#7a4a12;border:3px solid #E3BE5C}
+.toast.info{background:#fff;color:var(--ink);border:3px solid var(--rope)}
+.tray{margin-top:12px;min-height:60px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.btn{font-family:var(--body);font-weight:700;font-size:1.25rem;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:.5em 1.5em;min-height:58px;cursor:pointer;box-shadow:0 4px 0 var(--teal-deep)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal-deep)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink),0 4px 0 var(--parch-3)}
+.btn[disabled]{opacity:.5}
+
+/* picture tiles */
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tile{background:#fff;border:3px solid var(--parch-2);border-radius:16px;padding:8px 8px 10px;cursor:pointer;box-shadow:0 4px 0 var(--parch-2);display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:1.15rem;color:var(--ink)}
+.tile svg{width:96px;height:72px}
+.tile.yes{border-color:var(--ok);background:var(--ok-bg);box-shadow:0 4px 0 var(--ok)}
+.tile.no{opacity:.35;box-shadow:none}
+
+/* things to drag */
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.chip{touch-action:none;user-select:none;-webkit-user-select:none;background:#fff;border:3px solid var(--teal);border-radius:16px;padding:6px 14px;min-height:58px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.2rem;color:var(--ink);cursor:grab;box-shadow:0 4px 0 var(--teal-deep);position:relative}
+.chip svg{width:40px;height:40px;flex:none}
+.chip.lift{z-index:60;cursor:grabbing;box-shadow:0 10px 18px rgba(0,0,0,.3)}
+.chip.sel{background:#e9f7f5;box-shadow:0 0 0 4px var(--glow),0 4px 0 var(--teal-deep)}
+.chip.used{visibility:hidden}
+.chip.shake{animation:shake .45s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.chip.float{position:absolute;border-color:#1f5fa8;box-shadow:0 4px 0 #154a86;background:#e9f2fb;padding:4px 8px;min-height:52px}
+.chip.float svg{width:52px;height:52px}
+svg .drop{cursor:pointer}
+svg .drop.cando{fill:rgba(242,199,92,.25);stroke:#f2c75c;stroke-width:3;stroke-dasharray:8 6}
+svg .drop.over{fill:rgba(22,160,143,.35);stroke:#16A08F;stroke-width:4}
+#ara path.drop.cando{fill:#efe3bd;stroke:#f2c75c;stroke-width:4}
+#ara path.drop.over{fill:#cdeee8;stroke:#16A08F;stroke-width:5}
+
+/* slider */
+.slide{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--parch-2);border-radius:999px;padding:6px 16px}
+.slide svg{width:44px;height:44px;flex:none}
+.slide input{flex:1;height:48px;accent-color:var(--teal)}
+.monthbox{display:flex;align-items:center;gap:12px;justify-content:center;margin:0 0 8px}
+.monthbox b{font-family:var(--display);font-size:1.8rem;color:var(--wax);min-width:6.5em;text-align:center}
+.monthbox span{width:52px;height:52px;display:inline-block}
+.monthbox svg{width:52px;height:52px}
+
+/* poem */
+.poem{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;background:#fffaf0;border:2px solid var(--parch-2);border-radius:12px;padding:10px 14px;margin-top:10px}
+.poem p{margin:0;font-size:1.15rem;line-height:1.6;transition:opacity .5s}
+.poem p.dim{opacity:.2}
+.poem .cite{grid-column:1/-1;font-size:.85rem;color:var(--muted)}
+.gap{display:inline-block;min-width:96px;border-bottom:3px dashed var(--teal);text-align:center;color:var(--teal-deep);font-weight:700;padding:0 4px;border-radius:6px;cursor:pointer}
+.gap.cando{background:#fff4d6}
+.gap.over{background:#d9f1ed}
+.gap.filled{border-bottom-style:solid;border-color:var(--ok);color:var(--ok)}
+@media (max-width:640px){.poem{grid-template-columns:1fr}}
+
+/* chance line */
+.chance{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chance .drop{background:#fff;border:3px solid var(--parch-2);border-radius:14px;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem;text-align:center;color:var(--ink);cursor:pointer}
+.chance .drop svg{width:34px;height:34px}
+.chance .drop.cando{border-color:var(--glow);border-style:dashed}
+.chance .drop.over{border-color:var(--teal);background:#e9f7f5}
+.chance .drop.filled{border-color:var(--ok);background:var(--ok-bg)}
+
+/* sorting cards */
+.sorts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sorts .drop{background:#fff;border:3px solid var(--parch-2);border-radius:14px;padding:6px;text-align:center;min-height:140px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.sorts .drop svg{width:100%;height:auto;max-height:110px}
+.sorts .drop b{font-size:1.05rem;min-height:1.4em;color:var(--ok)}
+.sorts .drop.cando{border-color:var(--glow);border-style:dashed}
+.sorts .drop.over{border-color:var(--teal);background:#e9f7f5}
+.sorts .drop.filled{border-color:var(--ok);background:var(--ok-bg)}
+
+/* true-story card over the picture */
+.card{position:absolute;inset:5px;background:rgba(9,23,38,.72);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:12px;z-index:8}
+.card .in{background:#fffaf0;border:3px double var(--rope);border-radius:14px;padding:14px 16px;max-width:560px;width:100%;position:relative}
+.card .ribbon{position:absolute;top:-14px;left:14px;background:var(--wax);color:#fff;font-weight:700;font-size:.9rem;padding:3px 12px;border-radius:999px}
+.card h3{color:var(--wax);font-size:1.25rem;margin:4px 0 6px}
+.card svg{width:100%;height:auto;display:block;margin:4px 0 8px}
+.card p{margin:0 0 4px;font-size:1.2rem;font-weight:700}
+.card .row{margin-top:8px}
+
+/* end of a part */
+.donebox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:#fff;border:3px solid var(--ok);border-radius:16px;padding:10px 14px}
+.donebox .stamp{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:1.8rem;font-weight:700;flex:none}
+.donebox p{margin:0;font-size:1.2rem;font-weight:700;flex:1;min-width:200px}
+
+/* contents */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:center}
+@media (max-width:700px){.hero{grid-template-columns:1fr}}
+.hero p{font-size:1.25rem;margin:0 0 8px}
+.hero .note{font-size:.9rem;color:var(--muted)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.part{text-align:center;border:0;cursor:pointer;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;box-shadow:0 4px 0 var(--parch-3)}
+.part svg{width:100%;max-width:150px;height:auto}
+.part[disabled]{opacity:.45;cursor:default}
+.part h3{font-size:1.05rem;color:var(--ink)}
+.part .tag{font-size:.85rem;font-weight:700;color:var(--muted)}
+.part.next{box-shadow:0 0 0 4px var(--glow),0 4px 0 var(--parch-3)}
+.part.next .tag{color:var(--teal-deep)}
+
+/* the end */
+.endgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.endgrid div{background:#fffaf0;border:2px solid var(--parch-2);border-radius:12px;padding:8px;text-align:center;font-size:1rem;font-weight:700}
+.endgrid svg{width:70px;height:56px;display:block;margin:0 auto 4px}
+.tell{background:#fff;border:2px solid var(--parch-2);border-radius:12px;padding:10px 14px;margin-top:10px}
+.tell h3{color:var(--wax);font-size:1.15rem;margin-bottom:4px}
+.tell ul{margin:0;padding-left:1.2em}
+textarea{width:100%;min-height:64px;font:inherit;font-size:1.15rem;border:2px solid var(--parch-3);border-radius:12px;padding:10px;background:#fff;color:var(--ink);margin-top:6px}
+
+
+.smoke{animation:smoke 3s ease-out infinite}
+@keyframes smoke{0%{transform:translate(0,0);opacity:.8}100%{transform:translate(10px,-26px);opacity:0}}
+.half{cursor:pointer}
+.half.tappable{fill:rgba(242,199,92,.25);stroke:#f2c75c;stroke-width:3;stroke-dasharray:8 6}
+.half.no{fill:rgba(20,20,20,.3)}
+.half.yes{fill:rgba(22,160,143,.35);stroke:#16A08F;stroke-width:4}
+.readout{display:flex;align-items:center;gap:16px;justify-content:center;margin-top:10px;background:#fff;border:2px solid var(--parch-2);border-radius:14px;padding:8px 14px;color:var(--ink)}
+.readout svg{width:34px;height:90px;flex:none}
+.readout b{font-family:var(--display);font-size:2.3rem;color:var(--wax);display:block;line-height:1.05}
+.readout span{font-weight:700;font-size:1.2rem}
+.slide .end{font-weight:700;font-size:1rem;color:var(--muted);min-width:3.2em;text-align:center}
+.chip.big{padding:6px 10px}
+.chip.big svg{width:84px;height:62px}
+.chip.badge svg{width:46px;height:46px}
+.sorts.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:640px){.sorts.four{grid-template-columns:repeat(2,1fr)}}
+.clockbox{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 8px}
+.clockbox b{font-family:var(--display);font-size:1.8rem;color:var(--wax);min-width:6.5em;text-align:center}
+.clockbox svg{width:52px;height:52px}
+.todo{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.todo li button{width:100%;display:flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--parch-2);border-radius:16px;padding:8px 12px;cursor:pointer;text-align:left;font-weight:700;font-size:1.25rem;color:var(--ink);min-height:76px;box-shadow:0 4px 0 var(--parch-2)}
+.todo li button svg.pic{width:78px;height:60px;flex:none}
+.todo li button small{display:block;font-weight:400;font-size:1rem;color:var(--muted)}
+.todo .box2{width:38px;height:38px;border-radius:10px;border:3px solid var(--parch-3);flex:none;display:grid;place-items:center;margin-left:auto}
+.todo button[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-bg);box-shadow:0 4px 0 var(--ok)}
+.todo button[aria-pressed="true"] .box2{background:var(--ok);border-color:var(--ok)}
+.todo button[aria-pressed="true"] .box2::after{content:"";width:14px;height:8px;border:solid #fff;border-width:0 0 4px 4px;transform:rotate(-45deg) translate(1px,-2px)}
+.todo li.mum button{border-color:var(--teal);box-shadow:0 4px 0 var(--teal-deep)}
+.bigq{font-family:var(--display);color:var(--wax);font-size:clamp(1.4rem,4.4vw,1.9rem);margin:14px 0 2px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.inst{text-align:center;font-weight:700;font-size:1.1rem;color:var(--muted);margin:0 0 8px}
+.cand{cursor:pointer}
+.cand .vis{stroke:#f2c75c;stroke-width:5;stroke-dasharray:10 6;fill:none}
+.cand .hitp{stroke:transparent;stroke-width:44;fill:none}
+.cand.no .vis{stroke:#8a7a62;opacity:.45}
+.cand.ring .vis{stroke:#16A08F;stroke-width:7}
+.cand.yes .vis{stroke:#16A08F;stroke-dasharray:none;stroke-width:6}
+.grown{margin-top:24px;padding-top:12px;border-top:2px dashed rgba(244,234,214,.25);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.95rem;opacity:.85}
+.grown button{background:transparent;border:2px solid rgba(244,234,214,.5);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;font-size:.95rem}
+
+/* ---- Sun compass: sky, globe, island, beach and sea ---- */
+.sw>svg{max-height:62vh}
+@media (orientation:landscape){.sw>svg{max-height:50vh}}
+svg .drop{fill:transparent}
+.readout2{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:10px;background:#fff;border:2px solid var(--parch-2);border-radius:14px;padding:8px 14px;color:var(--ink);min-height:66px}
+.readout2 b{font-family:var(--display);font-size:clamp(1.15rem,3.6vw,1.45rem);color:var(--wax);text-align:center;line-height:1.2}
+.readout2 svg{width:46px;height:46px;flex:none}
+.ticks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;list-style:none;padding:0}
+.ticks li{background:#fff;border:2px solid var(--parch-3);color:var(--muted);border-radius:999px;padding:3px 12px;font-weight:700;font-size:.95rem}
+.ticks li.on{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.seq{display:grid;gap:8px;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-bottom:12px}
+.seq .drop{background:#fff;border:3px dashed var(--parch-3);border-radius:14px;min-height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;color:var(--ink);font-size:.95rem;padding:4px;cursor:pointer}
+.seq .drop .n{font-family:var(--display);font-size:1.6rem;color:var(--parch-3)}
+.seq .drop.cando{border-color:var(--glow)}
+.seq .drop.over{border-color:var(--teal);background:#e9f7f5}
+.seq .drop.filled{border:3px solid var(--ok);background:var(--ok-bg)}
+.seq .drop svg{width:100%;max-width:96px;height:auto}
+.seqhead{display:flex;justify-content:space-between;font-weight:700;color:var(--muted);font-size:1rem;margin:0 4px 4px}
+.chip.sky{padding:4px 6px 4px;flex-direction:column;gap:0;font-size:1rem}
+.chip.sky svg{width:88px;height:66px}
+.turnrow .btn{display:inline-flex;align-items:center;gap:8px}
+.turnrow .btn svg{width:30px;height:30px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choices .tile svg{width:120px;height:90px}
+svg .ed{cursor:pointer}
+svg .ed circle.ring{fill:rgba(255,255,255,.18);stroke:#fff;stroke-width:3;stroke-dasharray:7 5}
+svg .ed text{pointer-events:none}
+svg .ed.tappable circle.ring{fill:rgba(242,199,92,.3);stroke:#f2c75c;stroke-width:4}
+svg .ed.no{opacity:.35}
+svg .ed.yes circle.ring,svg .ed.ring circle.ring{fill:rgba(22,160,143,.5);stroke:#16A08F;stroke-width:5;stroke-dasharray:none}
+svg .sc{cursor:pointer}
+svg .sc .vis{fill:rgba(42,33,24,.12);stroke:#fff;stroke-width:3;stroke-dasharray:8 6}
+svg .sc .hitp{fill:transparent;stroke:transparent;stroke-width:30}
+svg .sc.tappable .vis{stroke:#f2c75c;stroke-width:4}
+svg .sc.no{opacity:.3}
+svg .sc.yes .vis,svg .sc.ring .vis{fill:rgba(42,33,24,.6);stroke:#16A08F;stroke-width:4;stroke-dasharray:none}
+.hidden{opacity:0;transition:opacity .6s}
+.shown{opacity:1!important;transition:opacity .6s}
+.glowpulse{animation:gp 1.4s ease-in-out infinite}
+@keyframes gp{50%{opacity:.35}}
+.bobship{animation:bobs 3s ease-in-out infinite}
+@keyframes bobs{50%{transform:translateY(-2px)}}
+.letter{font-family:var(--display);font-weight:700}
+.letterbox{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chip.let{font-family:var(--display);font-size:1.6rem;min-width:64px;justify-content:center}
+.wbox{background:#fff;border:2px solid var(--parch-2);border-radius:12px;padding:10px 14px;margin-top:12px;color:var(--ink)}
+.wbox label{font-weight:700;color:var(--wax);display:block}
+.wbox small{color:var(--muted)}
+.letterpaper{background:#fffaf0;border:3px double var(--rope);border-radius:14px;padding:12px 16px;margin-top:10px;color:var(--ink)}
+.letterpaper p{margin:0 0 6px;font-size:1.2rem}
+.letterpaper .sig{font-family:var(--display);color:var(--wax);font-size:1.3rem}
+
+
+/* ---- The Missing Day: globes, map, island, strait ---- */
+.sw>svg{max-height:62vh}
+@media (orientation:landscape){.sw>svg{max-height:52vh}}
+svg .drop{fill:transparent}
+svg .gl{cursor:pointer}
+svg .gl .vis{stroke:rgba(255,255,255,.8);stroke-width:4;fill:none;stroke-dasharray:9 6}
+svg .gl .hitp{stroke:transparent;stroke-width:34;fill:none}
+svg .gl.tappable .vis{stroke:#f2c75c}
+svg .gl.no .vis{stroke:#8a7a62;opacity:.4}
+svg .gl.yes .vis{stroke:#16A08F;stroke-width:8;stroke-dasharray:none}
+svg .town{cursor:pointer}
+svg .town.tappable .dot{stroke:#f2c75c;stroke-width:4}
+svg .town.no{opacity:.4}
+svg .town.yes .dot{fill:#16A08F;stroke:#fff}
+.popsun{animation:pop .9s ease-out forwards}
+@keyframes pop{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.sw>svg{overflow:hidden}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><h1>Captain Hale and the Missing Day</h1></div>
+    <div class="status">
+      <ol class="pips" id="pips" aria-label="Parts"></ol>
+      <button class="toggle" id="easy" aria-pressed="false"><span class="box"></span>Calm seas (easier)</button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <footer class="grown">
+    <span>Your place is saved after each part. You can stop any time.</span>
+    <button id="home">Contents</button>
+    <button id="reset">Start again</button>
+  </footer>
+</div>
+<script>
+'use strict';
+const G=window.GR||{player:()=>'unknown',key:k=>k,start(){},part(){},partDone(){},finish(){},ask(){return {miss(){},hint(){},done(){},giveUp(){},missed:()=>0};},write(){}};
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const GAME='missing-day';
+const RM=(()=>{try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}})();
+const main=$('#main');
+let runId=0;
+const sleep=ms=>{const r=runId;return new Promise(res=>setTimeout(()=>{if(r===runId)res();},ms));};
+function toTop(){try{window.scrollTo({top:0,behavior:'auto'});}catch(e){window.scrollTo(0,0);}}
+
+/* ---------- saved progress, separate for each girl ---------- */
+const KEY=G.key('missing-day-v1');
+function blank(){return {done:[],easy:false,ticks:[],write:''};}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.done))return Object.assign(blank(),v);}catch(e){}return blank();}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ================= maths and colour helpers ================= */
+const D2R=Math.PI/180;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const f1=v=>(+v).toFixed(1);
+const norm=a=>((a%360)+360)%360;
+const sameDir=(a,b)=>norm(a-b)<1||norm(a-b)>359;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+/* a point at screen angle a (degrees, anticlockwise from the right) */
+const PT=(cx,cy,rx,a,ry)=>[cx+rx*Math.cos(a*D2R),cy-(ry==null?rx:ry)*Math.sin(a*D2R)];
+function hex(h){return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));}
+function mix(a,b,k){k=clamp(k,0,1);const A=hex(a),B=hex(b);return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],k)).toString(16).padStart(2,'0')).join('');}
+/* sky colours from the height of the Sun (s: -1 deep night to 1 high) */
+function skyCols(s){
+  if(s<-0.25)return ['#0b1630','#1a2a52'];
+  if(s<0){const k=(s+0.25)/0.25;return [mix('#0b1630','#3b4a86',k),mix('#1a2a52','#f2a26e',k)];}
+  if(s<0.3){const k=s/0.3;return [mix('#3b4a86','#5aa6e0',k),mix('#f2a26e','#c4e6f8',k)];}
+  return ['#5aa6e0','#c4e6f8'];
+}
+function setA(sel,k,v){const e=typeof sel==='string'?$(sel):sel;if(e)e.setAttribute(k,v);}
+function svgPoint(svg,e){const m=svg.getScreenCTM();if(!m)return null;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse());}
+function tween(ms,fn){return new Promise(res=>{if(RM||!ms){fn(1);res();return;}const r=runId,t0=performance.now();const st=t=>{if(r!==runId)return;const k=Math.min(1,(t-t0)/ms);fn(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);if(k<1)requestAnimationFrame(st);else res();};requestAnimationFrame(st);});}
+/* drag on an svg element: calls move(point) while a finger is down */
+function dragOn(el,svg,move,up){
+  let on=false,live=true;el.style.touchAction='none';
+  el.addEventListener('pointerdown',e=>{if(!live)return;on=true;try{el.setPointerCapture(e.pointerId);}catch(_){}const p=svgPoint(svg,e);if(p)move(p,true);e.preventDefault();});
+  el.addEventListener('pointermove',e=>{if(!on)return;const p=svgPoint(svg,e);if(p)move(p,false);});
+  const stop=()=>{if(on){on=false;if(up)up();}};
+  el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);
+  return {off(){live=false;on=false;el.style.touchAction='';}};
+}
+
+/* ================= pictures ================= */
+const NUTMEG='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 15L9 3l9 8zM33 15L31 3l-9 8z" fill="#e08a3c"/><path d="M10 13l1-6 4 4zM30 13l-1-6-4 4z" fill="#f6c7a0"/><circle cx="20" cy="22" r="14" fill="#e08a3c"/><path d="M14 12q2 3 0 6M20 10v6M26 12q-2 3 0 6" stroke="#b35f1d" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="14.5" cy="22" rx="2.2" ry="3" fill="#1d1a14"/><ellipse cx="25.5" cy="22" rx="2.2" ry="3" fill="#1d1a14"/><circle cx="15.2" cy="21" r=".8" fill="#fff"/><circle cx="26.2" cy="21" r=".8" fill="#fff"/><path d="M18.6 27h2.8l-1.4 1.8z" fill="#d6577a"/><path d="M20 28.8v1.2M20 30q-2.2 1.8-4 .2M20 30q2.2 1.8 4 .2" stroke="#1d1a14" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M4 25l8 1M4 29l8-1M36 25l-8 1M36 29l-8-1" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg>';
+const SUNG=(x,y,r,rays)=>`<g transform="translate(${f1(x)} ${f1(y)})"><circle r="${r*1.7}" fill="#ffe08a" opacity=".3"/>${rays?`<g stroke="#ffc93c" stroke-width="${Math.max(2,r/6)}" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const [x1,y1]=PT(0,0,r*1.25,a),[x2,y2]=PT(0,0,r*1.6,a);return `<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}"/>`;}).join('')}</g>`:''}<circle r="${r}" fill="#ffc93c" stroke="#f2a51f" stroke-width="2"/></g>`;
+const TURNL='<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M22 22A9 9 0 1 1 22 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M17 3l6 5-7 3z" fill="currentColor"/></svg>';
+const TURNR='<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M8 22A9 9 0 1 0 8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M13 3l-6 5 7 3z" fill="currentColor"/></svg>';
+const ARROWDEF=(id,col)=>`<marker id="${id}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`;
+
+/* a little sky picture for tiles and chips (t: time of day, as in the harbour) */
+function miniSky(t,w,h){
+  w=w||96;h=h||72;const s=Math.sin(Math.PI*t);const [top,hor]=skyCols(s);const id='m'+Math.random().toString(36).slice(2,8);
+  const hy=h*0.7,x=w/2+w*0.42*Math.cos(Math.PI*t),y=hy-h*0.55*Math.sin(Math.PI*t);
+  const glow=clamp(1-Math.abs(s+0.03)/0.22,0,1);
+  const stars=clamp(-s*5,0,1);
+  return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${hor}"/></linearGradient><radialGradient id="${id}g"><stop offset="0" stop-color="#ffd08a" stop-opacity=".95"/><stop offset="1" stop-color="#f59a6a" stop-opacity="0"/></radialGradient><clipPath id="${id}c"><rect width="${w}" height="${hy}"/></clipPath></defs>
+  <rect width="${w}" height="${h}" rx="8" fill="url(#${id})"/>
+  <g fill="#fff" opacity="${stars.toFixed(2)}"><circle cx="${w*.2}" cy="${h*.15}" r="1.3"/><circle cx="${w*.5}" cy="${h*.1}" r="1.1"/><circle cx="${w*.75}" cy="${h*.22}" r="1.3"/><circle cx="${w*.35}" cy="${h*.3}" r="1"/></g>
+  <ellipse cx="${f1(clamp(x,6,w-6))}" cy="${hy}" rx="${w*.42}" ry="${h*.3}" fill="url(#${id}g)" opacity="${glow.toFixed(2)}"/>
+  ${s>0?`<g clip-path="url(#${id}c)"><circle cx="${f1(x)}" cy="${f1(y)}" r="${h*.13}" fill="#ffc93c"/></g>`:''}
+  <rect y="${hy}" width="${w}" height="${h-hy}" fill="${mix('#0e2240','#2f78ad',clamp((s+0.1)/0.35,0,1))}"/>
+  <rect width="${w}" height="${h}" rx="8" fill="none" stroke="rgba(0,0,0,.15)"/></svg>`;
+}
+
+
+/* ================= the stage: one picture, one short line, one thing to do ================= */
+let STEP={n:0,of:0};
+let HELP=null,HELPN=0,HELPQ=[],HELPX=null;
+
+function stage(o){
+  toTop();untoast();
+  main.innerHTML=`<section class="panel"><div class="phead"><h2>${o.title}</h2><ol class="dots" id="dots" aria-label="Steps"></ol></div>
+    <div class="bubble"><span class="who">${NUTMEG}</span><p id="say"></p><button class="qbtn" id="help" aria-label="Help, please" disabled>?</button></div>
+    <p class="clue" id="clue" hidden></p>
+    <div class="sw" id="sw" ${o.scene?'':'hidden'}>${o.scene||'<svg></svg>'}<div class="ov" id="ov"></div><div class="toast" id="toast" hidden></div></div>
+    <div class="tray" id="tray"></div></section>`;
+  STEP={n:0,of:o.steps||0};dots();if(o.say)say(o.say);
+  $('#help').onclick=()=>{if(!HELP||HELPN>=HELP.length)return;HELPQ.forEach(q=>q&&q.hint());clue(`<b>${['Remember','Hint','Look'][Math.min(HELPN,2)]}:</b> ${HELP[HELPN]}`);if(HELPX)HELPX(HELPN);HELPN++;if(HELPN>=HELP.length)$('#help').disabled=true;};
+}
+function setScene(svg){const sw=$('#sw');const old=sw.querySelector(':scope>svg');const tmp=document.createElement('div');tmp.innerHTML=svg;old.replaceWith(tmp.firstElementChild);$('#ov').innerHTML='';}
+function dots(){const d=$('#dots');if(d)d.innerHTML=Array.from({length:STEP.of},(_,i)=>`<li class="${i<STEP.n?'on':''}"></li>`).join('');}
+function stepDone(){STEP.n++;dots();}
+function say(t){const s=$('#say');if(s)s.innerHTML=t;}
+function clue(t){const c=$('#clue');if(!c)return;if(!t){c.hidden=true;c.innerHTML='';return;}c.hidden=false;c.innerHTML=t;}
+let toastT=null;
+function toast(kind,t,ms){const el=$('#toast');if(!el)return;clearTimeout(toastT);el.className='toast '+kind;el.innerHTML=t;el.hidden=false;if(ms)toastT=setTimeout(()=>{el.hidden=true;},ms);}
+function untoast(){clearTimeout(toastT);const el=$('#toast');if(el)el.hidden=true;}
+function setHelp(levels,qs,extra){HELP=levels||null;HELPN=0;HELPQ=[].concat(qs||[]);HELPX=extra||null;clue(null);const b=$('#help');if(!b)return;b.disabled=!levels;if(S.easy&&levels&&levels.length>1){clue(`<b>Tip:</b> ${levels[0]}`);HELPN=1;}}
+async function yes(t,ms){toast('yes',t);await sleep(ms||1500);untoast();}
+function ask(o,suffix){return G.ask({item:o.item+(suffix||'')+(S.easy?'-calm':''),concept:o.concept,area:o.area||'SC'});}
+function tray(html){const t=$('#tray');if(t)t.innerHTML=html||'';}
+function press(label){tray(`<div class="row"><button class="btn" id="pr">${label}</button></div>`);return new Promise(res=>{$('#pr').onclick=()=>res();});}
+
+/* pick a picture */
+function pics(o){
+  return new Promise(res=>{
+    let opts=o.options.slice();
+    if(S.easy&&opts.length>2){const r=opts.find(x=>x.v===o.answer);const w=opts.filter(x=>x.v!==o.answer);opts=[r,w.find(x=>x.v===o.easyWrong)||w[0]];}
+    if(!o.keep)opts=shuffle(opts);
+    if(o.say)say(o.say);untoast();
+    tray(`<div class="tiles">${opts.map((op,i)=>`<button class="tile" data-i="${i}">${op.pic||''}<span>${op.label}</span></button>`).join('')}</div>`);
+    const q=ask(o);setHelp(o.help,q);
+    let locked=false;
+    $$('#tray .tile').forEach(b=>b.onclick=async()=>{
+      if(locked||b.disabled)return;const op=opts[+b.dataset.i];
+      if(op.v===o.answer){locked=true;q.done();b.classList.add('yes');$$('#tray .tile').forEach(x=>x.disabled=true);setHelp(null);if(o.onRight)o.onRight();await yes(o.yes,o.ms);stepDone();res();}
+      else{q.miss(op.label.replace(/<[^>]+>/g,''));b.classList.add('no');b.disabled=true;toast('hmm',o.miss?o.miss(op.v):'Not that one. Try again.');}
+    });
+  });
+}
+/* tap the right place on the picture */
+function tapScene(o){
+  return new Promise(res=>{
+    if(o.say)say(o.say);untoast();tray(o.tray||'');
+    const q=ask(o);setHelp(o.help,q,o.helpExtra);
+    let locked=false;const tried={};const els=$$(o.sel);
+    els.forEach(el=>{el.classList.add('tappable');el.addEventListener('click',async()=>{
+      if(locked)return;const k=el.dataset.t;
+      if(k===o.answer){locked=true;q.done();els.forEach(e=>e.classList.remove('tappable'));el.classList.add('yes');setHelp(null);if(o.onRight)await o.onRight(el);await yes(o.yes,o.ms);stepDone();res();}
+      else if(!tried[k]){tried[k]=1;q.miss(o.names?o.names[k]:k);el.classList.add('no');if(o.onMiss)o.onMiss(k);toast('hmm',o.miss(k));}
+    });});
+  });
+}
+/* drag things onto the picture. Tapping a thing and then a place works too. */
+function drag(o){
+  return new Promise(res=>{
+    if(o.say)say(o.say);untoast();
+    let chips=o.chips.slice();
+    if(S.easy&&o.easyDrop)chips=chips.filter(c=>!o.easyDrop.includes(c.v));
+    if(!o.keep)chips=shuffle(chips);
+    const inTray=chips.filter(c=>c.x==null),floats=chips.filter(c=>c.x!=null);
+    const chipHTML=c=>`<button class="chip ${c.cls||''} ${c.x!=null?'float':''}" data-v="${c.v}" ${c.x!=null?`style="left:${c.x}%;top:${c.y}%;translate:-50% -50%"`:''} aria-label="${c.aria||c.label||'drag me'}">${c.pic||''}${c.label?`<span>${c.label}</span>`:''}</button>`;
+    tray((o.trayHead||'')+(inTray.length?`<div class="chips">${inTray.map(chipHTML).join('')}</div>`:'<p style="text-align:center;margin:4px 0;font-weight:700;color:#6d5c44">Drag it on the picture.</p>'));
+    if(floats.length)$('#ov').insertAdjacentHTML('beforeend',floats.map(chipHTML).join(''));
+    const targets=$$(o.targets);
+    const decoy=t=>(o.decoys||[]).includes(t.dataset.t);
+    const qs={};let firstQ=null;
+    if(o.oneAsk){firstQ=ask(o);targets.forEach(t=>{if(!decoy(t))qs[t.dataset.t]=firstQ;});}
+    else targets.forEach(t=>{if(decoy(t))return;const k=t.dataset.t;qs[k]=ask(o,'-'+k);if(!firstQ)firstQ=qs[k];});
+    const allQ=[...new Set(Object.values(qs))];
+    setHelp(o.help,allQ,o.helpExtra);
+    const need=o.need||targets.filter(t=>!decoy(t)).length;
+    let placed=0,sel=null,finished=false;
+    const open=t=>!t.classList.contains('filled');
+    function targetAt(x,y){const p=o.pad==null?12:o.pad;let best=null;for(const t of targets){if(!open(t))continue;const r=t.getBoundingClientRect();if(x>=r.left-p&&x<=r.right+p&&y>=r.top-p&&y<=r.bottom+p){if(!best||decoy(best))best=t;}}return best;}
+    function mark(on){targets.forEach(t=>t.classList.toggle('cando',on&&open(t)));}
+    async function attempt(chip,t){
+      const v=chip.dataset.v,k=t.dataset.t,q=qs[k]||firstQ;
+      if(!decoy(t)&&o.fits(v,k)){
+        if(q&&!q._d){q.done();q._d=1;}
+        placed++;if(!o.reuse)chip.classList.add('used');if(!o.multi)t.classList.add('filled');
+        if(o.onPlace)o.onPlace(v,k,chip,t);
+        if(placed>=need&&!finished){finished=true;mark(false);setHelp(null);allQ.forEach(x=>{if(x&&!x._d){x.done();x._d=1;}});await yes(o.yes,o.ms);stepDone();res();}
+        else if(o.each)toast('yes',o.each(v,k),1200);
+      }else{
+        if(q)q.miss(o.label?o.label(v):v);chip.classList.remove('shake');void chip.offsetWidth;chip.classList.add('shake');
+        toast('hmm',o.miss(v,k));
+      }
+    }
+    const reset=chip=>{chip.style.transform='';};
+    [...$$('#tray .chip'),...$$('#ov .chip')].forEach(chip=>{
+      let sx=0,sy=0,moved=false,on=false;
+      chip.addEventListener('pointerdown',e=>{if(chip.classList.contains('used')||finished)return;on=true;moved=false;sx=e.clientX;sy=e.clientY;try{chip.setPointerCapture(e.pointerId);}catch(_){}chip.classList.add('lift');e.preventDefault();});
+      chip.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>8)moved=true;chip.style.transform=`translate(${dx}px,${dy}px)`;const over=targetAt(e.clientX,e.clientY);targets.forEach(t=>t.classList.toggle('over',t===over));});
+      chip.addEventListener('pointerup',e=>{if(!on)return;on=false;chip.classList.remove('lift');reset(chip);targets.forEach(t=>t.classList.remove('over'));
+        if(!moved){sel=sel===chip?null:chip;$$('.chip').forEach(c=>c.classList.toggle('sel',c===sel));mark(!!sel);return;}
+        const t=targetAt(e.clientX,e.clientY);if(t)attempt(chip,t);});
+      chip.addEventListener('pointercancel',()=>{on=false;chip.classList.remove('lift');reset(chip);});
+    });
+    targets.forEach(t=>t.addEventListener('click',()=>{if(!sel||finished||!open(t))return;const c=sel;sel=null;c.classList.remove('sel');mark(false);attempt(c,t);}));
+  });
+}
+/* a card over the picture */
+function card(c){
+  return new Promise(res=>{untoast();const d=document.createElement('div');d.className='card';
+    d.innerHTML=`<div class="in"><span class="ribbon">${c.ribbon||'True fact'}</span><h3>${c.title}</h3>${c.pic||''}${c.ps.map(p=>`<p>${p}</p>`).join('')}<div class="row"><button class="btn" id="cgo">${c.go||'Go on'}</button></div></div>`;
+    $('#sw').appendChild(d);setHelp(null);tray('');$('#cgo').onclick=()=>{d.remove();res();};});
+}
+function sail(ship,path,from,to,ms,flip){
+  return new Promise(res=>{
+    const L=path.getTotalLength();
+    const place=f=>{const p=path.getPointAtLength(L*f);ship.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})${flip?' scale(-1 1)':''}`);};
+    if(RM||!ms){place(to);res();return;}
+    const r=runId,t0=performance.now();
+    const step=t=>{if(r!==runId)return;const k=Math.min(1,(t-t0)/ms);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;place(from+(to-from)*e);if(k<1)requestAnimationFrame(step);else res();};
+    requestAnimationFrame(step);
+  });
+}
+
+
+/* turn something round (a person or the ship), then press the button to check */
+function turnTask(o){
+  return new Promise(res=>{
+    if(o.say)say(o.say);untoast();
+    const step=o.step||90;let ang=norm(o.start);o.set(ang);
+    tray(`<div class="row turnrow"><button class="btn ghost" id="tl" aria-label="Turn left">${TURNL}<span>Turn</span></button><button class="btn ghost" id="tr" aria-label="Turn right"><span>Turn</span>${TURNR}</button></div><p class="inst" style="margin:8px 0 0">Or drag round on the picture.</p><div class="row" style="margin-top:10px"><button class="btn" id="tgo">${o.btn||'This way!'}</button></div>`);
+    const q=ask(o);setHelp(o.help,q,o.helpExtra);
+    let active=true,locked=false;
+    const setTo=a=>{a=norm(a);if(a===ang)return;ang=a;o.set(ang);untoast();};
+    $('#tl').onclick=()=>{if(active)setTo(ang+step);};
+    $('#tr').onclick=()=>{if(active)setTo(ang-step);};
+    const svg=$('#sw>svg'),hit=(o.hit&&$(o.hit))||svg;
+    hit.style.touchAction='none';
+    let on=false,last=null,acc=0,ang0=0;
+    const angAt=e=>{const p=svgPoint(svg,e);return p?Math.atan2(-(p.y-o.cy),p.x-o.cx)/D2R:null;};
+    hit.addEventListener('pointerdown',e=>{if(!active)return;on=true;last=angAt(e);acc=0;ang0=ang;try{hit.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();});
+    hit.addEventListener('pointermove',e=>{if(!on||!active)return;const a=angAt(e);if(a==null||last==null)return;let d=a-last;if(d>180)d-=360;if(d<-180)d+=360;last=a;acc+=d;setTo(ang0+Math.round(acc/step)*step);});
+    const up=()=>{on=false;};hit.addEventListener('pointerup',up);hit.addEventListener('pointercancel',up);
+    $('#tgo').onclick=async()=>{
+      if(locked||!active)return;
+      if(o.isRight(ang)){locked=true;active=false;hit.style.touchAction='';q.done();setHelp(null);$$('#tray button').forEach(b=>b.disabled=true);if(o.onRight)await o.onRight(ang);await yes(o.yes,o.ms);stepDone();res(ang);}
+      else{q.miss(o.name?o.name(ang):String(ang));toast('hmm',o.why(ang));}
+    };
+  });
+}
+/* choose one of two pictures (no right or wrong) */
+function choose(opts){
+  return new Promise(res=>{
+    tray(`<div class="choices">${opts.map((op,i)=>`<button class="tile" data-i="${i}">${op.pic}<span>${op.label}</span></button>`).join('')}</div>`);
+    setHelp(['Either way works. Choose the one you like.']);
+    $$('#tray .tile').forEach(b=>b.onclick=()=>{const op=opts[+b.dataset.i];$$('#tray .tile').forEach(x=>x.disabled=true);b.classList.add('yes');setHelp(null);res(op.v);});
+  });
+}
+
+
+
+/* ================= Captain Hale and the Missing Day: pictures ================= */
+const CAL=(x,y,day,w,id)=>{w=w||104;const h=w*0.82,s=w/104;return `<g ${id?`id="${id}"`:''} transform="translate(${f1(x)} ${f1(y)})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${10*s}" fill="#fff" stroke="#2a2118" stroke-width="${3*s}"/><path d="M${-w/2} ${-h/2+10*s}a${10*s} ${10*s} 0 0 1 ${10*s} ${-10*s}h${w-20*s}a${10*s} ${10*s} 0 0 1 ${10*s} ${10*s}v${16*s}h${-w}z" fill="#a5302a"/><circle cx="${-w/4}" cy="${-h/2}" r="${4*s}" fill="#2a2118"/><circle cx="${w/4}" cy="${-h/2}" r="${4*s}" fill="#2a2118"/><text class="cald" x="0" y="${f1(h/2-16*s)}" text-anchor="middle" font-size="${f1(19*s)}" font-weight="700" fill="#2a2118">${day}</text></g>`;};
+const calPic=day=>`<svg viewBox="0 0 120 96" aria-hidden="true">${CAL(60,50,day,108)}</svg>`;
+const HOUSE=(x,y,s)=>`<g transform="translate(${f1(x)} ${f1(y)}) scale(${s||1})"><path d="M-12 2V14H12V2" fill="#f4ead6" stroke="#2a2118" stroke-width="2.5"/><path d="M-16 4L0 -12L16 4z" fill="#a5302a" stroke="#2a2118" stroke-width="2.5" stroke-linejoin="round"/><rect x="-4" y="5" width="8" height="9" fill="#6b3f1f"/></g>`;
+const SHIP=(x,y,s,flip)=>`<g transform="translate(${f1(x)} ${f1(y)}) scale(${(flip?-1:1)*(s||1)} ${s||1})"><path d="M-20 2h40l-8 12h-24z" fill="#6b3f1f" stroke="#3e2a16" stroke-width="2"/><path d="M-2 2V-26" stroke="#3e2a16" stroke-width="3"/><path d="M-2 -24q16 10 0 22q-14-10 0-22z" fill="#f4ead6" stroke="#b9a77d" stroke-width="1.5"/><path d="M-2 -26l9 3-9 3z" fill="#a5302a"/></g>`;
+const DIARY=(x,y,day,s)=>`<g transform="translate(${f1(x)} ${f1(y)}) scale(${s||1})"><path d="M-46 -32h44v66h-44z" fill="#fffaf0" stroke="#6b3f1f" stroke-width="3"/><path d="M2 -32h44v66h-44z" fill="#fffaf0" stroke="#6b3f1f" stroke-width="3"/><g stroke="#c8b48a" stroke-width="2"><path d="M-40 -6h32M-40 4h32M-40 14h32M-40 24h26M8 -6h32M8 4h32M8 14h32"/></g><text x="24" y="-14" text-anchor="middle" font-size="${day.length>4?8.5:12}" font-weight="700" fill="#a5302a">${day}</text><path d="M-24 -20h4" stroke="#6b3f1f" stroke-width="2"/></g>`;
+const MOONBED=`<svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="8" fill="#1a2a52"/><path d="M92 14a14 14 0 1 0 10 24a11 11 0 1 1-10-24z" fill="#f4ead6"/><g fill="#fff"><circle cx="20" cy="16" r="1.4"/><circle cx="48" cy="10" r="1.2"/><circle cx="66" cy="24" r="1.2"/></g><rect x="14" y="54" width="84" height="16" rx="4" fill="#7a4fb5"/><rect x="14" y="46" width="22" height="12" rx="5" fill="#fff"/><path d="M10 40v36M102 58v18" stroke="#6b3f1f" stroke-width="5" stroke-linecap="round"/></svg>`;
+const BREAKFAST=`<svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="8" fill="#f7c98a"/>${SUNG(96,22,10,true)}<ellipse cx="54" cy="62" rx="36" ry="12" fill="#fff" stroke="#9fb3c8" stroke-width="2"/><ellipse cx="54" cy="58" rx="12" ry="7" fill="#fff"/><circle cx="54" cy="58" r="5" fill="#f2b21b"/><rect x="72" y="40" width="10" height="20" rx="2" fill="#e8c27a" stroke="#b07c2c" stroke-width="2"/></svg>`;
+const LUNCH=`<svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="8" fill="#9fd3f2"/>${SUNG(60,18,10,true)}<ellipse cx="60" cy="64" rx="38" ry="12" fill="#fff" stroke="#9fb3c8" stroke-width="2"/><path d="M36 60h48l-6-10H42z" fill="#e8c27a" stroke="#b07c2c" stroke-width="2"/><path d="M40 52h40" stroke="#6fb04a" stroke-width="4"/></svg>`;
+const WEDTHU=`<svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="8" fill="#e9d29a"/>${DIARY(38,48,'Wed',.62)}${CAL(90,46,'Thu',46)}</svg>`;
+const PICSPIN=`<svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="8" fill="#1a1626"/>${SUNG(104,45,9,true)}<circle cx="50" cy="45" r="26" fill="#3f7fae"/><path d="M50 19a26 26 0 0 0 0 52z" fill="#05070f" opacity=".55"/><path d="M78 22A34 34 0 0 0 22 26" fill="none" stroke="#f2c75c" stroke-width="4"/><path d="M22 26l1-10 8 6z" fill="#f2c75c"/></svg>`;
+const PICROUND=`<svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="8" fill="#1a1626"/><circle cx="60" cy="45" r="16" fill="#3f7fae"/><ellipse cx="60" cy="45" rx="46" ry="30" fill="none" stroke="#f2c75c" stroke-width="2.5" stroke-dasharray="5 4"/>${SUNG(60,15,8,false)}<path d="M100 38l6 9 4-10z" fill="#f2c75c"/></svg>`;
+const GIRL=`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="8" r="6" fill="#e8c9a6" stroke="#5a3d22" stroke-width="1.5"/><path d="M14 6q6-8 12 0" fill="#5a3d22"/><path d="M13 30l4-16h6l4 16z" fill="#16A08F"/><path d="M17 30v8M23 30v8" stroke="#5a3d22" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+/* ---------- a globe seen from the side (part 1) ---------- */
+const LANDS={
+  af:[[-17,21],[-5,36],[10,37],[32,31],[43,12],[51,12],[40,-15],[35,-25],[20,-35],[12,-17],[9,4],[-8,5],[-17,14]],
+  eu:[[-10,36],[-9,43],[-4,48],[5,52],[10,58],[25,70],[60,70],[100,77],[140,72],[180,68],[170,60],[140,50],[130,35],[121,30],[110,20],[105,10],[100,13],[95,16],[90,22],[80,10],[73,20],[67,25],[57,25],[52,12],[43,12],[35,30],[28,37],[20,40],[10,44],[3,43]],
+  na:[[-165,64],[-140,70],[-95,72],[-70,62],[-60,47],[-80,32],[-82,25],[-97,20],[-87,15],[-80,8],[-105,20],[-117,32],[-125,48],[-135,58],[-160,58]],
+  sa:[[-80,8],[-60,10],[-35,-6],[-40,-22],[-57,-37],[-68,-55],[-75,-45],[-72,-18],[-81,-5]],
+  au:[[142.5,-10.7],[145.8,-16.9],[149.2,-21.1],[153.2,-25.2],[153.6,-28.6],[151.3,-33.9],[149.9,-37.5],[146.4,-39.1],[144.6,-38.3],[140.6,-38.1],[138.5,-34.9],[137.8,-32.5],[135.9,-34.7],[131.1,-31.5],[124,-33],[117.9,-35],[115.1,-34.4],[115.7,-31.95],[113.5,-26],[114.1,-21.8],[118.6,-20.3],[122.2,-18],[126,-14],[130.8,-12.4],[136,-12],[135.5,-14.8],[140.8,-17.5],[141.9,-12.6]]
+};
+const GSC={cx:300,cy:212,r:148};
+function ortho(lon,lat,lon0){const d=(lon-lon0)*D2R,la=lat*D2R;return [Math.cos(la)*Math.sin(d),Math.sin(la),Math.cos(la)*Math.cos(d)];}
+function landPath(pts,lon0){
+  let vis=0;const out=pts.map(([lo,la])=>{let [x,y,z]=ortho(lo,la,lon0);if(z>=0)vis++;else{const L=Math.hypot(x,y)||1;x/=L;y/=L;}return [GSC.cx+GSC.r*x,GSC.cy-GSC.r*y];});
+  if(!vis)return '';return 'M'+out.map(p=>f1(p[0])+' '+f1(p[1])).join('L')+'Z';
+}
+function sideGlobeSVG(){
+  const {cx,cy,r}=GSC;
+  return `<svg id="gs" viewBox="0 0 600 400" role="img" aria-label="The Earth seen from the side, lit by the Sun on the right">
+  <defs><linearGradient id="gs-n" gradientUnits="userSpaceOnUse" x1="${cx-r}" y1="0" x2="${cx+r}" y2="0"><stop offset="0" stop-color="#030612" stop-opacity=".78"/><stop offset=".45" stop-color="#030612" stop-opacity=".78"/><stop offset=".55" stop-color="#030612" stop-opacity="0"/></linearGradient>
+  <clipPath id="gs-c"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>${ARROWDEF('gs-ar','#f2c75c')}</defs>
+  <rect width="600" height="400" fill="#0b1226"/>
+  <g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="1.4"/><circle cx="90" cy="330" r="1.2"/><circle cx="140" cy="90" r="1"/><circle cx="520" cy="60" r="1.2"/><circle cx="60" cy="200" r="1"/><circle cx="470" cy="360" r="1.3"/></g>
+  ${SUNG(560,cy,22,true)}
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="#3f7fae"/>
+  <g clip-path="url(#gs-c)"><g id="gs-land" fill="#7fae5a" stroke="#4f7d34" stroke-width="2" stroke-linejoin="round"></g><g id="gs-au"></g>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#gs-n)"/></g>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#9fc4e0" stroke-width="2"/>
+  <text x="${cx-r/2}" y="${cy+r+26}" text-anchor="middle" font-size="18" font-weight="700" fill="#9fb3c8">night</text>
+  <text x="${cx+r/2}" y="${cy+r+26}" text-anchor="middle" font-size="18" font-weight="700" fill="#ffe08a">day</text>
+  <g id="gs-arrow" class="hidden"><path d="M196 44Q300 0 404 44" fill="none" stroke="#f2c75c" stroke-width="6" marker-end="url(#gs-ar)"/></g>
+  <circle class="drop" data-t="L" cx="160" cy="48" r="30"/><text id="gs-L" class="letter" x="160" y="58" text-anchor="middle" font-size="30" fill="#ffd34d"></text>
+  <circle class="drop" data-t="R" cx="440" cy="48" r="30"/><text id="gs-R" class="letter" x="440" y="58" text-anchor="middle" font-size="30" fill="#ffd34d"></text>
+  <circle id="gs-hit" cx="${cx}" cy="${cy}" r="${r+20}" fill="transparent"/>
+  </svg>`;
+}
+const AU_C=[134,-25];
+let LON0=0;
+function setSideGlobe(lon0){
+  LON0=lon0;const g=$('#gs-land');if(!g)return;
+  g.innerHTML=Object.keys(LANDS).map(k=>{const d=landPath(LANDS[k],lon0);return d?`<path d="${d}" ${k==='au'?'fill="#e3b85a" stroke="#a5792b"':''}/>`:'';}).join('');
+  const [x,y,z]=ortho(AU_C[0],AU_C[1],lon0);
+  $('#gs-au').innerHTML=z>0.05?`<g transform="translate(${f1(GSC.cx+GSC.r*x)} ${f1(GSC.cy-GSC.r*y)})"><circle r="12" fill="none" stroke="#16A08F" stroke-width="4"/><text y="44" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" stroke="#0b1226" stroke-width="4" paint-order="stroke">Australia</text></g>`:'';
+}
+const auD=()=>{let d=AU_C[0]-LON0;d=((d+180)%360+360)%360-180;return d;};
+
+/* ---------- a map of Australia (part 2) ---------- */
+const AUS=[[142.5,-10.7],[145.3,-15.5],[145.8,-16.9],[146.8,-19.3],[149.2,-21.1],[150.5,-23.4],[152.4,-24.9],[153.2,-25.2],[153.4,-27.5],[153.6,-28.6],[153.1,-30.3],[152.9,-31.4],[151.8,-32.9],[151.3,-33.9],[150.9,-34.4],[150.7,-35.1],[149.9,-37.1],[149.97,-37.5],[148,-37.9],[146.4,-39.1],[145.3,-38.5],[144.6,-38.3],[143.7,-38.8],[142.5,-38.4],[141.6,-38.3],[139.8,-37.2],[139.3,-35.9],[138.6,-35.6],[138.5,-34.9],[137.8,-32.5],[137.6,-33],[135.9,-34.7],[133.7,-32.1],[131.1,-31.5],[128.9,-31.7],[121.9,-33.9],[117.9,-35],[115.1,-34.4],[115.6,-33.3],[115.7,-31.95],[114.6,-28.8],[113.5,-26],[113.6,-24.9],[114.1,-21.8],[115.1,-21.6],[118.6,-20.3],[122.2,-18],[123.6,-17.3],[126,-14],[128.1,-15],[129.5,-14.9],[130.8,-12.4],[132.5,-11.3],[136,-12],[136.8,-12.3],[135.9,-13.5],[135.5,-14.8],[136.4,-16],[140.8,-17.5],[141.6,-15],[141.9,-12.6]];
+const TAS=[[144.7,-40.7],[146.6,-41.1],[148.3,-40.9],[148.3,-42.2],[147.9,-43.2],[146.9,-43.6],[145.3,-42.2],[144.7,-41]];
+const TOWNS=[{t:'Warragul',lon:145.93,lat:-38.16,home:1},{t:'Cairns',lon:145.77,lat:-16.92},{t:'Darwin',lon:130.84,lat:-12.46},{t:'Alice Springs',lon:133.88,lat:-23.7},{t:'Adelaide',lon:138.6,lat:-34.93,left:1},{t:'Perth',lon:115.86,lat:-31.95}];
+const AP=(lon,lat)=>[(lon-110)*14,48+(-8-lat)*14];
+function ausSVG(){
+  const poly=pts=>'M'+pts.map(p=>AP(p[0],p[1]).map(f1).join(' ')).join('L')+'Z';
+  return `<svg id="au" viewBox="0 0 640 560" role="img" aria-label="A map of Australia with six towns">
+  <defs><linearGradient id="au-ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe08a" stop-opacity=".25"/></linearGradient></defs>
+  <rect width="640" height="560" fill="#2b6f9e"/><rect width="640" height="44" fill="#9fd3f2"/>
+  <g stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"><path d="M40 470q10-6 20 0M560 120q10-6 20 0M600 420q10-6 20 0M30 130q10-6 20 0"/></g>
+  <path d="${poly(AUS)}" fill="#e3c27a" stroke="#a5792b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="${poly(TAS)}" fill="#e3c27a" stroke="#a5792b" stroke-width="3" stroke-linejoin="round"/>
+  <g id="au-mer" class="hidden"></g>
+  <rect id="au-noon" x="-9" y="44" width="18" height="516" fill="url(#au-ng)" opacity=".85"/>
+  <g id="au-towns">${TOWNS.map(T=>{const [x,y]=AP(T.lon,T.lat);return `<g class="${T.home?'home':'town'}" data-t="${T.t}" data-x="${f1(x)}"><circle class="hitp" cx="${f1(x)}" cy="${f1(y)}" r="26" fill="transparent"/><circle class="halo" cx="${f1(x)}" cy="${f1(y)}" r="20" fill="#ffe08a" opacity="0"/><circle class="dot" cx="${f1(x)}" cy="${f1(y)}" r="9" fill="${T.home?'#16A08F':'#a5302a'}" stroke="#fff" stroke-width="3"/><text x="${f1(T.left?x-15:x+15)}" y="${f1(y+6)}" text-anchor="${T.left?'end':'start'}" font-size="${T.home?20:18}" font-weight="700" fill="#2a2118" stroke="#fff" stroke-width="4" paint-order="stroke">${T.t}</text><g class="noonb" opacity="0" transform="translate(${f1(x)} ${f1(y-30)})">${SUNG(0,0,8,false)}</g></g>`;}).join('')}</g>
+  <g id="au-sun">${SUNG(0,22,15,true)}</g>
+  <path id="au-rib" d="" stroke="#16A08F" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <rect id="au-top" width="640" height="46" fill="transparent"/>
+  <rect id="au-hit" width="640" height="560" fill="transparent"/>
+  </svg>`;
+}
+function setNoon(x){
+  setA('#au-noon','x',x-9);$('#au-sun').setAttribute('transform',`translate(${f1(x)} 0)`);
+  $$('#au-towns > g').forEach(g=>{const on=Math.abs(+g.dataset.x-x)<8;g.querySelector('.halo').setAttribute('opacity',on?'.75':'0');g.querySelector('.noonb').setAttribute('opacity',on?'1':'0');});
+}
+
+/* ---------- a globe with its lines (part 2) ---------- */
+function linesGlobeSVG(){
+  const cx=300,cy=200,R=160;let h='';
+  const cand=(t,d)=>`<g class="gl" data-t="${t}"><path class="vis" d="${d}"/><path class="hitp" d="${d}"/></g>`;
+  h+=cand('mer',`M${cx} ${cy-R}V${cy+R}`);
+  [30,60].forEach(a=>{const rx=R*Math.sin(a*D2R);h+=cand('mer',`M${cx} ${cy-R}A${f1(rx)} ${R} 0 0 1 ${cx} ${cy+R}`);h+=cand('mer',`M${cx} ${cy-R}A${f1(rx)} ${R} 0 0 0 ${cx} ${cy+R}`);});
+  h+=cand('eq',`M${cx-R} ${cy}H${cx+R}`);
+  [35,65].forEach(a=>{const y=R*Math.sin(a*D2R),w=R*Math.cos(a*D2R);h+=cand('lat',`M${f1(cx-w)} ${f1(cy-y)}H${f1(cx+w)}`);h+=cand('lat',`M${f1(cx-w)} ${f1(cy+y)}H${f1(cx+w)}`);});
+  return `<svg id="lg" viewBox="0 0 600 400" role="img" aria-label="A globe with lines on it"><rect width="600" height="400" fill="#0b1226"/>
+   <circle cx="${cx}" cy="${cy}" r="${R}" fill="#3f7fae" stroke="#9fc4e0" stroke-width="2"/>
+   <circle cx="${cx}" cy="${cy-R}" r="6" fill="#fff"/><circle cx="${cx}" cy="${cy+R}" r="6" fill="#fff"/>
+   <text x="${cx}" y="${cy-R-14}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">North Pole</text>
+   <text x="${cx}" y="${cy+R+28}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">South Pole</text>${h}</svg>`;
+}
+
+/* ---------- Nutmeg's treasure island (part 3) ---------- */
+const ISX=[130,250,370,490],ISY=[120,215,310],ISM=[0,10,20,30],ISA=[10,20,30];
+function islandSVG(){
+  return `<svg id="isl" viewBox="0 0 600 420" role="img" aria-label="An island map with lines across and lines up and down">
+  <rect width="600" height="420" fill="#2b6f9e"/>
+  <path d="M80 160Q70 70 200 70Q300 40 420 76Q540 80 548 180Q560 300 470 356Q330 400 200 370Q60 340 80 160Z" fill="#e3c27a" stroke="#a5792b" stroke-width="4"/>
+  <g fill="#6fa34a"><circle cx="190" cy="140" r="16"/><circle cx="210" cy="150" r="13"/><circle cx="440" cy="300" r="15"/><circle cx="320" cy="110" r="12"/></g>
+  <path d="M260 250q30-30 60 0q-30 20-60 0z" fill="#7fb0d6" stroke="#4f86b0" stroke-width="2"/>
+  <g id="isl-lines" stroke-width="4" fill="none">
+   ${ISY.map((y,i)=>`<path id="isl-a${ISA[i]}" d="M40 ${y}H570" stroke="rgba(255,255,255,.75)" stroke-dasharray="10 7"/>`).join('')}
+   ${ISX.map((x,i)=>`<path id="isl-m${ISM[i]}" d="M${x} 44V400" stroke="rgba(255,255,255,.75)" stroke-dasharray="10 7"/>`).join('')}
+  </g>
+  <g font-size="19" font-weight="700" fill="#fff" stroke="#173d5c" stroke-width="4" paint-order="stroke" text-anchor="middle">
+   ${ISY.map((y,i)=>`<text x="22" y="${y+7}">${ISA[i]}</text>`).join('')}
+   ${ISX.map((x,i)=>`<text id="isl-n${ISM[i]}" x="${x}" y="30">${ISM[i]}</text>`).join('')}
+  </g>
+  <g id="isl-spots"></g><g id="isl-fx"></g>
+  </svg>`;
+}
+function spot(x,y,t){return `<g class="sc" data-t="${t}"><circle class="vis" cx="${x}" cy="${y}" r="17"/><circle class="hitp" cx="${x}" cy="${y}" r="22"/></g>`;}
+const CHEST=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-22" y="-8" width="44" height="26" rx="3" fill="#8a5a2b" stroke="#3e2a16" stroke-width="3"/><path d="M-22 -8q22-22 44 0z" fill="#a8703a" stroke="#3e2a16" stroke-width="3"/><rect x="-4" y="-6" width="8" height="10" fill="#f2c75c" stroke="#3e2a16" stroke-width="2"/><g fill="#ffd34d"><circle cx="-26" cy="-20" r="4"/><circle cx="26" cy="-22" r="3"/><circle cx="0" cy="-30" r="3"/></g></g>`;
+const HOLE=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse rx="15" ry="8" fill="#8a6a3a" opacity=".8"/><path d="M-8 -8l16 16M8 -8l-16 16" stroke="#3e2a16" stroke-width="3" stroke-linecap="round"/></g>`;
+
+/* ---------- Greenwich (part 3) ---------- */
+function greenwichSVG(){
+  return `<svg id="gw" viewBox="0 0 600 400" role="img" aria-label="The hill at Greenwich, with the Observatory and a line on the ground">
+  <defs><linearGradient id="gw-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3ea"/><stop offset="1" stop-color="#dbeef8"/></linearGradient></defs>
+  <rect width="600" height="400" fill="url(#gw-s)"/>
+  <g fill="#fff" opacity=".85"><ellipse cx="110" cy="60" rx="46" ry="14"/><ellipse cx="470" cy="44" rx="56" ry="15"/></g>
+  <path d="M0 230Q160 120 330 128Q480 134 600 210V400H0Z" fill="#6fa34a"/>
+  <path d="M0 330Q120 300 260 330V400H0Z" fill="#5d93c4"/>
+  <g id="gw-palace" class="palace" data-t="palace" style="cursor:pointer"><rect x="40" y="276" width="130" height="44" fill="#b4553e" stroke="#6b2a1c" stroke-width="2.5"/><rect x="34" y="258" width="22" height="62" fill="#b4553e" stroke="#6b2a1c" stroke-width="2.5"/><rect x="154" y="258" width="22" height="62" fill="#b4553e" stroke="#6b2a1c" stroke-width="2.5"/><path d="M34 258l11-12 11 12zM154 258l11-12 11 12z" fill="#6b2a1c"/><g fill="#f4ead6"><rect x="70" y="288" width="12" height="16"/><rect x="98" y="288" width="12" height="16"/><rect x="126" y="288" width="12" height="16"/></g><circle class="ring" cx="105" cy="290" r="78" fill="none" stroke="#f2c75c" stroke-width="5" stroke-dasharray="10 7" opacity="0"/></g>
+  <g transform="translate(330 118)"><rect x="-70" y="-6" width="140" height="44" fill="#a5302a" stroke="#5a1f1a" stroke-width="2.5"/><path d="M-30 -6a30 30 0 0 1 60 0z" fill="#4a5a6a" stroke="#2a3640" stroke-width="2.5"/><rect x="-6" y="-48" width="4" height="26" fill="#2a3640"/><circle cx="-4" cy="-52" r="7" fill="#c13a2f" stroke="#2a3640" stroke-width="2"/><g fill="#f4ead6"><rect x="-56" y="6" width="14" height="20" rx="6"/><rect x="42" y="6" width="14" height="20" rx="6"/><rect x="-8" y="10" width="16" height="28"/></g></g>
+  <text x="430" y="104" font-size="17" font-weight="700" fill="#2a2118" stroke="#fff" stroke-width="4" paint-order="stroke">the Observatory</text>
+  <path d="M322 160L338 160L360 400L300 400Z" fill="#d8b04a" stroke="#8a6a1c" stroke-width="2"/>
+  <g transform="translate(400 250)"><rect x="-26" y="-20" width="52" height="40" rx="8" fill="#fff" stroke="#2a2118" stroke-width="3"/><text y="12" text-anchor="middle" class="letter" font-size="30" fill="#a5302a">0</text></g>
+  <text x="220" y="215" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" stroke="#2a2118" stroke-width="4" paint-order="stroke">west</text>
+  <text x="450" y="215" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" stroke="#2a2118" stroke-width="4" paint-order="stroke">east</text>
+  <ellipse class="drop" data-t="line" cx="331" cy="320" rx="46" ry="34"/>
+  <g id="gw-girl"></g>
+  </svg>`;
+}
+
+/* ---------- the Bering Strait (part 4) ---------- */
+function straitSVG(){
+  return `<svg id="st" viewBox="0 0 600 380" role="img" aria-label="Two islands with the Date Line between them">
+  <rect width="600" height="380" fill="#2f6f9e"/>
+  <g stroke="rgba(255,255,255,.22)" stroke-width="2.5" fill="none"><path d="M40 330q10-6 20 0M520 340q10-6 20 0M250 360q10-6 20 0M360 150q10-6 20 0"/></g>
+  <path d="M60 230Q70 186 150 182Q240 180 246 228Q240 268 150 270Q66 270 60 230Z" fill="#9aa48a" stroke="#5d6650" stroke-width="3"/>
+  <path d="M100 210q40-14 90-2" stroke="#fff" stroke-width="6" opacity=".7" fill="none"/>
+  <path d="M396 240Q400 214 440 212Q490 212 494 240Q490 266 444 268Q398 266 396 240Z" fill="#9aa48a" stroke="#5d6650" stroke-width="3"/>
+  <path id="st-line" d="M300 0L300 380" stroke="#ffd34d" stroke-width="5" stroke-dasharray="14 9" opacity=".55"/>
+  <text id="st-lbl" x="312" y="34" font-size="18" font-weight="700" fill="#ffd34d" class="hidden">the Date Line</text>
+  <text x="153" y="300" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" stroke="#173d5c" stroke-width="5" paint-order="stroke">Tomorrow Island</text>
+  <text x="153" y="322" text-anchor="middle" font-size="15" font-weight="700" fill="#cfe3f2">Russia</text>
+  <text x="445" y="300" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" stroke="#173d5c" stroke-width="5" paint-order="stroke">Yesterday Island</text>
+  <text x="445" y="322" text-anchor="middle" font-size="15" font-weight="700" fill="#cfe3f2">USA</text>
+  <g id="st-km" class="hidden"><path d="M252 350H392" stroke="#fff" stroke-width="3"/><path d="M252 342v16M392 342v16" stroke="#fff" stroke-width="3"/><text x="322" y="342" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">about 4 km</text></g>
+  <g id="st-cL" class="hidden">${CAL(150,72,'Tuesday',100)}</g>
+  <g id="st-cR" class="hidden">${CAL(445,72,'Monday',100)}</g>
+  <g id="st-boat" class="hidden"><g id="st-bi"></g></g>
+  </svg>`;
+}
+function setBoat(x,day,flip){$('#st-bi').innerHTML=`${SHIP(0,0,1.2,flip)}${CAL(0,-62,day,62)}`;$('#st-boat').setAttribute('transform',`translate(${f1(x)} 236)`);}
+
+/* ---------- two clocks (part 4) ---------- */
+function clocksSVG(){
+  const panel=(x,id,name)=>`<g transform="translate(${x} 0)"><rect x="10" y="10" width="270" height="250" rx="16" fill="#fffaf0" stroke="#b0864f" stroke-width="3"/><text x="145" y="44" text-anchor="middle" font-size="22" font-weight="700" fill="#a5302a">${name}</text><g id="${id}-sky" transform="translate(45 56)"></g><text id="${id}-t" x="145" y="208" text-anchor="middle" font-size="30" font-weight="700" fill="#2a2118" class="letter"></text><text id="${id}-d" x="145" y="240" text-anchor="middle" font-size="20" font-weight="700" fill="#6d5c44"></text></g>`;
+  return `<svg id="ck" viewBox="0 0 600 270" role="img" aria-label="Two clocks: home and England"><rect width="600" height="270" fill="#10263a"/>${panel(0,'ck-a','Home')}${panel(305,'ck-b','England')}</svg>`;
+}
+const hm=h=>{h=((h%24)+24)%24;const hh=Math.floor(h),m=Math.round((h-hh)*60);const ap=hh<12?'am':'pm';const d=hh%12===0?12:hh%12;return `${d}:${String(m).padStart(2,'0')} ${ap}`;};
+function setClocks(h){
+  const e=h-11,eDay=e<0?'Monday':'Tuesday';
+  const sky=hh=>{hh=((hh%24)+24)%24;const t=(hh-6)/12;return miniSky(clamp(t,-0.2,1.2),200,124).replace('<svg','<svg width="200" height="124"');};
+  $('#ck-a-sky').innerHTML=sky(h);$('#ck-b-sky').innerHTML=sky(e);
+  $('#ck-a-t').textContent=hm(h);$('#ck-a-d').textContent='Tuesday';
+  $('#ck-b-t').textContent=hm(e);$('#ck-b-d').textContent=eDay;
+}
+
+/* ---------- Wren's globe from above the North Pole (part 5) ---------- */
+const TP={cx:250,cy:200,r:150,home:96,ship:128};
+function topGlobeSVG(){
+  const {cx,cy,r}=TP;
+  return `<svg id="tp" viewBox="0 0 600 400" role="img" aria-label="The Earth seen from above the North Pole, with the Sun on the right">
+  <rect width="600" height="400" fill="#0b1226"/>
+  <g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="1.4"/><circle cx="70" cy="350" r="1.2"/><circle cx="470" cy="360" r="1.3"/><circle cx="520" cy="40" r="1.2"/></g>
+  ${SUNG(560,cy,24,true)}
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="#3f7fae" stroke="#9fc4e0" stroke-width="2"/>
+  <path d="M${cx} ${cy-r}A${r} ${r} 0 0 0 ${cx} ${cy+r}Z" fill="#030612" opacity=".7"/>
+  <circle cx="${cx}" cy="${cy}" r="5" fill="#fff"/>
+  <text x="${cx}" y="${cy+26}" text-anchor="middle" font-size="14" font-weight="700" fill="#cfe3f2">North Pole</text>
+  <g transform="translate(${cx+8} ${cy+r+26})"><text font-size="15" font-weight="700" fill="#ffe08a">sunrise here</text></g>
+  <path d="M${cx} ${cy+r-6}V${cy+r+10}" stroke="#ffe08a" stroke-width="4"/>
+  ${(()=>{const R=r+18,[x1,y1]=PT(cx,cy,R,-28),[x2,y2]=PT(cx,cy,R,28);return `<g id="tp-spin" class="hidden"><path d="M${f1(x1)} ${f1(y1)}A${R} ${R} 0 0 0 ${f1(x2)} ${f1(y2)}" fill="none" stroke="#f2c75c" stroke-width="4" marker-end="url(#tp-ar)"/></g>`;})()}
+  <defs>${ARROWDEF('tp-ar','#f2c75c')}</defs>
+  <g transform="translate(436 262)"><rect width="150" height="124" rx="12" fill="#fffaf0" stroke="#b0864f" stroke-width="3"/>${HOUSE(26,34,1)}${SHIP(26,98,.75)}<g id="cnt-h" transform="translate(52 44)"></g><g id="cnt-s" transform="translate(52 104)"></g></g>
+  <g id="tp-again" class="hidden" style="cursor:pointer"><rect x="14" y="14" width="150" height="46" rx="23" fill="#fff" stroke="#2a2118" stroke-width="3"/><text x="89" y="44" text-anchor="middle" font-size="18" font-weight="700" fill="#2a2118">Watch again</text></g>
+  <g id="tp-home"></g><g id="tp-ship"></g><g id="tp-fx"></g>
+  </svg>`;
+}
+function topPos(a,rad){return PT(TP.cx,TP.cy,rad,a);}
+function setTop(ah,as){
+  const [hx,hy]=topPos(ah,TP.home),[sx,sy]=topPos(as,TP.ship);
+  $('#tp-home').innerHTML=HOUSE(hx,hy,1.1);
+  $('#tp-ship').innerHTML=SHIP(sx,sy,0.9);
+}
+const rises=a=>a<270?0:Math.floor((a-270)/360)+1;
+
+/* ---------- small pictures for the contents ---------- */
+const TILEPIC={
+  spin:`<svg viewBox="0 0 150 100" aria-hidden="true"><rect width="150" height="100" rx="10" fill="#0b1226"/>${SUNG(132,50,9,true)}<circle cx="64" cy="50" r="34" fill="#3f7fae"/><path d="M64 16a34 34 0 0 0 0 68z" fill="#030612" opacity=".7"/><path d="M40 10Q64 0 88 10" fill="none" stroke="#f2c75c" stroke-width="4"/><path d="M88 10l-9-5v10z" fill="#f2c75c"/></svg>`,
+  noon:`<svg viewBox="0 0 150 100" aria-hidden="true"><rect width="150" height="100" rx="10" fill="#2b6f9e"/><path d="M20 40Q40 14 80 18Q120 14 130 40Q136 76 100 84Q70 92 40 82Q14 70 20 40Z" fill="#e3c27a"/><rect x="92" y="6" width="10" height="90" fill="#ffe08a" opacity=".7"/>${SUNG(97,12,8,false)}<circle cx="97" cy="30" r="5" fill="#a5302a"/><circle cx="97" cy="76" r="5" fill="#16A08F"/></svg>`,
+  cache:`<svg viewBox="0 0 150 100" aria-hidden="true"><rect width="150" height="100" rx="10" fill="#2b6f9e"/><path d="M20 40Q30 10 80 14Q130 14 130 46Q130 86 80 88Q24 88 20 40Z" fill="#e3c27a"/><path d="M10 52H140" stroke="#f2c75c" stroke-width="4"/><path d="M96 6V96" stroke="#16A08F" stroke-width="4"/>${CHEST(96,52).replace('translate(96 52)','translate(96 52) scale(.6)')}</svg>`,
+  date:`<svg viewBox="0 0 150 100" aria-hidden="true"><rect width="150" height="100" rx="10" fill="#2f6f9e"/><ellipse cx="38" cy="66" rx="28" ry="14" fill="#9aa48a"/><ellipse cx="114" cy="68" rx="20" ry="11" fill="#9aa48a"/><path d="M76 4V96" stroke="#ffd34d" stroke-width="4" stroke-dasharray="8 6"/>${CAL(38,28,'Tue',46)}${CAL(114,28,'Mon',46)}</svg>`,
+  day:`<svg viewBox="0 0 150 100" aria-hidden="true"><rect width="150" height="100" rx="10" fill="#0b1226"/>${SUNG(134,50,9,true)}<circle cx="62" cy="50" r="36" fill="#3f7fae"/><path d="M62 14a36 36 0 0 0 0 72z" fill="#030612" opacity=".7"/>${HOUSE(62,76,.7)}${SHIP(30,38,.55)}</svg>`
+};
+function heroSVG(){
+  return `<svg viewBox="0 0 420 300" role="img" aria-label="An old sailing ship. Its diary says Wednesday, but the island's calendar says Thursday.">
+  <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa6e0"/><stop offset="1" stop-color="#c4e6f8"/></linearGradient></defs>
+  <rect width="420" height="190" fill="url(#hg)"/>${SUNG(360,46,18,true)}
+  <rect y="190" width="420" height="110" fill="#2f5f8f"/>
+  <path d="M300 196Q330 160 380 166Q420 170 420 196Z" fill="#9aa48a"/>
+  <g transform="translate(150 214)">
+    <path d="M-90 -6h180l-26 40h-128z" fill="#6b3f1f" stroke="#3e2a16" stroke-width="2"/>
+    <path d="M-10 -6V-140" stroke="#3e2a16" stroke-width="5"/><path d="M50 -6V-110" stroke="#3e2a16" stroke-width="4"/>
+    <path d="M-10 -134q46 30 0 62q-40-30 0-62z" fill="#f4ead6" stroke="#b9a77d" stroke-width="2"/>
+    <path d="M-10 -66q50 24 0 54q-44-26 0-54z" fill="#f4ead6" stroke="#b9a77d" stroke-width="2"/>
+    <path d="M50 -104q34 22 0 44q-28-22 0-44z" fill="#f4ead6" stroke="#b9a77d" stroke-width="2"/>
+    <path d="M-10 -140l22 6-22 6z" fill="#a5302a"/>
+    ${NUTMEG.replace('<svg','<svg x="-82" y="-48" width="40" height="40"')}
+  </g>
+  ${DIARY(120,262,'Wednesday',.9)}
+  ${CAL(352,250,'Thursday',96)}
+  <text x="236" y="272" text-anchor="middle" class="letter" font-size="44" fill="#ffd34d" stroke="#2a2118" stroke-width="3" paint-order="stroke">?</text>
+  </svg>`;
+}
+
+/* ================= parts ================= */
+const PARTS=[
+  {id:'spin',name:'Day and night',fn:()=>partSpin()},
+  {id:'noon',name:'The midday lines',fn:()=>partNoon()},
+  {id:'cache',name:'Nutmeg’s treasure',fn:()=>partCache()},
+  {id:'date',name:'Tomorrow Island',fn:()=>partDate()},
+  {id:'day',name:'Where did the day go?',fn:()=>partDay()}
+];
+const done=id=>S.done.includes(id);
+const unlocked=i=>i===0||done(PARTS[i-1].id);
+function pips(c){$('#pips').innerHTML=PARTS.map((p,i)=>`<li class="${done(p.id)?'done':''} ${i===c?'now':''}" title="${p.name}">${i+1}</li>`).join('');}
+let cur=-1;
+function finishPart(i){const p=PARTS[i];if(!done(p.id))S.done.push(p.id);save();G.partDone(p.name);}
+function afterPart(i,line){
+  pips(-1);setHelp(null);untoast();
+  const next=PARTS.findIndex((p,k)=>!done(p.id)&&unlocked(k));
+  tray(`<div class="donebox"><span class="stamp">✓</span><p>${line}</p><div class="row">${next>=0?`<button class="btn" id="nx">Next part</button>`:''}<button class="btn ghost" id="ct">Contents</button></div></div>`);
+  if(next>=0)$('#nx').onclick=()=>runPart(next);
+  $('#ct').onclick=home;
+  try{$('#tray').scrollIntoView({block:'nearest'});}catch(e){}
+}
+function runPart(i){runId++;cur=i;pips(i);G.start(GAME);G.part(PARTS[i].name);PARTS[i].fn();}
+const show=(sel,on)=>{const e=$(sel);if(e){e.classList.toggle('shown',on!==false);}};
+
+/* ===== Part 1: day and night ===== */
+function spinTask(){
+  return new Promise(res=>{
+    const start=AU_C[0]+35;setSideGlobe(start);
+    tray(`<div class="readout2"><b id="spw">Night in Australia.</b></div><div class="row" style="margin-top:10px"><button class="btn ghost" id="spinme">Spin it for me</button></div>`);
+    const q=ask({item:'spin-direction',concept:'The Earth turns from west to east',area:'SC'});
+    setHelp(['Put your finger on the world. Slide it sideways.','Australia needs to move towards the Sun.','Slide your finger towards the Sun, on the right.'],q);
+    const r=runId;let fin=false,warned=false,last=null;
+    const word=d=>d<0?'Night in Australia.':d<25?'Sunrise in Australia!':'Morning in Australia.';
+    const set=l=>{if(!fin&&AU_C[0]-l>40)l=AU_C[0]-40;setSideGlobe(l);const d=auD();$('#spw').textContent=word(d);
+      if(!warned&&d<-75){warned=true;q.miss('turned it east to west');toast('hmm','Oh no, deeper into the night! Try the other way.',2600);}
+      if(!fin&&d>=14){fin=true;q.done();setTimeout(()=>{if(runId===r){dr.off();setHelp(null);res();}},1500);}};
+    const svg=$('#gs');
+    const dr=dragOn($('#gs-hit'),svg,(p,first)=>{if(fin)return;if(first||last==null){last=p.x;return;}const dx=p.x-last;last=p.x;set(LON0-dx*0.45);},()=>{last=null;});
+    $('#spinme').onclick=async()=>{$('#spinme').disabled=true;q.hint();const from=LON0;await tween(3500,k=>set(from+(AU_C[0]-20-from)*k));};
+  });
+}
+function partSpin(){
+  stage({title:'Day and night',steps:S.easy?4:4,scene:sideGlobeSVG(),say:'Half the world is in sunshine. Half is in the dark.'});
+  (async()=>{
+    setSideGlobe(AU_C[0]+35);
+    await sleep(2200);
+    say('Spin the world. Bring Australia into the morning.');
+    await spinTask();
+    stepDone();
+    show('#gs-arrow');
+    say('The world always turns this way: from <b>west</b> to <b>east</b>.');
+    const r=runId,from=LON0;tween(2600,k=>{if(runId===r)setSideGlobe(from-15*k);});
+    await sleep(2800);
+    await drag({item:'spin-label',concept:'West and east on a map',area:'HSS',targets:'#gs .drop',
+      say:'Label the arrow. Drag W and E to its ends.',
+      chips:[{v:'W',label:'',pic:'',cls:'let',aria:'W for west'},{v:'E',cls:'let',aria:'E for east'}].map(c=>({...c,label:c.v})),
+      fits:(v,k)=>(v==='W'&&k==='L')||(v==='E'&&k==='R'),label:v=>v,
+      miss:(v)=>v==='W'?'The arrow goes from west to east. West is where it starts.':'East is where the arrow points to.',
+      help:['The world turns from west to east.','The arrow starts at west.','W at the start, E at the pointy end.'],
+      onPlace:(v,k)=>{$('#gs-'+k).textContent=v;},yes:'Yes! It turns from west to east.',ms:1800});
+    /* remember: the Sun's day */
+    const ALL=[{v:'rise',t:0.012,label:'sunrise'},{v:'noon',t:0.5,label:'noon'},{v:'set',t:0.988,label:'sunset'},{v:'twi',t:1.035,label:'twilight'}];
+    const items=S.easy?ALL.slice(0,3):ALL;const idx=v=>items.findIndex(x=>x.v===v);
+    $('#sw').hidden=true;
+    await drag({item:'day-order',concept:'The order of the Sun’s day',area:'SC',oneAsk:true,targets:'#tray .seq .drop',
+      say:'Remember the Sun’s day? Put it in order.',
+      trayHead:`<div class="seqhead"><span>first</span><span>last</span></div><div class="seq" style="--n:${items.length}">${items.map((x,i)=>`<div class="drop" data-t="${x.v}"><span class="n">${i+1}</span></div>`).join('')}</div>`,
+      chips:items.map(x=>({v:x.v,cls:'sky',pic:miniSky(x.t,88,66),label:x.label})),
+      fits:(v,k)=>v===k,label:v=>v+' in box '+(idx(v)+1),each:()=>'Yes!',
+      miss:(v,k)=>idx(v)<idx(k)?'That one comes earlier. Try again.':'That one comes later. Try again.',
+      help:['The Sun comes up first.','Noon is in the middle of the day, when the Sun is highest.',S.easy?'Sunrise, noon, sunset.':'Sunrise, noon, sunset, twilight.'],
+      onPlace:(v,k,chip,t)=>{const it=items[idx(v)];t.innerHTML=miniSky(it.t,88,66)+`<span>${it.label}</span>`;},
+      yes:'Yes! That’s the Sun’s day.',ms:1800});
+    await pics({item:'spin-why',concept:'The Earth spins, so the Sun seems to move',area:'SC',say:'So why does the Sun seem to cross our sky?',
+      options:[{v:'spin',label:'The Earth spins',pic:PICSPIN},{v:'round',label:'The Sun goes round us',pic:PICROUND}],answer:'spin',
+      help:['Think of the world you just spun.','The Sun stayed still. What turned?','The Earth spins.'],
+      miss:()=>'The Sun stayed still. You turned the world! Try again.',yes:'Yes! The Earth spins.',ms:1700});
+    $('#sw').hidden=false;
+    finishPart(0);
+    afterPart(0,'The world turns from west to east. Half is always in sunshine.');
+  })();
+}
+
+/* ===== Part 2: the midday lines ===== */
+function sweep(){
+  return new Promise(res=>{
+    tray(`<p class="inst">Drag the Sun from right to left.</p>`);
+    setHelp(['Put your finger on the Sun, top right.','Slide it slowly to the left.','Watch the towns. Which ones get a little sun?']);
+    const r=runId;let x=632,fin=false;setNoon(x);
+    const svg=$('#au');
+    const dr=dragOn($('#au-hit'),svg,p=>{x=clamp(p.x,8,632);setNoon(x);if(!fin&&x<40){fin=true;setTimeout(()=>{if(runId===r){dr.off();setHelp(null);res();}},700);}});
+  });
+}
+function drawRibbon(){
+  return new Promise(res=>{
+    const P=n=>{const T=TOWNS.find(t=>t.t===n);return AP(T.lon,T.lat);};
+    const [ax,ay]=P('Cairns'),[bx,by]=P('Warragul');
+    say('Join Cairns to Warragul with a line.');tray(`<p class="inst">Put your finger on Cairns. Slide to Warragul.</p>`);
+    const q=ask({item:'meridian-draw',concept:'Places straight north or south of each other have noon together',area:'HSS'});
+    setHelp(['Start on Cairns, at the top.','Slide your finger down to Warragul.','Warragul is straight below Cairns.'],q);
+    const svg=$('#au'),hit=$('#au-hit');hit.style.touchAction='none';
+    let on=false,from=null,finished=false;
+    const near=(p,x,y)=>Math.hypot(p.x-x,p.y-y)<40;
+    hit.addEventListener('pointerdown',e=>{if(finished)return;const p=svgPoint(svg,e);if(!p)return;if(near(p,ax,ay))from=[ax,ay,bx,by];else if(near(p,bx,by))from=[bx,by,ax,ay];else{toast('hmm','Start on Cairns.',1600);return;}on=true;try{hit.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();});
+    hit.addEventListener('pointermove',e=>{if(!on)return;const p=svgPoint(svg,e);if(p)setA('#au-rib','d',`M${f1(from[0])} ${f1(from[1])}L${f1(p.x)} ${f1(p.y)}`);});
+    const up=e=>{if(!on)return;on=false;const p=svgPoint(svg,e);
+      if(p&&near(p,from[2],from[3])){finished=true;hit.style.touchAction='';setA('#au-rib','d',`M${f1(ax)} ${f1(ay)}L${f1(bx)} ${f1(by)}`);q.done();setHelp(null);res();}
+      else{setA('#au-rib','d','');q.miss('line ended elsewhere');toast('hmm','Slide all the way to Warragul.',1800);}};
+    hit.addEventListener('pointerup',up);hit.addEventListener('pointercancel',()=>{on=false;setA('#au-rib','d','');});
+  });
+}
+function partNoon(){
+  stage({title:'The midday lines',steps:S.easy?4:5,scene:ausSVG(),say:'At noon, the Sun is highest. Watch where noon goes.'});
+  (async()=>{
+    setNoon(632);
+    await sleep(1600);
+    say('Drag the noon Sun across Australia.');
+    await sweep();stepDone();
+    say('Did you see? Two towns got noon at the same moment!');
+    await sleep(1400);
+    let x=632;
+    $('#au-hit').style.pointerEvents='none';
+    const dr=dragOn($('#au-top'),$('#au'),p=>{x=clamp(p.x,8,632);setNoon(x);});
+    setNoon(632);
+    await tapScene({item:'noon-same',concept:'Places straight north or south of each other have noon together',area:'HSS',sel:'#au .town',answer:'Cairns',
+      say:'Which town has noon at the same moment as Warragul?',tray:`<p class="inst">Tap a town. You can drag the Sun again.</p>`,
+      names:{Cairns:'Cairns',Darwin:'Darwin','Alice Springs':'Alice Springs',Adelaide:'Adelaide',Perth:'Perth'},
+      help:['Drag the Sun slowly. Watch Warragul get its little sun.','Which other town has a sun at that very moment?','It is straight up from Warragul, at the top.'],
+      miss:k=>`${k} has noon at a different moment. Try again.`,yes:'Yes! Cairns and Warragul.',ms:1600});
+    dr.off();setNoon(-40);$('#au-hit').style.pointerEvents='auto';
+    await drawRibbon();stepDone();
+    const P=n=>{const T=TOWNS.find(t=>t.t===n);return AP(T.lon,T.lat);};const [mx]=P('Warragul');
+    $('#au-mer').innerHTML=`<path d="M${f1(mx)} 44V560" stroke="#16A08F" stroke-width="7"/><text x="${f1(mx+12)}" y="74" font-size="17" font-weight="700" fill="#fff" stroke="#0c6b5f" stroke-width="4" paint-order="stroke">to the North Pole ↑</text><text x="${f1(mx-12)}" y="${f1(P('Warragul')[1]+46)}" text-anchor="end" font-size="17" font-weight="700" fill="#fff" stroke="#0c6b5f" stroke-width="4" paint-order="stroke">to the South Pole ↓</text><text transform="translate(${f1(mx-12)} 300) rotate(-90)" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" stroke="#0c6b5f" stroke-width="5" paint-order="stroke">midday line</text>`;
+    show('#au-mer');
+    say('A midday line runs from pole to pole. Its name is <b>meridian</b>.');
+    toast('info','<b>Meridian</b> means <b>midday</b>.');
+    await press('Go on');untoast();
+    setScene(linesGlobeSVG());
+    await tapScene({item:'lines-meridian',concept:'Meridians run from pole to pole',area:'HSS',sel:'#lg .gl',answer:'mer',
+      say:'Tap a midday line on Wren’s globe.',names:{eq:'the Equator',lat:'a line across'},
+      help:['Midday lines join the two poles.','They go from top to bottom.','Any line that touches both poles.'],
+      miss:k=>k==='eq'?'That’s the Equator. It goes across. Try again.':'That goes across. Midday lines go pole to pole.',yes:'Yes! A meridian.',ms:1500});
+    if(!S.easy){
+      $$('#lg .gl').forEach(g=>g.classList.remove('yes','no','tappable'));
+      await tapScene({item:'lines-equator',concept:'The Equator is halfway between the poles',area:'HSS',sel:'#lg .gl',answer:'eq',
+        say:'Now tap the Equator.',names:{mer:'a midday line',lat:'a line across, not the middle'},
+        help:['The Equator goes across.','It is halfway between the poles.','The line right round the middle.'],
+        miss:k=>k==='mer'?'That one goes pole to pole. The Equator goes across.':'That goes across, but not round the middle.',yes:'Yes! The Equator.',ms:1500});
+    }
+    finishPart(1);
+    afterPart(1,'Places on the same midday line have noon together.');
+  })();
+}
+
+/* ===== Part 3: Nutmeg's treasure ===== */
+async function digDemo(){
+  const y=215;const xs=[130,190,250,310,430,490];
+  $('#isl-spots').innerHTML=xs.map(x=>spot(x,y,'g'+x)).join('');
+  setA('#isl-a20','stroke','#f2c75c');setA('#isl-a20','stroke-dasharray','');setA('#isl-a20','stroke-width','7');
+  say('Clue 1: “My treasure is on the gold line.” Dig!');
+  tray(`<p class="inst">Tap a spot on the gold line to dig.</p>`);
+  setHelp(['Tap any spot on the gold line.']);
+  await new Promise(res=>{let n=0;$$('#isl-spots .sc').forEach(g=>{g.classList.add('tappable');g.addEventListener('click',()=>{if(g.dataset.dug)return;g.dataset.dug=1;const x=+g.dataset.t.slice(1);g.remove();$('#isl-fx').insertAdjacentHTML('beforeend',HOLE(x,y));n++;toast('hmm','Nothing here!',1100);if(n>=2)setTimeout(res,1100);});});});
+  setHelp(null);
+  say('So many places to dig! Nutmeg sends Clue 2.');
+  await sleep(1800);
+}
+async function partCacheGreenwich(){
+  setScene(greenwichSVG());
+  say('This is Greenwich, in England. Line 0 runs here!');
+  await sleep(1800);
+  await drag({item:'greenwich-stand',need:1,oneAsk:true,concept:'Line 0 (the prime meridian) is at Greenwich, England',area:'HSS',targets:'#gw .drop',
+    say:'Drag the girl to stand on line 0.',chips:[{v:'girl',label:'',pic:GIRL,cls:'badge',aria:'a girl'}],
+    fits:()=>true,miss:()=>'Put her on the gold line.',help:['Find the gold line on the ground.','It runs up to the Observatory.','Drop her on the gold line.'],
+    onPlace:()=>{$('#gw-girl').innerHTML=`<g transform="translate(331 300)"><circle cy="-50" r="11" fill="#e8c9a6" stroke="#5a3d22" stroke-width="2"/><path d="M-11 -54q11-14 22 0" fill="#5a3d22"/><path d="M-12 -4l6-34h12l6 34z" fill="#16A08F"/><path d="M-6 -4L-22 28M6 -4L22 28" stroke="#5a3d22" stroke-width="5" stroke-linecap="round"/></g>`;},
+    yes:'One foot in the west. One foot in the east!',ms:2200});
+  say('Line 0 runs right through Greenwich.');
+  await card({ribbon:'True fact',title:'Why Greenwich?',ps:['In 1884, countries agreed: start counting here.','Sailors and star-watchers already used this line.']});
+  say('Tap the old palace by the river.');
+  tray('');setHelp(['It is red, by the water.']);
+  const pal=$('#gw-palace');pal.querySelector('.ring').setAttribute('opacity','1');pal.querySelector('.ring').classList.add('glowpulse');
+  await new Promise(res=>pal.addEventListener('click',res,{once:true}));
+  pal.querySelector('.ring').setAttribute('opacity','0');
+  await card({ribbon:'True fact',title:'King Henry VIII',ps:['Henry VIII was born in a palace here, in 1491.','It was pulled down long ago. The Observatory is on the hill above.']});
+  stepDone();
+}
+function partCache(){
+  stage({title:'Nutmeg’s treasure',steps:S.easy?3:4,scene:islandSVG(),say:'Nutmeg buried treasure on this island.'});
+  (async()=>{
+    await sleep(1500);
+    await digDemo();
+    setA('#isl-m20','stroke','#16A08F');setA('#isl-m20','stroke-dasharray','');setA('#isl-m20','stroke-width','7');
+    $('#isl-spots').innerHTML=[130,190,250,310,370,430,490].filter(x=>!$$('#isl-fx g').some(g=>g.getAttribute('transform')===`translate(${x} 215)`)).map(x=>spot(x,215,x===370?'X':'a'+x)).join('')+[120,167,262,310].map(y=>spot(370,y,'b'+y)).join('');
+    await tapScene({item:'cache-cross',concept:'Two lines cross at just one place',area:'HSS',sel:'#isl .sc',answer:'X',
+      say:'Clue 2: “It’s on the green line too.” Where is it?',
+      help:['The treasure is on both lines.','Find where the gold line and green line meet.','They cross in one spot only.'],
+      miss:k=>k[0]==='a'?'That’s on the gold line, but not the green. Try again.':'That’s on the green line, but not the gold. Try again.',
+      onRight:async()=>{$('#isl-fx').insertAdjacentHTML('beforeend',CHEST(370,215));},yes:'Treasure! Two lines cross in just one place.',ms:2000});
+    if(!S.easy){
+      ['a20','m20'].forEach(id=>{setA('#isl-'+id,'stroke','rgba(255,255,255,.75)');setA('#isl-'+id,'stroke-dasharray','10 7');setA('#isl-'+id,'stroke-width','4');});
+      $('#isl-fx').innerHTML='';
+      const sp=[];ISY.forEach((y,i)=>ISX.forEach((x,j)=>sp.push(spot(x,y,`${ISA[i]}-${ISM[j]}`))));
+      $('#isl-spots').innerHTML=sp.join('');
+      await tapScene({item:'cache-numbers',concept:'Finding a place from two numbered lines',area:'HSS',sel:'#isl .sc',answer:'30-10',
+        say:'Nutmeg’s second treasure: across line <b>30</b>, up-and-down line <b>10</b>.',
+        help:['Find across line 30 first. The numbers are on the left.','Now find up-and-down line 10. The numbers are on top.','Line 30 is the bottom one. Line 10 is the second from the left.'],
+        miss:k=>{const [a,m]=k.split('-');return `That’s across ${a}, up-and-down ${m}. Try again.`;},
+        onRight:async()=>{$('#isl-fx').insertAdjacentHTML('beforeend',CHEST(250,310));},yes:'Treasure again!',ms:1700});
+    }
+    setA('#isl-m0','stroke','#ffd34d');setA('#isl-m0','stroke-dasharray','');setA('#isl-m0','stroke-width','8');$('#isl-n0').classList.add('glowpulse');
+    say('Up-and-down lines start at <b>0</b>. Where is line 0 on the real Earth?');
+    await press('Find out');
+    await partCacheGreenwich();
+    finishPart(2);
+    afterPart(2,'Two lines cross in one place. Line 0 is at Greenwich.');
+  })();
+}
+
+/* ===== Part 4: Tomorrow Island ===== */
+const DAYS=['Sunday','Monday','Tuesday','Wednesday'];
+async function crossing(fromSide,item,again){
+  const fromDay=fromSide==='R'?'Monday':'Tuesday',toDay=fromSide==='R'?'Tuesday':'Monday';
+  const fx=fromSide==='R'?362:240,tx=fromSide==='R'?240:362;
+  show('#st-boat');setBoat(fx,fromDay,fromSide==='L');
+  show('#st-c'+(fromSide==='R'?'L':'R'),false);
+  const opts=(S.easy?[fromDay,toDay]:['Sunday','Monday','Tuesday']).map(d=>({v:d,label:d,pic:calPic(d)}));
+  await pics({item,concept:'The date changes at the Date Line',area:'HSS',keep:true,
+    say:again?'Now sail back across. What day will it be?':'Sail across the Date Line. What day will it be?',
+    options:opts,answer:toDay,
+    help:[fromSide==='R'?'You are sailing to Tomorrow Island.':'You are sailing to Yesterday Island.','Crossing the Date Line changes the day.',`It will be ${toDay}.`],
+    miss:v=>v===fromDay?'The day changes when you cross the Date Line. Try again.':(fromSide==='R'?'Tomorrow Island is one day ahead. Try again.':'Yesterday Island is one day behind. Try again.'),
+    yes:'Let’s sail and see!',ms:1100});
+  const r=runId;
+  await tween(2600,k=>{if(runId!==r)return;const x=fx+(tx-fx)*k;setBoat(x,(fromSide==='R'?x<300:x>300)?toDay:fromDay,fromSide==='L');});
+  show('#st-c'+(fromSide==='R'?'L':'R'));
+  await yes(`It’s ${toDay}!`,1500);
+}
+function partDate(){
+  stage({title:'Tomorrow Island',steps:S.easy?3:4,scene:straitSVG(),say:'Two real islands, far in the north.'});
+  (async()=>{
+    await sleep(1500);show('#st-km');
+    say('They are only about 4 km apart.');
+    await sleep(1800);
+    setA('#st-line','opacity','1');$('#st-line').classList.add('glowpulse');show('#st-lbl');
+    say('Between them runs the <b>Date Line</b>.');
+    await sleep(1800);$('#st-line').classList.remove('glowpulse');
+    show('#st-cR');await sleep(700);show('#st-cL');
+    say('Look! Monday on this side. Tuesday over there!');
+    await press('Go on');
+    say('Where should Nutmeg start?');
+    const side=await choose([{v:'R',label:'Yesterday Island',pic:calPic('Monday')},{v:'L',label:'Tomorrow Island',pic:calPic('Tuesday')}]);
+    await crossing(side,'dateline-1',false);
+    if(!S.easy){await crossing(side==='R'?'L':'R','dateline-2',true);}
+    toast('info','Cross the Date Line, and the day changes!');
+    await press('Go on');untoast();
+    /* home and England */
+    setScene(clocksSVG());
+    let h=13;setClocks(h);
+    say('It’s not only islands. England is behind us too.');
+    tray(`<div class="slide"><span class="end">night</span><input type="range" id="ckR" min="0" max="23.5" step="0.5" value="13" aria-label="Our time"><span class="end">night</span></div>`);
+    setHelp(['Slide the dot. Watch both clocks.','Breakfast is in the morning.','Slide it to about 8 o’clock in the morning.']);
+    await sleep(1200);say('Slide our clock to breakfast time.');
+    await new Promise(res=>{const el=$('#ckR');const on=()=>{h=+el.value;setClocks(h);if(h>=7&&h<=8.5){el.removeEventListener('input',on);el.disabled=true;setTimeout(res,1300);}};el.addEventListener('input',on);});
+    stepDone();
+    await pics({item:'england-time',concept:'England is behind Australia in time',area:'HSS',
+      say:'When we eat breakfast, what is England doing?',
+      options:[{v:'mon',label:'Monday night',pic:MOONBED},{v:'bf',label:'Tuesday breakfast',pic:BREAKFAST},{v:'lunch',label:'Tuesday lunch',pic:LUNCH}],answer:'mon',easyWrong:'bf',
+      help:['Look at the England clock.','What day does it say?','It is still Monday night there.'],
+      miss:()=>'Look at the England clock. Try again.',yes:'Yes! It’s still Monday night in England.',ms:1900});
+    finishPart(3);
+    afterPart(3,'At the Date Line the day changes. England is behind us.');
+  })();
+}
+
+/* ===== Part 5: where did the day go? ===== */
+function voyage(ms){
+  return new Promise(res=>{
+    const r=runId;let hc=0,sc=0;
+    const row=n=>`<text y="0" font-size="30" font-weight="700" fill="#a5302a" class="letter">${n}</text>`+Array.from({length:n},(_,i)=>`<circle cx="${34+i*22}" cy="-10" r="8" fill="#ffc93c" stroke="#f2a51f" stroke-width="2"/>`).join('');
+    const upd=()=>{$('#cnt-h').innerHTML=row(hc);$('#cnt-s').innerHTML=row(sc);};
+    upd();show('#tp-spin');
+    const pop=(a,rad)=>{const [x,y]=topPos(a,rad);$('#tp-fx').insertAdjacentHTML('beforeend',`<g class="popsun" transform="translate(${f1(x)} ${f1(y)})">${SUNG(0,0,9,true)}</g>`);setTimeout(()=>{const g=$('#tp-fx .popsun');if(g)g.remove();},900);};
+    const t0=performance.now();
+    const step=t=>{if(r!==runId)return;const k=Math.min(1,(t-t0)/ms);const ah=180+1080*k,as=180+720*k;setTop(ah,as);
+      const h2=rises(ah),s2=rises(as);if(h2>hc){hc=h2;pop(ah,TP.home);upd();}if(s2>sc){sc=s2;pop(as,TP.ship);upd();}
+      if(k<1)requestAnimationFrame(step);else{show('#tp-spin',false);res([hc,sc]);}};
+    if(RM){setTop(180,180);hc=3;sc=2;upd();res([3,2]);return;}
+    requestAnimationFrame(step);
+  });
+}
+function partDay(){
+  stage({title:'Where did the day go?',steps:S.easy?3:3,scene:topGlobeSVG(),say:'Wren’s globe, seen from above the North Pole.'});
+  (async()=>{
+    setTop(180,180);
+    await sleep(1800);
+    say('The house is home. The ship sails west, all the way round.');
+    tray(`<div class="row"><button class="btn" id="go">Set sail</button></div>`);
+    setHelp(['Press “Set sail”. Count the sunrises.']);
+    await new Promise(res=>{$('#go').onclick=()=>{$('#go').disabled=true;res();};});
+    say('Count the sunrises at home and on the ship.');
+    await voyage(S.easy?20000:16000);
+    let busy=false;show('#tp-again');
+    $('#tp-again').addEventListener('click',async()=>{if(busy)return;busy=true;$('#tp-again').classList.remove('shown');await voyage(16000);busy=false;show('#tp-again');});
+    stepDone();
+    await pics({item:'day-count',concept:'Sailing west around the world, you see one fewer sunrise',area:'SC',
+      say:'Who saw more sunrises?',keep:true,
+      options:[{v:'home',label:'Home',pic:'<svg viewBox="-30 -24 60 48" aria-hidden="true">'+HOUSE(0,0,1.4)+'</svg>'},{v:'ship',label:'The ship',pic:'<svg viewBox="-30 -36 60 56" aria-hidden="true">'+SHIP(0,0,1.1)+'</svg>'},{v:'same',label:'The same',pic:'<svg viewBox="0 0 120 90" aria-hidden="true"><text x="60" y="60" text-anchor="middle" font-size="44" font-weight="700" fill="#2a2118">=</text></svg>'}],answer:'home',easyWrong:'ship',
+      help:['Watch again and count.','Home saw 3. How many did the ship see?','Home saw one more sunrise.'],
+      miss:()=>'Count them again. Tap “Watch again”.',yes:'Yes! The ship saw one sunrise less.',ms:1900});
+    say('Diary: Wednesday. Islanders: Thursday. Who was right?');
+    await pics({item:'day-both',concept:'Nobody made a mistake: sailing west, the ship saw one fewer sunrise',area:'HSS',keep:true,
+      options:[{v:'diary',label:'The diary',pic:`<svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="8" fill="#e9d29a"/>${DIARY(60,46,'Wed',.95)}</svg>`},{v:'island',label:'The islanders',pic:calPic('Thursday')},{v:'both',label:'Both!',pic:WEDTHU}],answer:'both',easyWrong:'diary',
+      help:['The sailors counted every sunrise they saw.','The ship saw one sunrise less than home.','Nobody made a mistake.'],
+      miss:v=>v==='diary'?'The islanders were right too. It was Thursday there.':'The diary was right too. They counted every sunrise.',yes:'Both! Nobody made a mistake.',ms:1900});
+    await card({ribbon:'Mistress Wren says',title:'Mystery solved!',ps:['Sailing west, they chased the Sun round the world.','So they saw one sunrise less.','Today, ships change the date at the Date Line.'],go:'Finish'});
+    ending();
+  })();
+}
+
+/* ---------- the end ---------- */
+const TODO=[
+  {k:'tell',t:'Tell Mum where the missing day went.',pic:`<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="8" fill="#e9d29a"/>${DIARY(60,46,'Wed',.9)}</svg>`},
+  {k:'shadow',t:'Near 1 o’clock, go outside together.',s:'Your shadow lies along our midday line.',pic:`<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="8" fill="#efd9a0"/>${SUNG(60,14,9,true)}<path d="M54 46h12l4 36H50z" fill="#2a2118" opacity=".45"/><circle cx="60" cy="40" r="6" fill="#6b4a2b"/></svg>`},
+  {k:'north',t:'Turn to face the Sun.',s:'You are looking north, along the line to Cairns.',pic:`<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="8" fill="#2b6f9e"/><path d="M20 30Q40 8 80 12Q112 12 112 40Q114 76 80 82Q36 86 20 30Z" fill="#e3c27a"/><path d="M90 18V78" stroke="#16A08F" stroke-width="4"/><circle cx="90" cy="24" r="4" fill="#a5302a"/><circle cx="90" cy="74" r="4" fill="#16A08F"/><text x="100" y="20" font-size="12" font-weight="700" fill="#fff">N</text></svg>`},
+  {k:'book',t:'My Earth Notebook, page 17.',pic:`<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="8" fill="#fffaf0"/><rect x="30" y="12" width="60" height="66" rx="4" fill="#fff" stroke="#6d5c44" stroke-width="2"/><path d="M40 28h40M40 40h40M40 52h28" stroke="#c8b48a" stroke-width="3"/><path d="M84 66l14-14 6 6-14 14h-6z" fill="#f2c75c" stroke="#6b3f1f" stroke-width="2"/></svg>`}
+];
+function ending(){
+  runId++;toTop();
+  finishPart(4);
+  G.finish();
+  pips(-1);
+  main.innerHTML=`<section class="panel"><div class="phead"><h2>Mystery solved!</h2></div>
+    <div class="letterpaper"><p>Dear Apprentice,</p><p>You found the missing day. Nobody lost it! The sailors chased the Sun all the way round the world.</p><p class="sig">Mistress Wren, Captain Hale and Nutmeg</p></div>
+    <h3 class="bigq">Now, off you go!</h3>
+    <p class="inst">Tap each box when you’ve done it.</p>
+    <ol class="todo">${TODO.map(x=>`<li class="${x.k==='tell'?'mum':''}"><button data-k="${x.k}" aria-pressed="${S.ticks.includes(x.k)?'true':'false'}">${x.pic}<span>${x.t}${x.s?`<small>${x.s}</small>`:''}</span><span class="box2"></span></button></li>`).join('')}</ol>
+    <p class="inst" style="margin-top:10px">Cloudy? Stand at the big windows and point to where the Sun would be.</p>
+    <p id="alldone" style="text-align:center;font-weight:700;font-size:1.25rem;margin:12px 0 0" hidden>All done! Purr. Well solved, Apprentice.</p>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="go">Back to the contents</button></div></section>`;
+  const upd=()=>{$('#alldone').hidden=!(TODO.every(x=>S.ticks.includes(x.k)));};
+  $$('.todo button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const i=S.ticks.indexOf(k);if(i<0)S.ticks.push(k);else S.ticks.splice(i,1);save();b.setAttribute('aria-pressed',i<0?'true':'false');upd();});
+  upd();
+  $('#go').onclick=home;
+}
+
+/* ---------- contents ---------- */
+function home(){
+  runId++;cur=-1;pips(-1);toTop();
+  main.innerHTML=`<section class="panel"><div class="hero"><div class="sw" style="margin:0">${heroSVG()}</div><div>
+      <div class="bubble" style="margin:0 0 8px"><span class="who">${NUTMEG}</span><p>A true mystery!</p></div>
+      <p>Magellan’s sailors wrote in their diary every single day.</p>
+      <p>But near home, the diary was one day wrong! Where did the day go?</p>
+      <p class="note">Captain Hale, Mistress Wren and Nutmeg are made up. Magellan’s voyage really happened, 500 years ago.</p></div></div>
+    <div class="parts">${PARTS.map((p,i)=>{const ok=unlocked(i),d=done(p.id),nx=ok&&!d;
+      return `<button class="panel part ${nx?'next':''}" data-i="${i}" ${ok?'':'disabled'}>${TILEPIC[p.id]}<h3>${i+1}. ${p.name}</h3><span class="tag">${d?'Done ✓':ok?'Ready':'Locked'}</span></button>`;}).join('')}</div></section>`;
+  $$('.part').forEach(b=>b.onclick=()=>{if(!b.disabled)runPart(+b.dataset.i);});
+}
+
+/* ---------- grown-up controls ---------- */
+function setEasy(){$('#easy').setAttribute('aria-pressed',S.easy?'true':'false');}
+$('#easy').onclick=()=>{S.easy=!S.easy;save();setEasy();if(cur>=0)runPart(cur);};
+$('#home').onclick=home;
+let armed=false;
+$('#reset').onclick=()=>{
+  if(!armed){armed=true;$('#reset').textContent='Tap again to start again';setTimeout(()=>{armed=false;$('#reset').textContent='Start again';},4000);return;}
+  armed=false;$('#reset').textContent='Start again';const e=S.easy;S=blank();S.easy=e;save();home();
+};
+setEasy();home();
+
+</script>
+<script src="../../home.js"></script>
+</body>
+</html>
