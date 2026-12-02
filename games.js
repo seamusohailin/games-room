@@ -19,6 +19,17 @@ window.PLAYERS = [
 
 window.GAMES = [
   {
+    id: "wobbly-tower",
+    title: "The Wobbly Tower",
+    blurb: "Your spine is a wobbly stack of bones. Find the muscles that hold it steady, then do a core workout together.",
+    players: ["maggie", "maeve"],
+    subject: "Health and PE",
+    source: "Health and PE: core strength for gymnastics (the core as a box of muscles: rectus abdominis, obliques, transversus abdominis, back muscles, diaphragm, pelvic floor; stability versus movement; how training makes muscles stronger, with rest days; what a strong core helps with; hollow hold form). About 8 minutes, then the whole 15-minute GVO Kids core workout together. For the Thursday Games Room health slot",
+    added: "2026-12-02",
+    colour: "#9E3A2C",
+    href: "games/wobbly-tower/index.html"
+  },
+  {
     id: "hammurabis-stone",
     title: "Hammurabi’s Stone",
     blurb: "A black stone taller than a grown-up stood in Babylon. Find out what it said, then judge the cases brought before it.",

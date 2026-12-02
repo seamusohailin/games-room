@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>The Wobbly Tower</title>
+<script src="../../results.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+/* The Wobbly Tower. The same X-ray lightbox as The Rainbow Bridge and Over the Bridge: night-blue film, bone white, glowing cyan, coral muscle. Green, amber and red always come with words or icons. */
+:root{
+  --paper:#EEF3F8; --ink:#1B2440; --muted:#5A6378; --line:#D3DDE9;
+  --film:#0E1B33; --film-2:#16284A; --bone:#F4ECDD; --glow:#7FE3F0; --glow-d:#2A9DB0;
+  --coral:#EE7A67; --coral-d:#B94B3A; --ok:#2E9E66; --ok-bg:#E2F4EA; --amber:#E2A12F; --amber-bg:#FFF3D6; --ouch:#D2463D; --ouch-bg:#FBE6E3;
+  --brand:#9E3A2C; --brand-d:#6E2419;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif; --body:"Andika","Trebuchet MS",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:1.15rem;line-height:1.45;background:var(--paper);
+  background-image:radial-gradient(circle at 8% 8%,rgba(127,227,240,.25) 0 140px,transparent 141px),radial-gradient(circle at 96% 30%,rgba(238,122,103,.14) 0 170px,transparent 171px),radial-gradient(circle at 30% 98%,rgba(43,76,155,.10) 0 200px,transparent 201px);background-attachment:fixed}
+#app{max-width:1120px;margin:0 auto;padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(86px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0 0 .55em}
+.note{font-size:.98rem;color:var(--muted)}
+.center{text-align:center;justify-content:center}
+
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:4px 0 10px;margin-bottom:12px;border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#E8553F,#F1A43A,#F4D23C,#4FB477,#3A9AD9,#6C5BC7) 1}
+.brand{display:flex;gap:10px;align-items:center}
+.bface svg{width:50px;height:50px;display:block}
+.brand h1{font-size:clamp(1.5rem,4.2vw,2.2rem);color:var(--brand)}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:1rem}
+.chip-t{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;min-height:44px;display:inline-flex;align-items:center}
+.chip-t[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+
+.panel{background:#fff;border:2px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line);padding:14px 16px 20px}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.head h2{font-size:clamp(1.3rem,3.8vw,1.85rem);color:var(--brand)}
+.back{background:#fff;border:2px solid var(--brand);color:var(--brand);border-radius:999px;padding:6px 16px;min-height:46px;font-size:1rem;font-weight:700}
+.dots{display:flex;gap:7px;margin-left:auto}
+.dots i{width:16px;height:16px;border-radius:50%;background:#E8EEF5;border:2px solid var(--line)}
+.dots i.on{background:var(--ok);border-color:var(--ok)}
+.dots i.now{background:var(--glow);border-color:var(--glow-d)}
+
+.bubble{display:flex;gap:10px;align-items:center;min-height:58px}
+.bubble .face{flex:none;width:60px;height:60px}
+.bubble .face svg{width:60px;height:60px;display:block}
+.bubble p{flex:1;margin:0;font-size:1.28rem;line-height:1.32;font-weight:700;background:#EAF7FA;border-radius:16px;padding:9px 15px;border:2px solid #BFE6EE}
+.bubble p b{color:var(--brand)}
+.qbtn{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid #B98419;background:var(--amber-bg);font-weight:700;font-size:1.4rem}
+.qbtn[disabled]{opacity:.3;cursor:default}
+.clue{margin:8px 0 0 70px;background:var(--amber-bg);border-radius:12px;padding:8px 14px;font-size:1.08rem;border:2px solid #EFD27F}
+
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:14px}
+.stage.one{grid-template-columns:1fr}
+@media (max-width:860px){.stage{grid-template-columns:1fr}}
+.pic{position:relative;display:grid;gap:10px;justify-items:center;min-width:0}
+.side{min-width:0;display:grid;gap:12px;align-content:start}
+.film{width:100%;background:radial-gradient(ellipse at 50% 35%,var(--film-2),var(--film) 75%);border-radius:18px;border:3px solid #263C66;box-shadow:inset 0 0 40px rgba(127,227,240,.12),0 5px 0 #0A1426;padding:8px;position:relative}
+.film svg{width:100%;height:auto;display:block}
+.film .tag{position:absolute;top:8px;left:12px;font-family:var(--display);font-size:.9rem;color:var(--glow);letter-spacing:.08em;opacity:.8}
+
+.toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);max-width:94%;width:max-content;padding:10px 18px;border-radius:16px;font-weight:700;font-size:1.15rem;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.18);z-index:20;pointer-events:none}
+.toast.yes{background:var(--ok-bg);color:#1D6B44;border:3px solid var(--ok)}
+.toast.hmm{background:var(--amber-bg);color:#6d4410;border:3px solid var(--amber)}
+.toast.ouch{background:var(--ouch-bg);color:#8E2A23;border:3px solid var(--ouch)}
+
+.btn{font-family:var(--body);font-weight:700;font-size:1.15rem;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:.45em 1.35em;min-height:54px;box-shadow:0 4px 0 var(--brand-d);transition:transform .08s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brand-d)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.big{font-size:1.6rem;min-width:200px;min-height:80px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.btn.red{background:#E0332B;box-shadow:0 4px 0 #8F1D17}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.next-row{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+textarea,input[type=text],input[type=number]{border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:1.15rem;background:#FCFDFF}
+textarea{width:100%;line-height:1.5;resize:vertical}
+input[type=number]{width:120px;min-height:54px;font-size:1.4rem;font-weight:700;text-align:center}
+
+/* home */
+.intro{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media (max-width:760px){.intro{grid-template-columns:1fr}}
+.intro h2{font-size:clamp(1.6rem,4.5vw,2.3rem);color:var(--brand);margin-bottom:8px}
+.casehead{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-family:var(--display);font-size:1.3rem;color:var(--brand)}
+.casehead small{font-family:var(--body);font-size:.95rem;color:var(--muted)}
+.stops{display:grid;gap:10px;margin:6px 0}
+.stop{display:flex;gap:14px;align-items:center;text-align:left;background:#fff;border:3px solid var(--c);border-radius:18px;padding:10px 14px;min-height:64px;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 45%,white)}
+.stop .num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.3rem}
+.stop .st{display:grid}.stop small{color:var(--muted);font-size:.98rem}
+.stop.done{background:color-mix(in srgb,var(--c) 10%,white)}
+.stop.locked{opacity:.45;cursor:default;box-shadow:none}
+.stop.vid{border-style:dashed}
+.big-tick{width:92px;height:92px;border-radius:50%;background:var(--c);color:#fff;font-size:3rem;display:grid;place-items:center;margin:10px auto}
+
+/* chips and targets */
+.chip{user-select:none;-webkit-user-select:none;touch-action:none;background:#fff;border:3px solid var(--brand);border-radius:14px;padding:8px 14px;font-weight:700;min-height:52px;display:inline-flex;gap:8px;align-items:center;box-shadow:0 3px 0 #AFC0DE}
+.chip.sel{background:#FFF6D8;border-color:#C69212}
+.chip.used{opacity:.25;pointer-events:none}
+.chip.lifted{opacity:.35}
+.chip.card{flex-direction:column;text-align:center;padding:8px;width:150px;font-size:1rem;line-height:1.2}
+.chip.card svg{width:96px;height:72px}
+.dragghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);opacity:.95;box-shadow:0 10px 24px rgba(0,0,0,.25)!important}
+.target.glow{filter:drop-shadow(0 0 6px #F2C14E)}
+.target.over{filter:drop-shadow(0 0 9px #7FE3F0)}
+.tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* spine labelling */
+.spinewrap{position:relative;width:100%;max-width:440px;margin:0 auto}
+.lslot{position:absolute;left:52%;width:46%;transform:translateY(-50%);min-height:54px;border:3px dashed var(--glow);border-radius:14px;background:rgba(127,227,240,.10);display:flex;align-items:center;justify-content:center;color:var(--glow);font-weight:700;font-size:.95rem;padding:4px;text-align:center}
+.lslot.full{border-style:solid;background:#fff;color:var(--ink);border-color:var(--ok)}
+.lslot .lab{display:grid;line-height:1.15}
+.lslot .lab small{font-weight:400;color:var(--muted);font-size:.85rem}
+.ztap{position:absolute;left:4%;width:44%;transform:translateY(-50%);border-radius:16px;border:3px dashed transparent;background:transparent}
+.ztap:hover,.ztap:focus-visible{border-color:var(--glow)}
+
+/* bins and slots */
+.bins{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bin{border:3px dashed;border-radius:16px;min-height:130px;padding:8px;display:grid;align-content:start;gap:8px}
+.bin.go{background:var(--ok-bg);border-color:#8FCCAA}
+.bin.stopb{background:var(--ouch-bg);border-color:#E6A7A1}
+.bin-h{display:flex;gap:6px;align-items:center;justify-content:center;font-weight:700;font-size:1.08rem;text-align:center}
+.bin-h svg{width:34px;height:34px}
+.bin-body{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.bin-body .chip.card{width:120px}
+.bin-body .chip.card svg{width:64px;height:48px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:100%}
+.slot{display:flex;flex-direction:column;align-items:center;gap:6px;background:#F2F6FB;border:3px dashed #A9BCD8;border-radius:14px;padding:6px;min-height:170px}
+.slot-n{font-family:var(--display);font-weight:600;color:var(--brand);font-size:1.1rem}
+.slot.full{border-style:solid;border-color:var(--ok);background:var(--ok-bg)}
+
+/* choices */
+.choices{display:grid;gap:10px}
+.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 14px;min-height:56px;text-align:left;font-weight:700;display:flex;gap:10px;align-items:center}
+.choice svg{flex:none;width:90px;height:70px}
+.choice.pictop{flex-direction:column;text-align:center}
+.choice.pictop svg{width:100%;max-width:220px;height:auto}
+.choice.right{border-color:var(--ok);background:var(--ok-bg)}
+.choice.wrong{border-color:#E3B6B1;background:#FDF3F2;opacity:.75}
+.choice.on{border-color:var(--brand);background:#EAF0FB}
+
+/* sliders */
+.sliders{display:grid;gap:12px}
+.sl{display:grid;grid-template-columns:62px 1fr;gap:4px 10px;align-items:center;background:#F4F8FC;border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+.sl>span{grid-row:span 2}
+.sl svg{width:58px;height:58px;display:block}
+.sl label{font-weight:700}
+.sl input{width:100%}
+input[type=range]{-webkit-appearance:none;appearance:none;height:34px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#CFE1F2,#7FE3F0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;border-radius:50%;background:#fff;border:4px solid var(--brand);margin-top:-11px;box-shadow:0 2px 0 var(--brand-d)}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#CFE1F2,#7FE3F0)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--brand)}
+.meter{display:flex;gap:10px;align-items:center;border-radius:14px;padding:8px 12px;font-weight:700;border:3px solid}
+.meter svg{flex:none;width:44px;height:44px}
+.meter.red{background:var(--ouch-bg);border-color:var(--ouch);color:#8E2A23}
+.meter.amber{background:var(--amber-bg);border-color:var(--amber);color:#6d4410}
+.meter.green{background:var(--ok-bg);border-color:var(--ok);color:#1D6B44}
+
+/* stretch zones */
+.zones{display:grid;grid-template-columns:55fr 25fr 20fr;border-radius:12px;overflow:hidden;border:2px solid var(--line);font-weight:700;font-size:.95rem;text-align:center}
+.zones div{padding:6px 4px}
+.zones .z1{background:#EEF2F7;color:var(--muted)}
+.zones .z2{background:var(--ok-bg);color:#1D6B44;background-image:repeating-linear-gradient(45deg,transparent 0 8px,rgba(46,158,102,.12) 8px 12px)}
+.zones .z3{background:var(--ouch-bg);color:#8E2A23;background-image:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(210,70,61,.15) 5px 9px)}
+.breath{width:86px;height:86px;border-radius:50%;margin:4px auto;display:grid;place-items:center;font-weight:700;font-size:.95rem;color:#1D6B44;background:var(--ok-bg);border:4px solid var(--ok)}
+.breath.go{animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.85)}50%{transform:scale(1.12)}}
+.holdbar{height:16px;border-radius:8px;background:#E8EEF5;overflow:hidden}
+.holdbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+
+/* stack */
+.joint{cursor:pointer}
+.counter{font-family:var(--display);font-size:1.3rem;color:var(--brand);text-align:center}
+
+/* won, rules, finish */
+.won{display:flex;gap:12px;align-items:flex-start;background:var(--ok-bg);border:3px solid var(--ok);border-radius:16px;padding:12px 14px;font-size:1.12rem}
+.won .tick{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+.won .tick svg{width:26px;height:26px}
+.won p{margin:0 0 .4em}
+.teach{background:#F3F7FC;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:1.12rem}
+.teach b{color:var(--brand)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.pair figure{margin:0;display:grid;gap:6px;text-align:center;font-weight:700}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.rule{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 12px;font-weight:700;min-height:74px}
+.rule svg{flex:none;width:52px;height:52px}
+.rule.on{border-color:var(--brand);background:#EAF0FB;box-shadow:0 0 0 3px #BFD0F0}
+.promise{background:#F6FBFF;border:3px solid var(--glow-d);border-radius:18px;padding:12px 16px}
+.promise h3{color:var(--brand);margin-bottom:6px}
+.promise ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.coach{display:flex;gap:12px;align-items:center;background:#FFF8E1;border:3px solid #E8C14C;border-radius:16px;padding:10px 14px;font-weight:700}
+.coach svg{flex:none;width:56px;height:56px}
+.vidcard{display:grid;gap:10px;justify-items:center;text-align:center;background:var(--film);color:#fff;border-radius:20px;padding:18px;border:3px solid #263C66}
+.vidcard h3{color:var(--glow);font-size:1.5rem}
+.vidcard p{margin:0;max-width:560px}
+
+
+/* Wobbly Tower additions */
+.safety{background:#FFF8E1;border:3px solid #E8C14C;border-radius:16px;padding:10px 14px}
+.safety h3{color:#6d4410;margin-bottom:4px}
+.safety ul{margin:4px 0 0;padding-left:1.2em;display:grid;gap:4px}
+.rungcard{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:center}
+@media (max-width:700px){.rungcard{grid-template-columns:1fr}}
+.lab{position:absolute;width:21%;transform:translateY(-50%);min-height:46px;border:3px dashed var(--glow);border-radius:12px;background:rgba(127,227,240,.12);color:var(--glow);font-weight:700;font-size:.82rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3px 4px;line-height:1.1;z-index:2}
+.lab.L{left:1.5%}.lab.R{right:1.5%}
+.lab small{font-weight:400;color:var(--muted);font-size:.72rem}
+.lab.full,.lab.seen{border-style:solid;background:#fff;color:var(--ink);border-color:var(--ok)}
+.lab.tour{cursor:pointer;background:#FFF6D8;color:#6d4410;border-color:#C69212;border-style:solid;font-size:1.4rem}
+.days{width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{min-height:84px;border-radius:12px;border:3px solid var(--line);background:#fff;font-weight:700;display:grid;justify-items:center;align-content:center;gap:2px;font-size:.95rem;padding:4px 2px;text-align:center}
+.day small{font-weight:400;color:var(--muted);font-size:.78rem}
+.day[aria-pressed="true"]{background:#FFE3DC;border-color:var(--coral-d)}
+.day svg{width:30px;height:30px;display:block}
+.gauge{width:100%;height:26px;border-radius:13px;background:#E8EEF5;overflow:hidden;border:2px solid var(--line)}
+.gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F4B9A9,#EE7A67);transition:width .6s}
+.chip.card svg{width:96px;height:72px}
+@media (max-width:600px){.lab{font-size:.7rem;min-height:38px}.lab.tour{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>
+/* ---------- drawings ---------- */
+const ART=(()=>{
+  const S=(vb,inner,label)=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label||''}">${inner}</svg>`;
+  const T=(x,y,txt,o)=>{o=o||{};return `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="Andika,sans-serif" font-weight="700" font-size="${o.s||16}" fill="${o.f||'#F4ECDD'}"${o.op?` opacity="${o.op}"`:''}>${txt}</text>`;};
+  const f1=n=>Number(n).toFixed(1);
+  const BONE='#F4ECDD',BONE2='#E6DCCB',GLOW='#7FE3F0',CORAL='#EE7A67',FILM='#0E1B33';
+
+  // Bonnie, a friendly X-ray skeleton (from The Rainbow Bridge)
+  const guide=S('0 0 64 64',`<circle cx="32" cy="32" r="31" fill="#16284A"/><circle cx="32" cy="32" r="29" fill="none" stroke="#7FE3F0" stroke-width="2" opacity=".7"/>
+<path d="M14 30c0-11 8-19 18-19s18 8 18 19c0 6-3 9-6 11v6c0 2-2 3-4 3H24c-2 0-4-1-4-3v-6c-3-2-6-5-6-11z" fill="#F4ECDD"/>
+<ellipse cx="24.5" cy="30" rx="5.5" ry="6.5" fill="#16284A"/><ellipse cx="39.5" cy="30" rx="5.5" ry="6.5" fill="#16284A"/>
+<circle cx="26" cy="28" r="2" fill="#7FE3F0"/><circle cx="41" cy="28" r="2" fill="#7FE3F0"/>
+<path d="M32 35l-2.6 4h5.2z" fill="#16284A"/><path d="M24 43q8 5 16 0" stroke="#16284A" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M28 43.8v3M32 44.6v3M36 43.8v3" stroke="#16284A" stroke-width="1.6"/>`,'Bonnie the X-ray skeleton');
+
+  /* ---- the wobbly tower: the spine as a stack of bones, side view. Front (tummy) is on the left. ---- */
+  function towerPts(bend,tilt){let x=200,y=322,th=tilt*Math.PI/180;const pts=[[x,y,th]],n=10,st=bend/n*Math.PI/180;
+    for(let i=0;i<n;i++){th+=st;x+=25*Math.sin(th);y-=25*Math.cos(th);pts.push([x,y,th]);}return pts;}
+  function band(pts,side,t,col){const off=side*36;const p=[];
+    p.push([200+side*44,334]);
+    for(let i=1;i<=7;i++){const [x,y,th]=pts[i];p.push([x+off*Math.cos(th),y+off*Math.sin(th)]);}
+    const d='M'+p.map(q=>f1(q[0])+' '+f1(q[1])).join(' L');
+    if(t<=0)return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="5 7" opacity=".35"/>`;
+    return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${f1(5+t*.13)}" stroke-linecap="round" stroke-linejoin="round" opacity="${f1(.4+t/170)}"/>`;
+  }
+  function tower(o){o=o||{};const fr=o.front||0,bk=o.back||0,bend=o.bend||0,tilt=o.tilt||0;
+    const pts=towerPts(bend,tilt);let out=`<rect x="0" y="0" width="400" height="390" rx="16" fill="${FILM}"/>`;
+    out+=`<line x1="20" y1="366" x2="380" y2="366" stroke="${GLOW}" stroke-width="3" opacity=".5"/>`;
+    // legs, faint
+    out+=`<path d="M176 340 L170 366 M224 340 L230 366" stroke="${GLOW}" stroke-opacity=".25" stroke-width="14" stroke-linecap="round"/>`;
+    if(!o.noMuscle){out+=band(pts,-1,fr,CORAL)+band(pts,1,bk,CORAL);}
+    for(let i=0;i<10;i++){const a=pts[i],b=pts[i+1],cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2,ang=b[2]*180/Math.PI,w=i<3?50:(i<8?42:34);
+      if(i>=3&&i<8)out+=`<path d="M${f1(cx-w/2)} ${f1(cy)} q-30 6 -40 26" transform="rotate(${f1(ang)} ${f1(cx)} ${f1(cy)})" fill="none" stroke="#CFC6B6" stroke-width="3" stroke-linecap="round" opacity=".75"/>`;
+      out+=`<rect x="${f1(cx-w/2)}" y="${f1(cy-10)}" width="${w}" height="20" rx="5" fill="${o.hingeLow&&i<3?'#FF6A5E':BONE}" transform="rotate(${f1(ang)} ${f1(cx)} ${f1(cy)})"/>`;}
+    const top=pts[10],hx=top[0]+24*Math.sin(top[2]),hy=top[1]-24*Math.cos(top[2]);
+    out+=`<circle cx="${f1(hx)}" cy="${f1(hy)}" r="24" fill="${BONE}"/><circle cx="${f1(hx-10*Math.cos(top[2]))}" cy="${f1(hy-10*Math.sin(top[2]))}" r="4" fill="#16284A"/>`;
+    out+=`<path d="M146 324 Q200 306 254 324 L242 352 Q200 364 158 352Z" fill="${BONE2}"/>`;
+    out+=T(52,30,'FRONT',{s:14,f:GLOW,op:.8})+T(348,30,'BACK',{s:14,f:GLOW,op:.8});
+    if(!o.noMuscle&&o.labels!==false){out+=T(70,200,'tummy',{s:15,f:CORAL})+T(70,218,'muscles',{s:15,f:CORAL})+T(330,200,'back',{s:15,f:CORAL})+T(330,218,'muscles',{s:15,f:CORAL});}
+    return S('0 0 400 390',out,'X-ray of a stack of backbones with muscles in front and behind');
+  }
+
+  /* ---- the core box: Bonnie's middle from the front, X-ray, with every muscle of the box ---- */
+  const REG={
+    lid:{pt:[214,162],side:'L',y:112},
+    sides:{pt:[205,270],side:'L',y:262},
+    floor:{pt:[250,446],side:'L',y:424},
+    back:{pt:[306,128],side:'R',y:104},
+    front:{pt:[292,242],side:'R',y:212},
+    belt:{pt:[374,352],side:'R',y:346}};
+  function box(o){o=o||{};const hi=o.hi||[],dim=o.dim;const lit=k=>hi.includes(k);
+    const op=k=>lit(k)?1:(dim?.28:.7);
+    let out=`<defs><pattern id="diag" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="12" height="12" fill="${CORAL}"/><line x1="0" y1="0" x2="0" y2="12" stroke="#B94B3A" stroke-width="4"/></pattern>
+<pattern id="horiz" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#F2A27F"/><line x1="0" y1="2" x2="10" y2="2" stroke="#B94B3A" stroke-width="3"/></pattern>
+<pattern id="vert" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="${CORAL}"/><line x1="2" y1="0" x2="2" y2="8" stroke="#B94B3A" stroke-width="2.5"/></pattern></defs>`;
+    out+=`<rect x="0" y="0" width="560" height="470" rx="16" fill="${FILM}"/>`;
+    // body outline
+    out+=`<path d="M160 40 Q280 0 400 40 L410 200 Q400 300 418 380 L142 380 Q160 300 150 200Z" fill="${GLOW}" fill-opacity=".08" stroke="${GLOW}" stroke-opacity=".35" stroke-width="2"/>`;
+    // back muscles and spine, seen through
+    out+=`<g opacity="${op('back')}"><rect x="250" y="70" width="18" height="300" rx="8" fill="url(#vert)"/><rect x="292" y="70" width="18" height="300" rx="8" fill="url(#vert)"/></g>`;
+    for(let i=0;i<14;i++)out+=`<rect x="270" y="${60+i*22}" width="20" height="16" rx="4" fill="${BONE}" opacity=".35"/>`;
+    // ribs
+    for(let i=0;i<6;i++){const y=60+i*22,w=100-i*2;out+=`<path d="M272 ${y} Q${280-w-10} ${y+10} ${280-w} ${y+46} M288 ${y} Q${280+w+10} ${y+10} ${280+w} ${y+46}" fill="none" stroke="${BONE}" stroke-width="5" stroke-linecap="round" opacity=".55"/>`;}
+    // diaphragm, the lid
+    out+=`<path d="M168 196 Q280 86 392 196 Q280 160 168 196Z" fill="${CORAL}" opacity="${op('lid')}"/>`;
+    // obliques, both sides
+    out+=`<path d="M172 198 L246 206 L246 352 L182 342 Q166 280 172 198Z" fill="url(#diag)" opacity="${op('sides')}"/>`;
+    out+=`<path d="M388 198 L314 206 L314 352 L378 342 Q394 280 388 198Z" fill="url(#diag)" opacity="${op('sides')}"/>`;
+    // rectus abdominis: the six-pack, in two columns
+    let rec='';for(let r=0;r<4;r++){const y=206+r*42,hh=r===3?62:36;rec+=`<rect x="252" y="${y}" width="26" height="${hh}" rx="8" fill="${CORAL}"/><rect x="282" y="${y}" width="26" height="${hh}" rx="8" fill="${CORAL}"/>`;}
+    out+=`<g opacity="${op('front')}">${rec}<line x1="280" y1="206" x2="280" y2="372" stroke="#F4ECDD" stroke-width="2" opacity=".7"/></g>`;
+    // transversus abdominis: the belt, seen through
+    out+=`<path d="M166 326 Q280 352 394 326 L392 364 Q280 392 168 364Z" fill="url(#horiz)" opacity="${lit('belt')?.95:(dim?.22:.5)}"/>`;
+    // pelvis and the floor
+    out+=`<path d="M170 376 Q182 420 236 430 L324 430 Q378 420 390 376 Q372 404 330 406 L230 406 Q188 404 170 376Z" fill="${BONE2}" opacity=".75"/>`;
+    out+=`<path d="M214 420 Q280 470 346 420" fill="none" stroke="${CORAL}" stroke-width="12" stroke-linecap="round" opacity="${op('floor')}"/>`;
+    // leader lines to the label slots
+    if(o.leaders!==false)Object.keys(REG).forEach(k=>{const r=REG[k],x2=r.side==='L'?122:438;
+      out+=`<line x1="${r.pt[0]}" y1="${r.pt[1]}" x2="${x2}" y2="${r.y}" stroke="${lit(k)?'#F2C14E':GLOW}" stroke-width="${lit(k)?3:2}" opacity="${lit(k)?1:.55}"/><circle cx="${r.pt[0]}" cy="${r.pt[1]}" r="6" fill="${lit(k)?'#F2C14E':GLOW}"/>`;});
+    return S('0 0 560 470',out,'X-ray of the muscles round the middle of the body');
+  }
+
+  /* ---- muscle fibres and the brain team ---- */
+  function fibres(on,sync,grow){let out=`<rect x="0" y="0" width="420" height="230" rx="16" fill="${FILM}"/>`;
+    out+=`<circle cx="44" cy="60" r="28" fill="#F2B6C6"/><path d="M28 52 q8 -10 16 0 q8 -10 16 0 M28 66 q8 -8 16 0 q8 -8 16 0" stroke="#B5476B" stroke-width="2.5" fill="none"/>`+T(44,108,'brain',{s:13,f:GLOW});
+    out+=`<path d="M72 60 Q110 60 120 110" stroke="#F2C14E" stroke-width="3" fill="none" stroke-dasharray="${sync?'0':'6 6'}"/>`;
+    const n=12,g=grow||0;
+    out+=`<rect x="118" y="${70-g}" width="270" height="${140+2*g}" rx="40" fill="#5A2A33" opacity=".55"/>`;
+    for(let i=0;i<n;i++){const y=82+i*10.5;const lit=on.includes(i);
+      out+=`<rect x="130" y="${f1(y-g/2+i*g/12)}" width="246" height="8" rx="4" fill="${lit?CORAL:'#7A4A52'}"${lit?` stroke="#FFD9CF" stroke-width="1.5"`:''}/>`;}
+    out+=T(254,62-g,'one muscle, many fibres',{s:14,f:GLOW});
+    return S('0 0 420 230',out,'A muscle made of many fibres, with a nerve from the brain');
+  }
+
+  /* ---- little stick-figure pictures for cards ---- */
+  function fig(lines,head,extra){let out=`<rect x="0" y="0" width="120" height="90" rx="10" fill="${FILM}"/>`+(extra||'');
+    lines.forEach(l=>{out+=`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="${BONE}" stroke-width="5" stroke-linecap="round"/>`;});
+    out+=`<circle cx="${head[0]}" cy="${head[1]}" r="8" fill="${BONE}"/>`;return S('0 0 120 90',out);}
+  const floor=`<line x1="8" y1="82" x2="112" y2="82" stroke="${GLOW}" stroke-width="2" opacity=".6"/>`;
+  const PIC={
+    hand:fig([[60,60,60,32],[60,60,50,82],[60,60,70,82],[60,32,55,6],[60,32,65,6]],[60,70],floor),
+    land:fig([[60,30,58,54],[58,54,46,66],[46,66,52,82],[58,54,70,66],[70,66,68,82],[60,34,82,40],[60,34,84,30]],[62,20],floor+`<path d="M24 20 v14 M34 14 v14" stroke="${GLOW}" stroke-width="2" opacity=".6"/>`),
+    beam:fig([[60,24,60,50],[60,50,56,70],[60,50,64,70],[60,30,30,26],[60,30,90,26]],[60,14],`<rect x="20" y="70" width="80" height="6" fill="#C9A26B"/><line x1="40" y1="76" x2="40" y2="86" stroke="#C9A26B" stroke-width="4"/><line x1="80" y1="76" x2="80" y2="86" stroke="#C9A26B" stroke-width="4"/>`),
+    hollow:fig([[40,66,80,62],[80,62,104,50],[40,66,16,56]],[30,58],floor),
+    carry:fig([[60,28,60,56],[60,56,52,82],[60,56,68,82],[60,34,78,44]],[60,18],floor+`<rect x="74" y="36" width="26" height="22" rx="3" fill="#C9A26B"/>`),
+    spine:S('0 0 120 90',`<rect x="0" y="0" width="120" height="90" rx="10" fill="${FILM}"/>`+[0,1,2,3,4,5].map(i=>`<rect x="${46+i*1.5}" y="${8+i*13}" width="${22+i*2}" height="10" rx="3" fill="${BONE}"/>`).join('')+`<path d="M36 14 Q28 46 34 82 M88 14 Q96 46 90 82" stroke="${CORAL}" stroke-width="5" fill="none"/>`),
+    clock:S('0 0 120 90',`<rect x="0" y="0" width="120" height="90" rx="10" fill="${FILM}"/><circle cx="60" cy="46" r="30" fill="none" stroke="${BONE}" stroke-width="5"/><path d="M60 46 V26 M60 46 L74 54" stroke="${BONE}" stroke-width="5" stroke-linecap="round"/>`+T(60,88,'1',{s:12,f:GLOW})),
+    sleep:S('0 0 120 90',`<rect x="0" y="0" width="120" height="90" rx="10" fill="${FILM}"/>`+T(50,60,'Z',{s:34})+T(76,40,'z',{s:24})+T(94,24,'z',{s:16})),
+    tall:S('0 0 120 90',`<rect x="0" y="0" width="120" height="90" rx="10" fill="${FILM}"/><rect x="74" y="8" width="16" height="76" fill="#C9A26B"/>`+[0,1,2,3,4,5].map(i=>`<line x1="74" y1="${14+i*12}" x2="82" y2="${14+i*12}" stroke="#5A3A12" stroke-width="2"/>`).join('')+`<path d="M44 30 v50 M30 44 l14 -14 14 14" stroke="${BONE}" stroke-width="5" fill="none" stroke-linecap="round"/>`)
+  };
+
+  /* ---- hollow hold, side view: flat back, or lower back lifting ---- */
+  function hollowHold(ok,cap){if(cap===undefined)cap=true;let out=`<rect x="0" y="0" width="300" height="160" rx="14" fill="${FILM}"/><line x1="10" y1="132" x2="290" y2="132" stroke="${GLOW}" stroke-width="3" opacity=".5"/>`;
+    const hip=ok?[170,124]:[170,108],sh=[96,114];
+    const back=ok?`M${hip[0]} ${hip[1]} Q133 128 ${sh[0]} ${sh[1]}`:`M${hip[0]} ${hip[1]} Q140 96 ${sh[0]} ${sh[1]}`;
+    out+=`<path d="${back}" stroke="${BONE}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+    const feet=ok?[262,82]:[268,118];
+    out+=`<line x1="${hip[0]}" y1="${hip[1]}" x2="${feet[0]}" y2="${feet[1]}" stroke="${BONE}" stroke-width="9" stroke-linecap="round"/>`;
+    out+=`<circle cx="78" cy="104" r="14" fill="${BONE}"/><line x1="${sh[0]}" y1="${sh[1]}" x2="34" y2="94" stroke="${BONE}" stroke-width="7" stroke-linecap="round"/>`;
+    if(cap&&ok)out+=`<path d="M120 138 h70" stroke="#5CD08F" stroke-width="6" stroke-linecap="round"/>`+T(156,154,'back pressed down',{s:13,f:'#5CD08F'});
+    else if(cap)out+=`<path d="M128 126 q14 -16 32 -12" stroke="#FF6A5E" stroke-width="4" fill="none" stroke-dasharray="4 4"/><circle cx="148" cy="122" r="16" fill="none" stroke="#FF6A5E" stroke-width="3"/>`+T(150,154,'gap under the lower back',{s:13,f:'#FF8A80'});
+    return S('0 0 300 160',out,ok?'Hollow hold with the back pressed down':'Hollow hold with the lower back lifting');
+  }
+
+  const ic={
+    go:S('0 0 40 40',`<circle cx="20" cy="20" r="18" fill="#2E9E66"/><path d="M11 21 l6 6 12 -13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+    stop:S('0 0 40 40',`<circle cx="20" cy="20" r="18" fill="#D2463D"/><rect x="11" y="17" width="18" height="6" rx="2" fill="#fff"/>`),
+    no:S('0 0 40 40',`<circle cx="20" cy="20" r="18" fill="#8A93A6"/><path d="M13 13 l14 14 M27 13 l-14 14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`),
+    play:S('0 0 40 40',`<circle cx="20" cy="20" r="18" fill="#E0332B"/><path d="M16 12 L29 20 L16 28Z" fill="#fff"/>`),
+    whistle:S('0 0 56 56',`<circle cx="28" cy="28" r="26" fill="#FFF3D6"/><path d="M12 26 h20 a10 10 0 1 1 -10 10 h-10z" fill="#B98419"/><circle cx="32" cy="36" r="4" fill="#FFF3D6"/><path d="M36 14 l5 -5 M41 20 l7 -2 M30 12 l1 -6" stroke="#B98419" stroke-width="3" stroke-linecap="round"/>`),
+    flat:S('0 0 56 56',`<circle cx="28" cy="28" r="26" fill="#E2F4EA"/><path d="M10 36 h36" stroke="#2E9E66" stroke-width="4" stroke-linecap="round"/><path d="M14 31 Q28 30 40 24" stroke="#1B2440" stroke-width="5" fill="none" stroke-linecap="round"/>`),
+    breathe:S('0 0 56 56',`<circle cx="28" cy="28" r="26" fill="#E8F1FB"/><path d="M14 22 q8 -6 16 0 t14 0 M14 30 q8 -6 16 0 t14 0 M18 38 q6 -5 12 0 t10 0" stroke="#2B4C9B" stroke-width="3.2" fill="none" stroke-linecap="round"/>`),
+    shaky:S('0 0 56 56',`<circle cx="28" cy="28" r="26" fill="#FFF3D6"/><path d="M12 28 l5 -7 5 14 5 -14 5 14 5 -14 5 7" stroke="#B98419" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+    slow:S('0 0 56 56',`<circle cx="28" cy="28" r="26" fill="#FBE6E3"/><path d="M14 36 q6 -14 16 -10 q10 4 12 -6" stroke="#B94B3A" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="42" cy="18" r="4" fill="#B94B3A"/>`),
+    muscle:S('0 0 56 56',`<circle cx="28" cy="28" r="26" fill="#FBE6E3"/><ellipse cx="28" cy="28" rx="18" ry="9" fill="${CORAL}"/><path d="M12 28 h-4 M44 28 h4" stroke="#B94B3A" stroke-width="4" stroke-linecap="round"/>`),
+    rest:S('0 0 34 34',`<circle cx="17" cy="17" r="15" fill="#E8EEF5"/>`+`<text x="17" y="23" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="15" fill="#5A6378">z</text>`),
+    work:S('0 0 34 34',`<circle cx="17" cy="17" r="15" fill="${CORAL}"/><path d="M9 17 h16 M9 12 v10 M25 12 v10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`)
+  };
+  return {S,T,guide,tower,box,REG,fibres,PIC,hollowHold,ic};
+})();
+
+
+/* ---------- The Wobbly Tower ---------- */
+const GAME='wobbly-tower', SAVE='wobbly-tower-v1';
+const VIDEO='https://www.youtube.com/watch?v=R9Fk-N9fMxk';
+const G=window.GR||{player:()=> 'unknown',key:k=>k,start(){},part(){},partDone(){},finish(){},ask:()=>({miss(){},hint(){},done(){},giveUp(){}}),write(){},testing:()=>false};
+let PLAYER=G.player(); let KEY=G.key(SAVE); let S=load();
+const app=document.getElementById('app');
+const isM=()=>PLAYER==='maeve';
+const easy=()=>isM()&&S.easy;
+const SIS=()=>isM()?'Maggie':'Maeve';
+const ME=()=>isM()?'Maeve':'Maggie';
+
+function defaults(){return {easy:false,done:{},part:null,task:0,rule:null,plan:[],writing:{},finished:false};}
+function load(){try{return Object.assign(defaults(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){return defaults();}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function sisterSave(){try{const other=isM()?'maggie':'maeve';const k=KEY.replace(/::(test-)?(maeve|maggie)$/,(m,t)=>'::'+(t||'')+other);return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+
+/* tiny DOM helpers: text always goes in as text nodes; innerHTML only for the SVG strings drawn above */
+function h(tag,a,...kids){const e=document.createElement(tag);if(a)for(const k in a){const v=a[k];if(v==null||v===false)continue;
+  if(k==='class')e.className=v;else if(k==='on')for(const ev in v)e.addEventListener(ev,v[ev]);else if(k==='svg')e.innerHTML=v;else if(k==='style')e.style.cssText=v;else e.setAttribute(k,v===true?'':v);}
+  kids.flat().forEach(c=>{if(c==null||c===false)return;e.appendChild(typeof c==='string'||typeof c==='number'?document.createTextNode(String(c)):c);});return e;}
+function rich(s){const f=document.createDocumentFragment();String(s).split(/(\*\*[^*]+\*\*)/).forEach(p=>{if(!p)return;if(p.startsWith('**')&&p.endsWith('**'))f.appendChild(h('b',null,p.slice(2,-2)));else f.appendChild(document.createTextNode(p));});return f;}
+function P(s,cls){const p=h('p',{class:cls||null});p.appendChild(rich(s));return p;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function film(svg,tag){const f=h('div',{class:'film'});f.innerHTML=svg;if(tag)f.appendChild(h('span',{class:'tag'},tag));return f;}
+function nextBtn(label,fn){return h('div',{class:'next-row'},h('button',{class:'btn',type:'button',on:{click:fn||advance}},label||'Next →'));}
+const TICK='<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ---------- the frame every task sits in ---------- */
+let F=null, ASKS=[], HELP=null, SEL=null, TIMERS=[];
+function ask(item,concept,area){const q=G.ask({item,concept,area:area||'HPE'});ASKS.push(q);return q;}
+function later(fn,ms){const t=setTimeout(fn,ms);TIMERS.push(t);return t;}
+function every(fn,ms){const t=setInterval(fn,ms);TIMERS.push(t);return t;}
+function clearTimers(){TIMERS.forEach(t=>{clearTimeout(t);clearInterval(t);});TIMERS=[];}
+function frame(){
+  clearTimers();app.textContent='';ASKS=[];HELP=null;SEL=null;
+  const ps=parts(),p=ps[S.part],ts=p.tasks;
+  const dots=h('div',{class:'dots','aria-label':'Step '+(S.task+1)+' of '+ts.length},ts.map((_,i)=>h('i',{class:i<S.task?'on':(i===S.task?'now':'')})));
+  const head=h('div',{class:'head'},h('button',{class:'back',type:'button',on:{click:()=>{clearTimers();S.part=null;save();render();}}},'← Map'),h('h2',null,p.title),dots);
+  const sayEl=h('p');
+  const qb=h('button',{class:'qbtn',type:'button','aria-label':'Help, please',title:'Help, please',disabled:true,on:{click:showHelp}},'?');
+  const bubble=h('div',{class:'bubble'},h('div',{class:'face',svg:ART.guide}),sayEl,qb);
+  const clue=h('div',{class:'clue',hidden:true});
+  const picEl=h('div',{class:'pic'});const side=h('div',{class:'side'});
+  const stage=h('div',{class:'stage'},picEl,side);
+  app.append(whoBar(),h('div',{class:'panel'},head,bubble,clue,stage));
+  F={pic:picEl,side,stage,clue,qb,
+    say(t){sayEl.textContent='';sayEl.appendChild(rich(t));},
+    help(hints){HELP=hints&&hints.length?{hints,n:0}:null;clue.hidden=true;qb.disabled=!HELP;},
+    one(){stage.classList.add('one');}};
+  return F;
+}
+function showHelp(){if(!HELP)return;const lab=['Remember','Hint','Look'];const i=Math.min(HELP.n,HELP.hints.length-1);
+  F.clue.textContent='';F.clue.append(h('b',null,lab[Math.min(i,2)]+': '),rich(HELP.hints[i]));F.clue.hidden=false;
+  ASKS.forEach(q=>q.hint());HELP.n++;if(HELP.n>=HELP.hints.length)F.qb.disabled=true;}
+function toast(kind,text,ms){const host=F.pic;let el=host.querySelector('.toast');if(!el){el=h('div',{class:'toast',role:'status'});host.appendChild(el);}
+  el.className='toast '+kind;el.textContent='';el.appendChild(rich(text));el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true;},ms||3200);}
+function win(text,extra,host){F.help(null);SEL=null;
+  const card=h('div',{class:'won',role:'status'},h('div',{class:'tick',svg:TICK}),h('div',null,P(text),extra||null));
+  (host||F.side).append(card,nextBtn());
+  card.scrollIntoView({behavior:'smooth',block:'nearest'});}
+
+/* ---------- drag, or tap then tap ---------- */
+function clearSel(){if(SEL){SEL.chip.classList.remove('sel');document.querySelectorAll('.target.glow').forEach(t=>t.classList.remove('glow'));}SEL=null;}
+function hitTest(targets,x,y){const ok=t=>t&&targets.includes(t)&&!t.classList.contains('full');
+  let el=document.elementFromPoint(x,y);while(el&&el!==document.body){if(el.classList&&el.classList.contains('target')){if(ok(el))return el;break;}el=el.parentNode;}
+  let best=null,ba=Infinity;for(const t of targets){if(!ok(t))continue;const r=t.getBoundingClientRect();if(x>=r.left-6&&x<=r.right+6&&y>=r.top-6&&y<=r.bottom+6){const a=r.width*r.height;if(a<ba){ba=a;best=t;}}}return best;}
+function draggable(chip,targets,drop){chip.classList.add('chip');chip.setAttribute('role','button');chip.tabIndex=0;
+  chip.addEventListener('pointerdown',e=>{if(chip.classList.contains('used'))return;e.preventDefault();
+    const sx=e.clientX,sy=e.clientY;let ghost=null,moved=false;try{chip.setPointerCapture(e.pointerId);}catch(_){}
+    const move=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>9){moved=true;clearSel();ghost=chip.cloneNode(true);ghost.classList.add('dragghost');document.body.appendChild(ghost);chip.classList.add('lifted');}
+      if(moved){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';const t=hitTest(targets(),ev.clientX,ev.clientY);targets().forEach(x=>x.classList.toggle('over',x===t));}};
+    const up=ev=>{chip.removeEventListener('pointermove',move);chip.removeEventListener('pointerup',up);chip.removeEventListener('pointercancel',up);
+      if(moved){ghost.remove();chip.classList.remove('lifted');targets().forEach(x=>x.classList.remove('over'));if(ev.type==='pointerup'){const t=hitTest(targets(),ev.clientX,ev.clientY);if(t)drop(chip,t);}}
+      else if(ev.type==='pointerup'){const was=SEL&&SEL.chip===chip;clearSel();if(!was){SEL={chip,drop,targets};chip.classList.add('sel');targets().forEach(t=>{if(!t.classList.contains('full'))t.classList.add('glow');});}}};
+    chip.addEventListener('pointermove',move);chip.addEventListener('pointerup',up);chip.addEventListener('pointercancel',up);});
+  chip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clearSel();SEL={chip,drop,targets};chip.classList.add('sel');}});}
+function target(el){el.classList.add('target');el.addEventListener('click',()=>{if(SEL&&SEL.targets().includes(el)){const s=SEL;clearSel();s.drop(s.chip,el);}});return el;}
+
+/* A one-answer question. opts: [{t, ok, why, svg}] */
+function choose(host,opts,q,onRight,o){o=o||{};
+  const box=h('div',{class:'choices'+(o.two?' two':'')+(o.three?' three':'')});
+  (o.keep?opts:shuffle(opts)).forEach(op=>{const b=h('button',{class:'choice'+(op.svg&&o.pictop?' pictop':''),type:'button'});
+    if(op.svg)b.appendChild(h('span',{svg:op.svg}));b.appendChild(h('span',null,op.t));
+    b.addEventListener('click',()=>{if(box.dataset.done)return;
+      if(op.ok){box.dataset.done=1;b.classList.add('right');q.done();onRight(op);}
+      else{b.classList.add('wrong');b.disabled=true;q.miss(op.t);toast('hmm',op.why||'Not quite. Have another look.',3800);}});
+    box.appendChild(b);});
+  host.appendChild(box);return box;}
+
+/* Bonnie moving smoothly from one pose to another */
+
+
+function bins2(defs){return defs.map(d=>{const b=target(h('div',{class:'bin '+d.cls},h('div',{class:'bin-h'},h('span',{svg:d.svg}),h('span',null,d.t)),h('div',{class:'bin-body'})));b.dataset.k=d.k;return b;});}
+function sortCards(f,cards,binDefs,concept,area,onDone,whyWrong){
+  const bins=bins2(binDefs);const tray=h('div',{class:'tray'});let left=cards.length;
+  shuffle(cards).forEach(c=>{const q=ask((c.item||'Sort')+': '+c.t,concept,area);
+    const mk=()=>h('div',{class:'chip card'},c.pic?h('span',{svg:c.pic}):null,h('span',null,c.t));
+    const chip=h('div',{class:'card'},c.pic?h('span',{svg:c.pic}):null,h('span',null,c.t));chip.classList.add('card');
+    draggable(chip,()=>bins,(ch,bin)=>{if(bin.dataset.k===c.k){q.done();ch.classList.add('used');bin.lastChild.appendChild(mk());left--;if(left===0)later(onDone,400);}
+      else{q.miss('put in '+bin.dataset.k);bin.classList.add('shake');later(()=>bin.classList.remove('shake'),500);toast('hmm',whyWrong(c),3600);}});
+    tray.appendChild(chip);});
+  f.pic.append(tray,h('div',{class:'bins'},...bins));
+}
+
+/* ---------- PART 1: the wobbly tower ---------- */
+function towerFall(f){
+  f.say(isM()?'Your spine is a **stack of little bones**. Watch what happens when Bonnie lands a jump with **no muscles**.':'Your spine is a **stack of small bones**. Watch what happens when Bonnie lands a jump with **no muscles** at all.');
+  f.help(null);
+  const tag='X-RAY · NO MUSCLES';const fl=film(ART.tower({noMuscle:true}),tag);f.pic.appendChild(fl);
+  const go=h('button',{class:'btn',type:'button'},'Land a jump!');
+  f.side.append(h('div',{class:'teach'},P(isM()?'Lots of little joints mean your back can **bend**. But can a stack of bones **hold itself up**?':'Twenty-four bones with a joint between each pair: great for bending. But can a stack like that **hold itself steady**?')),h('div',{class:'row'},go));
+  go.addEventListener('click',()=>{go.disabled=true;const t0=performance.now();
+    const id=every(()=>{const t=Math.min(1,(performance.now()-t0)/1100),e=t*t;fl.innerHTML=ART.tower({noMuscle:true,bend:-34*e,tilt:-50*e});fl.appendChild(h('span',{class:'tag'},tag));
+      if(t>=1){clearInterval(id);toast('ouch','Crash! The stack folded over.',2600);later(askWhat,1000);}},30);});
+  function askWhat(){f.side.textContent='';
+    f.say('Bones on their own can’t stay up. **What could hold the stack steady?**');
+    f.help(['Think about what is wrapped round your spine, inside your body.','It can pull, and it can let go again.','Muscles, pulling from every side.']);
+    const q=ask('What holds the spine steady','core-stability');
+    choose(f.side,[
+      {t:'Muscles pulling on every side',ok:true},
+      {t:'More bones on top',why:'More bones would make the stack even wobblier.'},
+      {t:'Glue between the bones',why:'Glue would stop you bending at all. Your back needs to **move** and stay **steady**.'}],q,
+      ()=>win(isM()?'Yes! **Muscles** wrap round your spine and hold it steady.':'Yes. A ring of **muscles** round your middle holds the stack steady, and still lets it move. Together they are your **core**.'));}
+}
+
+function towerHold(f){
+  const thr=easy()?35:45,dmax=easy()?20:15;
+  const tag='X-RAY · MUSCLES ON';
+  const fl=film(ART.tower({front:0,back:0}),tag);f.pic.appendChild(fl);
+  const draw=(fr,bk,extra)=>{fl.innerHTML=ART.tower(Object.assign({front:fr,back:bk,bend:Math.max(-50,Math.min(50,(bk-fr)*.5))},extra||{}));fl.appendChild(h('span',{class:'tag'},tag));};
+  if(!isM()){
+    f.say('Prediction first. If only the **front** (tummy) muscles pull, what will the stack do?');
+    f.help(['The tummy muscles are on the front of the stack.','Pulling on one side tips the stack towards that side.']);
+    const q=ask('Predict: only the front muscles pull','core-movement');
+    choose(f.side,[
+      {t:'Curl forward',ok:true},
+      {t:'Arch backwards',why:'The front muscles are on the tummy side. Which way would pulling them tip the stack?'},
+      {t:'Stay straight',why:'One side pulling and the other not. Would it stay balanced?'}],q,
+      ()=>{toast('yes','Let’s see…',1500);let v=0;const id=every(()=>{v=Math.min(80,v+4);draw(v,0);if(v>=80){clearInterval(id);later(()=>{f.side.textContent='';toast('yes','Curled forward, like a **sit-up**. Muscles **move** you.',3200);build();},700);}},30);});
+    return;}
+  build();
+  function build(){
+    f.say(isM()?'Now **you** work the muscles. Make the stack straight and strong, then **land a jump**.':'Now hold the stack steady. Set both sides of muscles, then test it with a **landing**.');
+    f.help([isM()?'Try just one slider first. Watch which way the stack bends.':'Watch what one slider does on its own.','You need **both** sides pulling, about the same amount.',isM()?'Push both sliders past the middle, close together.':'Both sliders past halfway, within a small gap of each other.']);
+    const q=ask(isM()?'Hold the stack steady through a landing':'Hold the stack steady through a landing (both sides together)','core-stability');
+    let fr=0,bk=0,busy=false;
+    const meter=h('div',{class:'meter red'});
+    const mk=(lab,set)=>{const r=h('input',{type:'range',min:0,max:100,value:0,'aria-label':lab});r.addEventListener('input',()=>{set(+r.value);upd();});
+      return h('div',{class:'sl'},h('span',{svg:ART.ic.muscle}),h('label',null,lab),r);};
+    const sliders=h('div',{class:'sliders'},mk('Tummy muscles (front)',v=>fr=v),mk('Back muscles',v=>bk=v));
+    const land=h('button',{class:'btn',type:'button'},'Land a jump!');
+    function state(){const d=bk-fr,lo=Math.min(fr,bk);
+      if(fr<10&&bk<10)return ['red','Floppy: hardly any muscle working.'];
+      if(d<-dmax)return ['amber','Curling forward, like a sit-up.'];
+      if(d>dmax)return ['amber','Arching backwards.'];
+      if(lo<thr)return ['amber','Straight, but a bit floppy. Will it hold a landing?'];
+      return ['green','Straight and strong. Try a landing!'];}
+    function upd(){if(busy)return;draw(fr,bk);const s=state();meter.className='meter '+s[0];meter.textContent='';
+      meter.append(h('span',{svg:s[0]==='green'?ART.ic.go:(s[0]==='red'?ART.ic.stop:ART.ic.muscle)}),h('span',null,s[1]));}
+    land.addEventListener('click',()=>{if(busy)return;busy=true;land.disabled=true;const s=state(),steady=s[0]==='green';
+      const lo=Math.min(fr,bk),amp=steady?3:(Math.abs(bk-fr)>dmax?8:26-lo*.3),base=Math.max(-50,Math.min(50,(bk-fr)*.5)),t0=performance.now();
+      const id=every(()=>{const t=Math.min(1,(performance.now()-t0)/1400);fl.innerHTML=ART.tower({front:fr,back:bk,bend:base+amp*Math.sin(t*18)*(1-t),tilt:amp*.4*Math.sin(t*18+1)*(1-t)});fl.appendChild(h('span',{class:'tag'},tag));
+        if(t>=1){clearInterval(id);busy=false;land.disabled=false;upd();
+          if(steady){q.done();win(isM()?'It held! **Both sides pulling together** keep you steady. That’s **core stability**.':'It held. **Both sides pulling together**, firmly, make your middle stiff and steady: that’s **core stability**. One side alone **moves** you instead. Your core does both jobs.');land.remove();sliders.querySelectorAll('input').forEach(i=>i.disabled=true);}
+          else{q.miss(s[1]);toast('hmm',Math.abs(bk-fr)>dmax?'It landed **bent**. One side is pulling much harder than the other.':'Big wobble! Both sides are pulling, but **not firmly enough** yet.',3600);}}},30);});
+    f.side.append(sliders,meter,h('div',{class:'row'},land));upd();}
+}
+
+/* ---------- PART 2: meet the core crew ---------- */
+const CREW={
+  front:{e:'Six-pack muscle',s:'Rectus abdominis',job:'Runs from your ribs to your hips. It **curls you forward**, like a sit-up, and stops your back arching too far.',jobT:'Curls you forward'},
+  sides:{e:'Side muscles',s:'Obliques',job:'Two diagonal layers on each side. They **twist you round** and **bend you sideways**.',tryIt:'Twist round to look behind you. Feel your sides working?',jobT:'Twists you and bends you sideways'},
+  belt:{e:'Belt muscle',s:'Transversus abdominis',job:'Your deepest tummy muscle. It wraps round you like a **belt** and squeezes in, to make your middle firm.',tryIt:'Put your fingers on the side of your tummy and **cough**. Feel the squeeze?',jobT:'Squeezes in like a belt'},
+  back:{e:'Back muscles',s:'Erector spinae and multifidus',job:'Long muscles up both sides of your spine **hold you up straight** and arch you back. Tiny ones hold each bone steady.',jobT:'Holds you straight and arches you back'},
+  lid:{e:'Breathing muscle',s:'Diaphragm',job:'A dome under your ribs. It pulls down every time you **breathe in**. It is the **lid** of the box.',tryIt:'Hand on your tummy, then a big breath in. Feel your tummy push out?',jobT:'Pulls down when you breathe in'},
+  floor:{e:'Floor muscles',s:'Pelvic floor',job:'A hammock of muscle at the bottom of your hips. It is the **floor** of the box.',jobT:'Holds things up from below'}};
+const ORDER=['lid','back','front','sides','belt','floor'];
+const crewName=k=>isM()?CREW[k].e:CREW[k].s;
+function boxFilm(o){const fl=film(ART.box(o),'X-RAY · THE CORE');const slots={};
+  Object.keys(ART.REG).forEach(k=>{const r=ART.REG[k];const s=h('div',{class:'lab '+r.side,style:`top:${(r.y/470*100).toFixed(1)}%`});s.dataset.k=k;slots[k]=s;fl.appendChild(s);});
+  return {fl,slots,redraw(oo){const svg=fl.querySelector('svg');const tmp=document.createElement('div');tmp.innerHTML=ART.box(oo);svg.replaceWith(tmp.firstChild);}};}
+function labText(s,k){s.textContent='';s.append(...[h('span',null,crewName(k)),isM()?null:h('small',null,CREW[k].e)].filter(Boolean));}
+
+function crewTour(f){
+  f.say(isM()?'Meet your **core muscles**. Tap each **?** to find out who’s who.':'Meet the **core**. Tap each **?** to meet a muscle and find out its job.');
+  f.help(null);
+  const B=boxFilm({hi:[]});const seen=[];f.pic.appendChild(B.fl);
+  const card=h('div',{class:'teach'},P(isM()?'Six muscles. Tap them all!':'Six muscles wrap round your middle. Tap them all.'));
+  f.side.append(card);
+  Object.keys(B.slots).forEach(k=>{const s=B.slots[k];s.classList.add('tour');s.textContent='?';s.setAttribute('role','button');s.tabIndex=0;
+    const open=()=>{if(!seen.includes(k))seen.push(k);s.classList.remove('tour');s.classList.add('seen');labText(s,k);B.redraw({hi:[k],dim:true});
+      card.textContent='';card.append(...[h('h3',{style:'color:var(--brand);margin-bottom:6px'},crewName(k)),isM()?null:P(CREW[k].e,'note'),P(CREW[k].job)].filter(Boolean));
+      if(CREW[k].tryIt)card.append(h('div',{class:'coach',style:'margin-top:8px'},h('span',{svg:ART.ic.muscle}),h('span',null,rich('Try it: '+CREW[k].tryIt))));
+      if(seen.length===6&&!f.side.querySelector('.won'))later(all,400);};
+    s.addEventListener('click',open);s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
+  function all(){B.redraw({hi:ORDER});
+    win(isM()?'Together they make a **box** round your middle: a lid, a floor, a front, sides, a back and a belt. When they all squeeze together, your middle goes **firm and steady**.':'Together they make a **box**: the diaphragm is the lid, the pelvic floor is the floor, and the abdominals and back muscles are the walls, with the transversus wrapped round like a belt. When they all switch on together, the box goes firm and the spine inside it is held steady.');}
+}
+
+function crewLabel(f){
+  const keys=easy()?['front','sides','belt','back']:ORDER.slice();
+  f.say(isM()?'No names now! Put each muscle’s name in its box.':'Labels off. Put each scientific name in its place.');
+  f.help(['A box has a lid, a floor, a front, sides and a back.','The lid is at the top, the floor at the bottom. The belt wraps round low down, under the others.',
+    keys.map(k=>crewName(k)+': '+({lid:'top dome',floor:'bottom hammock',front:'down the front',sides:'the sides',belt:'round the lower tummy',back:'beside the spine'})[k]).join('. ')+'.']);
+  const B=boxFilm({hi:[],dim:true});f.pic.appendChild(B.fl);const lit=[];
+  Object.keys(B.slots).forEach(k=>{const s=B.slots[k];if(keys.includes(k))target(s);else{s.classList.add('full');labText(s,k);lit.push(k);}});
+  B.redraw({hi:lit,dim:true});
+  const HINT={front:'The six-pack muscle runs straight down the **front**, in two columns.',sides:'Look at the **sides**, with diagonal stripes.',belt:'The belt wraps **round** the lower tummy, under the others.',back:'This one is **behind**, up both sides of the spine.',lid:'The lid is at the **top**: a dome under the ribs.',floor:'The floor is at the very **bottom**: a hammock in the hips.'};
+  const tray=h('div',{class:'tray'});let left=keys.length;
+  shuffle(keys).forEach(k=>{const q=ask('Label the core: '+crewName(k),'core-muscles','SC');
+    const chip=h('div',null,crewName(k));
+    draggable(chip,()=>keys.map(x=>B.slots[x]),(ch,s)=>{if(s.dataset.k===k){q.done();ch.classList.add('used');s.classList.add('full');labText(s,k);lit.push(k);B.redraw({hi:lit,dim:true});left--;
+        if(left===0)later(()=>win(isM()?'The whole **box**! Lid, floor, front, sides, back and belt.':'All six. The core is a **box**: lid, floor, walls, and a belt wrapped round.'),400);}
+      else{q.miss('put on '+s.dataset.k);s.classList.add('shake');later(()=>s.classList.remove('shake'),500);toast('hmm',HINT[k],3400);}});
+    tray.appendChild(chip);});
+  f.side.append(P(isM()?'Drag a name to its box, or tap a name then tap the box.':'Drag each name to its place, or tap a name and then its place.','note'),tray);
+}
+
+function crewJobs(f){ // Magnolia
+  f.say('Every muscle in the box has a **job**. Match each job to its muscle.');
+  f.help(['Think about the try-it moves: the cough, the twist, the big breath.','The **belt** squeezes, the **obliques** twist, the **diaphragm** breathes.']);
+  F.one();
+  const ks=['front','sides','belt','back','lid'];
+  const binDefs=ks.map(k=>({k,t:CREW[k].s,cls:'piece',svg:''}));
+  sortCards(f,ks.map(k=>({k,t:CREW[k].jobT,item:'Job'})),binDefs,'core-muscle-jobs','SC',transfer,c=>'Which muscle '+c.t.toLowerCase().replace(/^holds/,'holds')+'? Think about where it sits.');
+  f.pic.querySelector('.bins').classList.add('three');
+  function transfer(){f.pic.textContent='';
+    f.say('In a **hollow hold**, your lower back must stay pressed to the floor. Which muscles stop it lifting?');
+    f.help(['Which way would the back lift? Which muscles pull the other way?','The muscles at the **front** curl you forward and squeeze you in.']);
+    const q=ask('Hollow hold: which muscles keep the lower back down','core-muscle-jobs','SC');
+    f.pic.appendChild(film(ART.hollowHold(true),'HOLLOW HOLD'));
+    choose(f.pic,[
+      {t:'Rectus abdominis and transversus abdominis, at the front',ok:true},
+      {t:'Erector spinae, at the back',why:'The back muscles **arch** you back. That would lift the lower back even more.'},
+      {t:'The diaphragm',why:'The diaphragm is for breathing. Keep breathing in a hollow hold!'}],q,
+      ()=>win('Yes. The front muscles curl you and the belt squeezes in, so your lower back stays down.',null,f.pic));}
+}
+
+/* ---------- PART 3: how muscles get stronger ---------- */
+function effort(f){
+  f.say(isM()?'How do muscles get **stronger**? Find the **just right** amount of work.':'How does a workout make a muscle **stronger**? Find the right amount of work.');
+  f.help(['Too easy doesn’t ask the muscle for anything new. Too hard hurts.','Look for the green part of the bar: warm, shaky at the end, puffing a bit.']);
+  const q=ask('Find the just-right workout effort','training-overload');
+  const fl=film(ART.fibres([0,3,7],false,0),'X-RAY · ONE MUSCLE');f.pic.appendChild(fl);
+  f.side.append(h('div',{class:'teach'},P(isM()?'Muscles get stronger when you ask them to do **a bit more than they’re used to**, then **rest**. While you rest, they **rebuild**.':'Muscles adapt when you ask them for **a bit more than they’re used to**, and then **rest**. The rest is when your body rebuilds and adapts, ready for next time.')));
+  const r=h('input',{type:'range',min:0,max:100,value:0,'aria-label':'How hard is the workout?'});
+  const zones=h('div',{class:'zones',style:'grid-template-columns:40fr 40fr 20fr'},h('div',{class:'z1'},'Too easy'),h('div',{class:'z2'},'Just right'),h('div',{class:'z3'},'Ouch!'));
+  const msg=h('div',{class:'meter amber'},h('span',null,'Slide to choose how hard.'));
+  const bar=h('div',{class:'holdbar'},h('i'));
+  f.side.append(h('div',{class:'sl',style:'grid-template-columns:1fr'},h('label',null,'How hard is the workout?'),r),zones,msg,bar);
+  let hold=0,done=false,inRed=false;
+  const look=v=>{const n=Math.round(v/100*12),on=[];for(let i=0;i<Math.min(12,n);i++)on.push((i*5)%12);fl.innerHTML=ART.fibres(on,v>=40,0);fl.appendChild(h('span',{class:'tag'},'X-RAY · ONE MUSCLE'));};
+  r.addEventListener('input',()=>{if(done)return;const v=+r.value;look(v);
+    if(v>=80){msg.className='meter red';msg.textContent='';msg.append(h('span',{svg:ART.ic.stop}),h('span',null,'Sharp pain! Stop. That’s too far.'));if(!inRed){inRed=true;q.miss('pain zone');toast('ouch','**Sharp pain means stop.** Back off a little.',2600);}}
+    else if(v>=40){inRed=false;msg.className='meter green';msg.textContent='';msg.append(h('span',{svg:ART.ic.go}),h('span',null,'Just right: warm, shaky at the end, puffing a bit. Hold it there…'));}
+    else{inRed=false;msg.className='meter amber';msg.textContent='';msg.append(h('span',{svg:ART.ic.muscle}),h('span',null,'Too easy: you could do this all day. The muscle has no reason to change.'));}});
+  every(()=>{if(done)return;const v=+r.value;if(v>=40&&v<80){hold+=200;}else hold=0;bar.firstChild.style.width=Math.min(100,hold/2500*100)+'%';
+    if(hold>=2500){done=true;r.disabled=true;q.done();later(signals,500);}},200);
+  function signals(){f.pic.textContent='';f.side.textContent='';F.one();
+    f.say(isM()?'Some feelings in a workout are **OK**. Some mean **stop and tell**. Sort them.':'Sort the workout feelings: **OK, keep going**, or **stop and tell a grown-up**.');
+    f.help(['Ordinary tired-muscle feelings are OK. Sharp or strange feelings are not.','Sharp pain, dizziness and pain in the back or neck mean stop.']);
+    const ok=[{t:'Shaky at the end',k:'ok'},{t:'Puffing a bit',k:'ok'},{t:'Muscles feel warm',k:'ok'},{t:'A bit sore the next day',k:'ok'}];
+    const no=[{t:'Sharp pain',k:'stop'},{t:'Dizzy or feeling sick',k:'stop'},{t:'Pain in your back or neck',k:'stop'},{t:'Pain that won’t go away',k:'stop'}];
+    const n=easy()?2:(isM()?3:4);
+    const cards=ok.slice(0,n).concat(no.slice(0,n)).map(c=>Object.assign({item:'Workout signal'},c));
+    sortCards(f,cards,[{k:'ok',t:'OK: keep going',cls:'go',svg:ART.ic.go},{k:'stop',t:'Stop, and tell a grown-up',cls:'stopb',svg:ART.ic.stop}],'workout-signals','HPE',
+      ()=>win(isM()?'Shaky, warm and puffing are **OK**. Sharp pain or dizziness: **stop and tell**.':'Tired, shaky, warm muscles are normal. Sharp pain, dizziness or pain in the back or neck mean **stop and tell**.',null,f.pic),
+      c=>c.k==='ok'?'That’s an ordinary tired-muscle feeling. Is it dangerous?':'Would you keep going with **that**? Your body is telling you something.');}
+}
+
+function fibreTeam(f){
+  let weeks=0,on=[1,4,8,10];
+  const tag='X-RAY · ONE MUSCLE';
+  if(!isM()){
+    f.say('Scientists trained a group of children for several weeks. They got **much stronger**, but scans showed their muscles **hadn’t got bigger**. Where could the strength come from?');
+    f.help(['The muscle didn’t grow. What tells a muscle when to pull?','The brain sends signals down nerves to the muscle fibres.']);
+    const q=ask('Predict: children stronger without bigger muscles','strength-neural','SC');
+    f.pic.appendChild(film(ART.fibres(on,false,0),tag));
+    choose(f.side,[
+      {t:'Their brains learnt to switch on more of each muscle, all at once',ok:true},
+      {t:'Their bones got heavier',why:'Heavier bones wouldn’t make a muscle pull any harder.'},
+      {t:'Their muscles filled up with water',why:'Then the muscles would have looked **bigger** on the scan.'}],q,
+      ()=>{f.side.textContent='';f.pic.textContent='';demo();});
+    return;}
+  demo();
+  function demo(){
+    f.say(isM()?'A muscle is made of lots of thin **fibres**. Your **brain** tells them when to pull. Tap **Practise** to train for a week.':'Test the idea. Each tap is one more week of practice. Watch the fibres.');
+    f.help(isM()?['Tap the Practise button and watch the fibres light up.']:null);
+    const fl=film(ART.fibres(on,false,0),tag);f.pic.appendChild(fl);
+    const wk=h('div',{class:'counter'},'Week 0');const gauge=h('div',{class:'gauge'},h('i',{style:'width:18%'}));
+    const btn=h('button',{class:'btn',type:'button'},'Practise (1 week)');
+    f.side.append(wk,h('div',null,h('div',{class:'note'},'How strong'),gauge),h('div',{class:'row'},btn));
+    const draw=sync=>{fl.innerHTML=ART.fibres(on,sync,weeks*.7);fl.appendChild(h('span',{class:'tag'},tag));};
+    every(()=>{if(weeks>=3)return;const n=on.length;on=shuffle([0,1,2,3,4,5,6,7,8,9,10,11]).slice(0,n);draw(false);},450);
+    btn.addEventListener('click',()=>{if(weeks>=6)return;weeks++;const n=Math.min(12,4+Math.round(weeks*1.4));
+      on=weeks>=3?[...Array(n).keys()]:shuffle([0,1,2,3,4,5,6,7,8,9,10,11]).slice(0,n);draw(weeks>=3);
+      wk.textContent='Week '+weeks;gauge.firstChild.style.width=(18+weeks*13)+'%';
+      if(weeks===3)toast('yes','Now they’re pulling **together**!',2400);
+      if(weeks>=6){btn.disabled=true;later(teach,700);}});
+    function teach(){f.side.append(h('div',{class:'teach'},P(isM()?'Your **brain** learnt to switch on **more fibres, all at once**, like a team learning to pull together. The muscle grew a tiny bit too.':'Mostly the **nervous system**: more fibres switched on, firing together, like a rowing crew learning to pull in time. At your age that is where most new strength comes from. Muscle growth adds more later, especially from your teens.')));
+      if(!isM())return win('That’s why practice makes you stronger **before** your muscles look any different.');
+      f.say('Where did most of the new strength come from?');
+      f.help(['Look at the brain and the fibres. What changed?','More fibres lit up, all together.']);
+      const q=ask('Recall: where new strength comes from','strength-neural','SC');
+      choose(f.side,[
+        {t:'My brain switching on more of the muscle, all together',ok:true},
+        {t:'My bones growing',why:'The bones didn’t change. Look at the fibres.'},
+        {t:'Eating more lunch',why:'Food helps you grow, but look at the fibres. What changed?'}],q,
+        ()=>win('Yes! Practice teaches your brain and muscles to work as a **team**.'));}
+  }
+}
+
+function weekPlan(f){
+  const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  f.say(isM()?'Plan a week of core workouts. Tap the days to work out, then **try it for 4 weeks**.':'Plan a training week. Tap the workout days, then run it for 4 weeks and see what happens.');
+  f.help(['Muscles need workouts to get the signal, and rest days to rebuild.','Try two or three days, with a rest day in between each one.']);
+  const q=ask('Plan a training week with rest days','training-rest');
+  let plan=(S.plan&&S.plan.length===7)?S.plan.slice():[0,0,0,0,0,0,0];
+  const grid=h('div',{class:'days'});
+  const draw=()=>{grid.textContent='';DAYS.forEach((d,i)=>{const b=h('button',{class:'day',type:'button','aria-pressed':String(!!plan[i])},h('span',null,d),h('span',{svg:plan[i]?ART.ic.work:ART.ic.rest}),h('small',null,plan[i]?'workout':'rest'));
+    b.addEventListener('click',()=>{plan[i]=plan[i]?0:1;S.plan=plan;save();draw();});grid.appendChild(b);});};
+  draw();
+  const gauge=h('div',{class:'gauge'},h('i',{style:'width:10%'}));const res=h('div');
+  const run=h('button',{class:'btn',type:'button'},'Try it for 4 weeks');
+  f.pic.append(grid,h('div',{class:'note',style:'margin-top:10px'},'How strong after 4 weeks'),gauge,res);
+  f.side.append(h('div',{class:'teach'},P(isM()?'Today’s workout can be your **first** one!':'Remember: workouts send the signal, rest days rebuild.')),h('div',{class:'row'},run));
+  run.addEventListener('click',()=>{const c=plan.reduce((a,b)=>a+b,0);let r=0,cur=0;for(let i=0;i<14;i++){if(plan[i%7]){cur++;r=Math.max(r,cur);}else cur=0;}if(c===7)r=7;
+    let kind,txt,w;
+    if(c===0){kind='amber';w=8;txt='Nothing changed. Muscles need a reason to get stronger.';}
+    else if(c===1){kind='amber';w=28;txt='A little stronger, but once a week isn’t much of a signal. Try two or three days.';}
+    else if(c<=3&&r===1){kind='green';w=86;txt='Stronger every week! Workout, rest, workout. The rest days are when your muscles rebuild.';}
+    else if(c<=4&&r<=2){kind='amber';w=56;txt='Stronger, but your muscles are tired. Leave a rest day between workouts.';}
+    else{kind='red';w=34;txt='Tired muscles! They never get a rest day to rebuild. Try fewer days, with rests in between.';}
+    gauge.firstChild.style.width=w+'%';res.textContent='';res.appendChild(h('div',{class:'meter '+kind,style:'margin-top:10px'},h('span',{svg:kind==='green'?ART.ic.go:(kind==='red'?ART.ic.stop:ART.ic.muscle)}),h('span',null,txt)));
+    if(kind==='green'){q.done();run.disabled=true;grid.querySelectorAll('button').forEach(b=>b.disabled=true);
+      G.write({prompt:'My core training week',text:DAYS.filter((d,i)=>plan[i]).join(', '),game:GAME,part:'How muscles get stronger',area:'HPE'});
+      if(isM())win('A great plan. **Work, rest, work, rest.**');else later(why,600);}
+    else q.miss(DAYS.filter((d,i)=>plan[i]).join(' ')||'no days');});
+  function why(){f.side.textContent='';f.say('Why do the **rest days** matter?');
+    f.help(['What happens to a muscle after a workout?']);
+    const q2=ask('Why rest days matter','training-rest');
+    choose(f.side,[
+      {t:'Muscles and nerves rebuild and adapt while you rest',ok:true},
+      {t:'Resting makes muscles forget the workout',why:'If rest made muscles forget, nobody would ever get stronger.'},
+      {t:'So you don’t get bored',why:'Boredom isn’t the reason. What is your body doing while you rest?'}],q2,
+      ()=>win('Yes. The workout is the **signal**; the rest is when you **get** stronger.'));}
+}
+
+/* ---------- PART 4: ready, strong middle ---------- */
+function benefits(f){
+  F.one();
+  f.say(isM()?'What does a **strong core** help you do? Sort the cards.':'What does a strong core actually do for you? Sort the claims.');
+  f.help(['A strong core keeps your middle **steady** while your arms and legs move.','Muscles get stronger slowly, over weeks. They don’t make you taller.']);
+  const P_=ART.PIC;
+  const yes=[{t:'A steady handstand',pic:P_.hand},{t:'Landing a jump without a wobble',pic:P_.land},{t:'Balancing on the beam',pic:P_.beam},{t:'Holding a strong, straight shape',pic:P_.hollow},{t:'Sharing the work, so your lower back doesn’t take over',pic:P_.spine},{t:'Carrying something heavy',pic:P_.carry}];
+  const no=[{t:'Being strong after one workout',pic:P_.clock,why:'Muscles take **weeks** of workouts and rests to get stronger.'},{t:'Growing taller',pic:P_.tall,why:'Your height comes from your **bones** growing, not your core.'},{t:'Never getting tired',pic:P_.sleep,why:'Even strong muscles get tired. That’s normal.'}];
+  let ys,ns;
+  if(easy()){ys=[yes[0],yes[1]];ns=[no[0]];}else if(isM()){ys=yes.slice(0,3);ns=no.slice(0,2);}else{ys=[yes[0],yes[1],yes[3],yes[4],yes[5]];ns=no;}
+  const cards=ys.map(c=>Object.assign({k:'yes',item:'Core benefit'},c)).concat(ns.map(c=>Object.assign({k:'no',item:'Core benefit'},c)));
+  sortCards(f,cards,[{k:'yes',t:'Yes, a strong core helps',cls:'go',svg:ART.ic.go},{k:'no',t:'No, that’s not what it does',cls:'piece',svg:ART.ic.no}],'core-benefits','HPE',
+    ()=>win(isM()?'A strong core keeps your middle **steady**, so your arms and legs can do the tricky bits.':'A strong core is a steady base: it holds your middle still so your arms and legs can work, and it shares the load so your lower back doesn’t do it all.',null,f.pic),
+    c=>c.k==='yes'?'Would a **steady middle** help with that? Think about wobbling.':c.why);
+}
+
+function hollow(f){
+  let step=0;next();
+  function next(){f.side.textContent='';f.pic.textContent='';F.stage.classList.remove('one');
+    if(step===0){
+      f.say(isM()?'You’ll do **hollow holds** in the workout. Which one is **strong and safe**?':'The workout will include holds like this. Which hollow hold is **strong and safe**?');
+      f.help(['Look underneath the lower back.','In the safe one, the lower back is pressed to the floor.']);
+      const q=ask('Hollow hold: spot the safe one','hollow-form');
+      f.one();
+      choose(f.pic,[{t:'This one',ok:true,svg:ART.hollowHold(true,false)},{t:'This one',svg:ART.hollowHold(false,false),why:'Look at the **gap** under the lower back.'}],q,()=>{toast('yes','Yes! **Back pressed down.**',2000);step=1;later(next,1200);},{two:true,pictop:true});}
+    else if(step===1){
+      f.say('Halfway through, your lower back starts to **lift**. What do you do?');
+      f.help(['A lifting back means the move is too hard **right now**.','Bent knees or higher legs make it easier.']);
+      const q=ask('Hollow hold: lower back lifting, what to do','hollow-form');
+      f.pic.appendChild(film(ART.hollowHold(false),'UH-OH'));
+      choose(f.side,[
+        {t:'Make it easier: bend your knees, or lift your legs higher',ok:true},
+        {t:'Hold your breath and push on',why:'Keep breathing! And a lifting back means it’s too hard right now.'},
+        {t:'Lower your legs closer to the floor',why:'Lower legs make it **harder**, so your back lifts even more.'}],q,()=>{toast('yes','Yes. Easier and strong beats hard and wobbly.',2400);step=2;later(next,1400);});}
+    else{
+      f.say('When the lower back lifts, which part of the spine is **taking over**?');
+      f.help(['Remember the hinge from The Rainbow Bridge?','It’s the part just above your bottom, with the biggest bones.']);
+      const q=ask('Recall: which part takes over when the back lifts','lower-back-hinge','SC');
+      f.pic.appendChild(film(ART.tower({front:20,back:60,bend:20,hingeLow:false}),'X-RAY'));
+      choose(f.side,isM()?[
+        {t:'The lower back',ok:true},{t:'The neck',why:'The neck is at the top. Look under the hollow hold again.'},{t:'The upper back',why:'The upper back has ribs, so it’s stiff. Which part bends easily?'}]:[
+        {t:'Lumbar (lower back)',ok:true},{t:'Cervical (neck)',why:'The cervical spine is at the top.'},{t:'Thoracic (upper back)',why:'The ribs make the thoracic spine stiff. Which part bends easily?'}],q,
+        ()=>{const fl=f.pic.querySelector('.film');fl.innerHTML=ART.tower({front:20,back:60,bend:20,hingeLow:true});
+          win(isM()?'Yes, the **lower back**, like the hinge in The Rainbow Bridge. Your front core muscles keep it pressed down.':'Yes, the **lumbar** spine: the same hinge as in The Rainbow Bridge. A strong front core keeps it pressed down and safe.');});}
+  }
+}
+
+const RULES={flat:['Back flat on the floor',ART.ic.flat],breathe:['Keep breathing',ART.ic.breathe],shaky:['Shaky is OK. Sharp pain, stop',ART.ic.shaky],slow:['Slow and controlled',ART.ic.slow]};
+function coachRule(f){
+  F.one();
+  f.say(isM()?'You’re a **coach** in the workout. Pick one thing to watch for when '+SIS()+' works out.':'In the workout you’re '+SIS()+'’s coach. Choose one thing to watch for and call out.');
+  f.help(null);
+  const box=h('div',{class:'rules'});const go=h('button',{class:'btn',type:'button',disabled:!S.rule},'I’m ready →');go.addEventListener('click',advance);
+  Object.keys(RULES).forEach(k=>{const b=h('button',{class:'rule'+(S.rule===k?' on':''),type:'button'},h('span',{svg:RULES[k][1]}),h('span',null,RULES[k][0]));
+    b.addEventListener('click',()=>{S.rule=k;save();box.querySelectorAll('.rule').forEach(x=>x.classList.remove('on'));b.classList.add('on');go.disabled=false;});box.appendChild(b);});
+  f.pic.append(box,h('div',{class:'next-row',style:'margin-top:12px'},go));
+}
+
+/* ---------- the parts ---------- */
+function parts(){return [
+  {id:'tower',title:'The wobbly tower',blurb:'What holds your spine steady?',col:'#E8553F',tasks:[towerFall,towerHold]},
+  {id:'crew',title:'Meet the core crew',blurb:'The muscles that make a box round your middle',col:'#3A9AD9',tasks:isM()?[crewTour,crewLabel]:[crewTour,crewLabel,crewJobs]},
+  {id:'stronger',title:'How muscles get stronger',blurb:'Work, rest, and a brain that learns',col:'#E2A12F',tasks:[effort,fibreTeam,weekPlan]},
+  {id:'ready',title:'Ready, strong middle',blurb:'What a strong core does, and how to hold it safely',col:'#6C5BC7',tasks:[benefits,hollow,coachRule]}];}
+
+/* ---------- screens ---------- */
+function whoBar(){const w=h('div',{class:'top'},h('div',{class:'brand'}),h('div',{class:'who'}));
+  const brand=w.firstChild;brand.appendChild(h('span',{class:'bface',svg:ART.guide}));brand.appendChild(h('h1',null,'The Wobbly Tower'));
+  if(PLAYER!=='unknown'){const who=w.lastChild;who.appendChild(h('span',{class:'chip-t'},'Playing: '+ME()));
+    if(isM()){const b=h('button',{class:'chip-t',type:'button','aria-pressed':String(!!S.easy)},S.easy?'Easier version: on':'Easier version: off');
+      b.addEventListener('click',()=>{S.easy=!S.easy;save();render();});who.appendChild(b);}}
+  return w;}
+function whoScreen(){app.textContent='';
+  const set=p=>{try{sessionStorage.setItem('gamesroom-player',p);localStorage.setItem('gamesroom-last-player',p);}catch(e){}PLAYER=p;KEY=G.key(SAVE);S=load();render();};
+  app.append(whoBar(),h('div',{class:'panel center'},h('h2',null,'Who is playing?'),h('div',{class:'row center'},
+    h('button',{class:'btn big',type:'button',style:'background:#E2557A',on:{click:()=>set('maggie')}},'Maggie'),
+    h('button',{class:'btn big',type:'button',style:'background:#16A08F',on:{click:()=>set('maeve')}},'Maeve'))));}
+function unlocked(i){const ps=parts();return i===0||S.done[ps[i-1].id]||S.done[ps[i].id];}
+function home(){clearTimers();app.textContent='';const ps=parts();
+  const tile=(p,i)=>{const open=unlocked(i),done=!!S.done[p.id];
+    const b=h('button',{class:'stop'+(done?' done':'')+(open?'':' locked'),type:'button',disabled:!open,style:`--c:${p.col}`},
+      h('span',{class:'num'},done?'✓':String(i+1)),h('span',{class:'st'},h('b',null,p.title),h('small',null,p.blurb)));
+    if(open)b.addEventListener('click',()=>{S.part=i;S.task=0;save();G.start(GAME);G.part(p.title);render();});return b;};
+  const allDone=ps.every(p=>S.done[p.id]);
+  const vid=h('button',{class:'stop vid'+(allDone?'':' locked'),type:'button',disabled:!allDone,style:'--c:#E0332B'},h('span',{class:'num',svg:ART.ic.play}),h('span',{class:'st'},h('b',null,'Workout time!'),h('small',null,'The 15-minute core workout, together')));
+  if(allDone)vid.addEventListener('click',finishScreen);
+  app.append(whoBar(),h('div',{class:'panel'},h('div',{class:'intro'},film(ART.tower({front:60,back:60}),'X-RAY'),h('div',null,
+    h('h2',null,'What holds your middle steady?'),P(isM()?'Your spine is a stack of little bones. Find the muscles that hold it steady, learn how they get stronger, then do a core workout together.':'Your spine is a stack of small bones that can’t hold itself up. Find the muscles that do, learn how training makes them stronger, then do a core workout together.'),
+    h('div',{class:'casehead'},'Your path',h('small',null,'about 8 minutes, then the workout')),h('div',{class:'stops'},ps.map((p,i)=>tile(p,i)),vid),
+    P(Object.keys(S.done).length&&!allDone?'Everything is saved. You can stop and come back any time.':'','note')))));}
+function advance(){clearTimers();const ps=parts(),p=ps[S.part];S.task++;
+  if(S.task>=p.tasks.length){if(!S.done[p.id]){S.done[p.id]=true;G.partDone(p.title);}save();return partEnd();}
+  save();render();}
+function partEnd(){const ps=parts(),i=S.part,p=ps[i],last=i===ps.length-1;app.textContent='';
+  if(last)return finishScreen();
+  app.append(whoBar(),h('div',{class:'panel center'},h('div',{class:'big-tick',style:`--c:${p.col}`},'✓'),h('h2',null,p.title+': done!'),
+    P('You can stop here. Everything is saved.','note'),
+    h('div',{class:'row center'},h('button',{class:'btn ghost',type:'button',on:{click:()=>{S.part=null;save();render();}}},'Map'),
+      h('button',{class:'btn',type:'button',on:{click:()=>{S.part=i+1;S.task=0;save();G.part(ps[i+1].title);render();}}},'Next: '+ps[i+1].title+' →'))));}
+function finishScreen(){clearTimers();app.textContent='';window.scrollTo(0,0);
+  if(!S.finished){S.finished=true;save();G.finish();}
+  S.part=null;save();
+  const me=RULES[S.rule],sis=sisterSave(),sr=sis&&RULES[sis.rule];
+  const link=h('a',{class:'btn red big',href:VIDEO,target:'_blank',rel:'noopener noreferrer'},h('span',{svg:'<svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5l12 7-12 7z" fill="#fff"/></svg>'}),'Start the workout');
+  const card=h('div',{class:'vidcard'},h('h3',null,'The 15-minute core workout'),P('Do the **whole** workout together, all 15 minutes. Make a move easier whenever your back lifts, and rest when you need to.'),link,h('p',{class:'note',style:'color:#C9D6EA'},'“Best Core Exercises For Kids”, GVO Kids. Ask a grown-up to put it on the TV, or tap the button.'));
+  const coach=h('div',{class:'coach'},h('span',{svg:ART.ic.whistle}),h('div',null,
+    h('div',null,me?'Coach '+ME()+' watches for: “'+me[0]+'”':'Choose a coaching job in part 4.'),
+    sr?h('div',{class:'note'},'Coach '+SIS()+' watches for: “'+sr[0]+'”'):h('div',{class:'note'},SIS()+' can play too, and choose a coaching job.')));
+  const safety=h('div',{class:'safety'},h('h3',null,'Before you start'),h('ul',null,
+    h('li',null,'A grown-up is nearby.'),
+    h('li',null,'Use a mat or carpet, with space all round you. Have some water handy.'),
+    h('li',null,'Keep breathing. If your back lifts, make the move easier: bend your knees.'),
+    h('li',null,'Shaky, warm muscles are OK. Sharp pain, pain in your back or neck, or feeling dizzy: stop and tell a grown-up.')));
+  const after=h('div',{class:'teach',style:'display:grid;gap:8px'});
+  if(isM()){after.append(P('**After the workout:** tell your grown-up the names of **two** core muscles, and what each one does.'),P('You can type one sentence too, if you like.','note'));
+    const ta=h('textarea',{rows:2,'aria-label':'One sentence, if you like'});ta.value=S.writing.after||'';
+    ta.addEventListener('input',()=>{S.writing.after=ta.value;save();if(ta.value.trim())G.write({prompt:'After the workout: two core muscles and what they do',text:ta.value,game:GAME,part:'Workout time',area:'HPE'});});after.append(ta);}
+  else{after.append(P('**After the workout:** a friend at gymnastics wobbles in her handstands. Write her some advice: which core muscles help, how she should train them, and **why** the rest days matter.'));
+    const ta=h('textarea',{rows:5,'aria-label':'Your advice'});ta.value=S.writing.after||'';
+    ta.addEventListener('input',()=>{S.writing.after=ta.value;save();G.write({prompt:'Advice to a gymnast who wobbles in handstands: which core muscles help, how to train them, why rest days matter',text:ta.value,game:GAME,part:'Workout time',area:'EN'});});after.append(ta);}
+  const wonder=h('div',{class:'teach'},P(isM()?'**Something to notice:** after a week of workouts, does your hollow hold feel steadier?':'**Something to notice:** at gymnastics this week, where do you feel your core working most: handstands, landings, or the beam?'));
+  app.append(whoBar(),h('div',{class:'panel'},h('div',{class:'rungcard'},film(ART.box({hi:ORDER,leaders:false}),'YOUR CORE'),h('div',{style:'display:grid;gap:12px'},
+    h('h2',null,'Ready to work out!'),
+    P(isM()?'Your core is a box of muscles. Workouts make it stronger, a little at a time, with rest days in between.':'Your core is a box of muscles that holds your spine steady. A workout sends the signal; the rest days are when you get stronger.'),
+    coach))),
+    h('div',{style:'height:14px'}),safety,h('div',{style:'height:14px'}),card,h('div',{style:'height:14px'}),after,h('div',{style:'height:14px'}),wonder,
+    h('div',{class:'row center',style:'margin-top:12px'},h('button',{class:'btn ghost',type:'button',on:{click:()=>render()}},'Back to the map')));
+}
+function playTask(){const ps=parts();const p=ps[S.part];if(!p){S.part=null;return home();}
+  if(S.task>=p.tasks.length)S.task=0;G.start(GAME);G.part(p.title);const f=frame();p.tasks[S.task](f);}
+function render(){window.scrollTo(0,0);if(PLAYER==='unknown')return whoScreen();if(S.part==null)return home();playTask();}
+window.WT={state:()=>S,go(part,task){S.part=part;S.task=task||0;save();render();},setEasy(v){S.easy=v;save();render();},parts,ART};
+render();
+
+</script>
+<script src="../../home.js"></script>
+</body>
+</html>
