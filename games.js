@@ -19,6 +19,17 @@ window.PLAYERS = [
 
 window.GAMES = [
   {
+    id: "hammurabis-stone",
+    title: "Hammurabi’s Stone",
+    blurb: "A black stone taller than a grown-up stood in Babylon. Find out what it said, then judge the cases brought before it.",
+    players: ["maggie", "maeve"],
+    subject: "History",
+    source: "Story of the World, Vol. 1, chapter 7: Hammurabi's Code (text pp. 51 to 55). Revision tour (Babylon between the rivers, the stele, four laws), a court of cases and a short recall test, then the whole History Science Theater 3000 film The Code of Hammurabi: Why do we have laws and rules? (8 minutes). Ends by sending each girl to write three things she learned in her history book and do the chapter 7 worksheets (Student Workbook pp. 23 to 26). About 9 minutes of play plus the film",
+    added: "2026-12-02",
+    colour: "#1F4E8C",
+    href: "games/hammurabis-stone/index.html"
+  },
+  {
     id: "missing-day",
     title: "Captain Hale and the Missing Day",
     blurb: "Magellan’s sailors wrote in their diary every day, but came home a day out. Where did the day go?",

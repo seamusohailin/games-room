@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hammurabi's Stone</title>
+<script src="../../results.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --clay:#EFE3CC; --clay2:#E3D1B0; --card:#FFFDF8; --ink:#22201C; --soft:#5E574C; --line:#D9C8A6;
+  --basalt:#24272C; --basalt2:#4B5058; --lapis:#1F4E8C; --lapis-dark:#163866; --gold:#C2902A; --gold-dark:#86621A;
+  --river:#3A84C4; --ok:#2E7D4F; --okbg:#E5F2E9; --bad:#B4462F; --badbg:#FBEAE4;
+  --display:"Fraunces",Georgia,serif; --body:"Lexend","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--clay);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5}
+body.maeve{font-size:20px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold-dark);outline-offset:2px}
+h1,h2{font-family:var(--display);margin:0;color:var(--lapis-dark);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.2rem)}
+h2{font-size:clamp(1.4rem,3.4vw,1.9rem)}
+p{margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 12px;border-bottom:2px dashed var(--line);margin-bottom:18px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--lapis-dark)}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--line)}
+.dot.done{background:var(--gold);border-color:var(--gold)}
+.dot.now{border-color:var(--lapis);background:var(--lapis)}
+.easy{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;min-height:40px}
+.easy.on{border-color:var(--ok);background:var(--okbg)}
+.card{background:var(--card);border-radius:20px;box-shadow:0 6px 22px rgba(60,40,10,.10);padding:22px}
+.stack>*+*{margin-top:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dark)}
+.note{font-size:.88rem;color:var(--soft)}
+.btn{background:var(--lapis);color:#fff;border:0;border-radius:14px;padding:12px 22px;font-weight:600;min-height:52px;box-shadow:0 4px 0 var(--lapis-dark)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--lapis-dark)}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn.gold{background:var(--gold);box-shadow:0 4px 0 var(--gold-dark)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px}
+.opt svg{flex:0 0 auto}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);opacity:.75}
+.opt[disabled]{cursor:default}
+.nums{display:flex;gap:12px;flex-wrap:wrap}
+.num{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 18px;min-width:96px;min-height:72px;font-size:1.6rem;font-weight:700;font-family:var(--display)}
+.num.right{border-color:var(--ok);background:var(--okbg)} .num.wrong{border-color:var(--bad);background:var(--badbg);opacity:.75}
+.fb{border-radius:12px;padding:10px 14px}
+.fb.ok{background:var(--okbg);border-left:5px solid var(--ok)}
+.fb.bad{background:var(--badbg);border-left:5px solid var(--bad)}
+.help{background:none;border:2px dashed var(--gold-dark);color:var(--gold-dark);border-radius:12px;padding:8px 14px;font-weight:600;min-height:44px}
+.helpbox{background:#FFF4D8;border-radius:12px;padding:10px 14px}
+.law{border:3px double var(--basalt2);background:#F7F3EA;border-radius:10px;padding:12px 14px;font-family:var(--display);font-size:1.08rem}
+.law small{display:block;font-family:var(--body);font-size:.78rem;color:var(--soft);margin-top:6px}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.flip{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;min-height:190px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.flip.open{background:var(--basalt);color:#F3EEDF;border-color:var(--basalt);text-align:left;justify-content:flex-start}
+.flip.open .ft{color:#E9C46A}
+.ft{font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--lapis-dark)}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.case{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.case.done{border-color:var(--ok);background:var(--okbg)}
+.case .tick{font-weight:700;color:var(--ok)}
+.tiles{display:flex;gap:10px;flex-wrap:wrap}
+.tile{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 18px;min-height:52px;font-weight:600}
+.blanks{font-family:var(--display);font-size:1.6rem}
+.blank{display:inline-block;min-width:96px;border-bottom:3px solid var(--lapis);text-align:center;margin:0 6px}
+svg text{font-family:var(--body)}
+.hot{cursor:pointer}
+.hot circle.ring{fill:var(--gold);stroke:#fff;stroke-width:3}
+.hot.seen circle.ring{fill:var(--ok)}
+.zone{cursor:pointer}
+.zone circle{fill:rgba(255,255,255,.85);stroke:var(--lapis);stroke-width:3}
+.zone.wrong circle{fill:var(--badbg);stroke:var(--bad)}
+.zone.right circle{fill:var(--okbg);stroke:var(--ok)}
+.video{position:relative;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bar{height:10px;border-radius:5px;background:#E1D6C2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.check{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px;background:#fff;text-align:left;width:100%}
+.check.done{border-color:var(--ok);background:var(--okbg)}
+.check .tk{flex:0 0 34px;height:34px;border-radius:50%;border:2px solid var(--lapis);display:grid;place-items:center;font-weight:700}
+.check.done .tk{background:var(--ok);border-color:var(--ok);color:#fff}
+.pick{display:flex;gap:14px;flex-wrap:wrap}
+.testbar{background:#B4462F;color:#fff;text-align:center;padding:6px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+'use strict';
+const GAME = 'hammurabis-stone';
+const VIDEO = { id:'urNu4TmwC3w', title:'The Code of Hammurabi: why do we have laws and rules? (History Science Theater 3000)', secs:482 };
+
+function h(tag, attrs, ...kids){
+  const ns = ['svg','path','circle','rect','g','text','ellipse','line','polygon','polyline'].includes(tag);
+  const el = ns ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
+  if (attrs) for (const [k,v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'on') { for (const [ev,fn] of Object.entries(v)) el.addEventListener(ev, fn); }
+    else if (k === 'class' && !ns) el.className = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat()) { if (k === null || k === undefined || k === false || k === '') continue; el.append(k.nodeType ? k : document.createTextNode(String(k))); }
+  return el;
+}
+const svg = (vb, w, ...kids) => h('svg', {viewBox:vb, width:w, role:'img'}, ...kids);
+const $app = document.getElementById('app');
+
+/* ---------- player and saved progress ---------- */
+let P = GR.player();
+if (P !== 'maeve' && P !== 'maggie') P = null;
+const isMaeve = () => P === 'maeve';
+let S = null, KEY = null;
+function load(){
+  KEY = GR.key('hammurabis-stone-v1');
+  try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { S = null; }
+  if (!S) S = { part:-1, done:{}, ok:{}, seen:{}, flipped:{}, cases:{}, vidSecs:0, watched:false, ticks:[false,false], easy:false };
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+/* ---------- pictures ---------- */
+function sheep(w){ return svg('0 0 60 44', w||54,
+  h('ellipse',{cx:30,cy:22,rx:20,ry:13,fill:'#fff',stroke:'#8a7e6b','stroke-width':2}),
+  h('circle',{cx:14,cy:14,r:5,fill:'#fff',stroke:'#8a7e6b','stroke-width':2}),h('circle',{cx:44,cy:14,r:5,fill:'#fff',stroke:'#8a7e6b','stroke-width':2}),
+  h('ellipse',{cx:50,cy:22,rx:7,ry:6,fill:'#3b3631'}),
+  h('line',{x1:20,y1:33,x2:20,y2:42,stroke:'#3b3631','stroke-width':3}),h('line',{x1:38,y1:33,x2:38,y2:42,stroke:'#3b3631','stroke-width':3})); }
+function ox(w){ return svg('0 0 70 50', w||60,
+  h('rect',{x:10,y:14,width:40,height:22,rx:10,fill:'#9B6A3C'}),
+  h('ellipse',{cx:56,cy:22,rx:9,ry:8,fill:'#7c522c'}),
+  h('path',{d:'M52 14 q-4 -9 -10 -8 M60 14 q4 -9 10 -8',stroke:'#e9dcc0','stroke-width':3,fill:'none'}),
+  ...[16,24,38,46].map(x=>h('line',{x1:x,y1:34,x2:x,y2:48,stroke:'#5a3b1f','stroke-width':4}))); }
+function dam(w){ return svg('0 0 80 50', w||70,
+  h('rect',{x:0,y:30,width:80,height:20,fill:'#C9B37E'}),
+  h('path',{d:'M0 30 h30 l6 -8 l4 8 h40 v20 h-80z',fill:'#7FB3DE',opacity:.85}),
+  h('rect',{x:30,y:10,width:12,height:22,fill:'#8C6A3F'}),h('path',{d:'M36 10 l-4 10 l6 4',stroke:'#fff','stroke-width':2,fill:'none'}),
+  h('rect',{x:0,y:10,width:30,height:20,fill:'#3A84C4'}),
+  ...[50,60,70].map(x=>h('path',{d:`M${x} 30 v-10 m0 4 l-4 -4 m4 6 l4 -4`,stroke:'#6a8c3a','stroke-width':2,fill:'none'}))); }
+function eye(w){ return svg('0 0 70 40', w||60,
+  h('path',{d:'M4 20 Q35 -6 66 20 Q35 46 4 20z',fill:'#fff',stroke:'#3b3631','stroke-width':3}),
+  h('circle',{cx:35,cy:20,r:9,fill:'#5a7a4a'}),h('circle',{cx:35,cy:20,r:4,fill:'#111'})); }
+function house(w,toppling){ return svg('0 0 70 56', w||60,
+  h('g',{transform: toppling ? 'rotate(-8 35 50)' : ''},
+    h('rect',{x:12,y:22,width:46,height:30,fill:'#D2B48A',stroke:'#8C6A3F','stroke-width':2}),
+    h('rect',{x:30,y:34,width:10,height:18,fill:'#6b4b2a'}),
+    h('rect',{x:8,y:16,width:54,height:7,fill:'#A98656'})),
+  toppling ? h('path',{d:'M58 24 l6 -4 M60 34 l7 -2',stroke:'#B4462F','stroke-width':3}) : null); }
+function person(w,c){ return svg('0 0 40 60', w||36, h('circle',{cx:20,cy:12,r:9,fill:c||'#C08A5B'}), h('path',{d:'M6 58 q2 -34 14 -34 q12 0 14 34z',fill:c?'#555':'#7E5A9B'})); }
+
+/* The map: two rivers, three places to tap */
+function mapSVG(opts){
+  const labels = opts.labels;
+  const g = svg('0 0 400 300', '100%',
+    h('rect',{x:0,y:0,width:400,height:300,fill:'#E8D6AE',rx:16}),
+    h('path',{d:'M300 0 L400 0 L400 210 Q360 150 330 60z',fill:'#CDB487',opacity:.9}),
+    h('path',{d:'M318 300 Q330 262 360 250 Q400 240 400 240 L400 300z',fill:'#7FB3DE'}),
+    h('path',{d:'M58 8 C 80 90, 120 150, 175 190 S 280 255, 330 268',stroke:'#3A84C4','stroke-width':7,fill:'none','stroke-linecap':'round'}),
+    h('path',{d:'M200 6 C 210 80, 270 120, 282 170 S 300 240, 330 268',stroke:'#3A84C4','stroke-width':7,fill:'none','stroke-linecap':'round'}),
+    labels ? h('text',{x:62,y:118,fill:'#1F4E8C','font-size':15,'font-weight':700,transform:'rotate(52 62 118)'},'Euphrates') : null,
+    labels ? h('text',{x:262,y:58,fill:'#1F4E8C','font-size':15,'font-weight':700,transform:'rotate(62 262 58)'},'Tigris') : null,
+    labels ? h('text',{x:340,y:290,fill:'#163866','font-size':12},'the Gulf') : null,
+    labels ? h('text',{x:30,y:240,fill:'#86621A','font-size':13},'desert') : null,
+    labels ? h('text',{x:330,y:40,fill:'#86621A','font-size':13},'hills') : null
+  );
+  if (opts.babylon) g.append(h('g',null, h('rect',{x:196,y:136,width:22,height:16,fill:'#8C6A3F'}),h('rect',{x:200,y:128,width:14,height:9,fill:'#A98656'}),
+    h('text',{x:182,y:170,fill:'#22201C','font-size':15,'font-weight':700},'Babylon')));
+  if (opts.zones) {
+    const Z = [ {id:'west',x:70,y:210}, {id:'between',x:205,y:140}, {id:'east',x:340,y:120} ];
+    Z.forEach((z,i) => {
+      const el = h('g',{class:'zone',role:'button','aria-label':'Place '+(i+1)},
+        h('circle',{cx:z.x,cy:z.y,r:24}), h('text',{x:z.x,y:z.y+7,'text-anchor':'middle','font-size':20,'font-weight':700,fill:'#163866'},'ABC'[i]));
+      el.addEventListener('click', () => opts.zones(z.id, el));
+      g.append(el);
+    });
+  }
+  return g;
+}
+
+/* The stone, with three things to tap */
+function steleSVG(onHot, seen){
+  const wedges = [];
+  for (let r = 0; r < 14; r++) for (let c = 0; c < 9; c++) {
+    const x = 46 + c*13 + (r%2)*5, y = 150 + r*12;
+    wedges.push(h('path',{d:`M${x} ${y} l7 2 l-7 2z`,fill:'#8D939C'}));
+  }
+  const g = svg('0 0 320 360', '100%',
+    h('path',{d:'M30 340 L30 90 Q30 14 100 14 Q170 14 170 90 L170 340 Z',fill:'#24272C'}),
+    h('path',{d:'M40 128 L40 92 Q40 26 100 26 Q160 26 160 92 L160 128 Z',fill:'#353A41'}),
+    /* Shamash seated, with rays */
+    h('rect',{x:112,y:84,width:30,height:40,fill:'#5A6069'}), h('circle',{cx:122,cy:66,r:9,fill:'#6A717B'}),
+    h('path',{d:'M108 80 q14 -6 26 0 l4 30 h-34z',fill:'#6A717B'}),
+    h('path',{d:'M110 74 l-8 -8 M112 70 l-4 -11 M134 74 l8 -8 M132 70 l4 -11',stroke:'#C2902A','stroke-width':2.5}),
+    /* Hammurabi standing */
+    h('circle',{cx:72,cy:58,r:8,fill:'#6A717B'}), h('path',{d:'M62 124 q0 -50 10 -56 q10 6 10 56z',fill:'#6A717B'}),
+    ...wedges,
+    /* a grown-up for scale: the stone is over 2.25 m, a grown-up about 1.75 m */
+    h('g',{transform:'translate(205 105)'}, h('circle',{cx:30,cy:22,r:17,fill:'#C08A5B'}), h('path',{d:'M6 235 q2 -196 24 -200 q22 4 24 200z',fill:'#7E5A9B'})),
+  );
+  const H = [ {id:'picture',x:186,y:56}, {id:'writing',x:100,y:236}, {id:'size',x:236,y:180} ];
+  H.forEach((p,i) => {
+    const el = h('g',{class:'hot'+(seen[p.id]?' seen':''),role:'button','aria-label':'Look closer '+(i+1)},
+      h('circle',{class:'ring',cx:p.x,cy:p.y,r:17}), h('text',{x:p.x,y:p.y+6,'text-anchor':'middle','font-size':17,'font-weight':700,fill:'#fff'}, seen[p.id]?'✓':String(i+1)));
+    el.addEventListener('click', () => onHot(p.id));
+    g.append(el);
+  });
+  return g;
+}
+
+/* ---------- a question with help and feedback ---------- */
+/* q: {id, item, concept, prompt, kind:'opts'|'nums'|'map'|'tiles', options:[{t, ok, why, icon}], hints:[reminder, hint, worked], right} */
+function question(q, onDone){
+  const box = h('div',{class:'stack'});
+  if (S.ok[q.id]) { box.append(h('div',{class:'fb ok'}, h('b',null,'Done. '), q.right)); setTimeout(onDone,0); return box; }
+  const rec = GR.ask({item:q.item, concept:q.concept, area:'HSS'});
+  let hintN = 0, finished = false;
+  const fb = h('div'); const helpBox = h('div',{class:'stack'});
+  const helpBtn = h('button',{class:'help',type:'button'},'I need a clue');
+  helpBtn.addEventListener('click', () => {
+    if (hintN >= q.hints.length) return;
+    rec.hint();
+    const label = ['Remember: ','Clue: ','Here’s how: '][hintN];
+    helpBox.append(h('div',{class:'helpbox'}, h('b',null,label), q.hints[hintN]));
+    hintN++; if (hintN >= q.hints.length) helpBtn.disabled = true;
+  });
+  function right(){ finished = true; rec.done(); S.ok[q.id] = true; save();
+    fb.replaceChildren(h('div',{class:'fb ok'}, h('b',null,'Yes! '), q.right));
+    helpBtn.hidden = true; onDone(); }
+  function wrong(opt){ rec.miss(opt.t);
+    fb.replaceChildren(h('div',{class:'fb bad'}, h('b',null,'Not quite. '), opt.why || 'Have another look, and try again.')); }
+  let opts = q.options || [];
+  if (isMaeve() && S.easy && opts.length > 2) { const r = opts.find(o=>o.ok); const w = opts.find(o=>!o.ok); opts = q.kind==='nums' ? [w, r].sort((a,b)=>Number(a.t)-Number(b.t)) : [r, w].sort(() => (q.id.length % 2 ? 1 : -1)); }
+  let body;
+  if (q.kind === 'nums') {
+    body = h('div',{class:'nums'}, opts.map(o => { const b = h('button',{class:'num',type:'button'}, o.t);
+      b.addEventListener('click', () => { if (finished) return; if (o.ok) { b.classList.add('right'); right(); } else { b.classList.add('wrong'); b.disabled = true; wrong(o); } }); return b; }));
+  } else if (q.kind === 'map') {
+    body = mapSVG({labels:q.labels, zones:(id, el) => { if (finished) return; if (id === 'between') { el.classList.add('right'); right(); }
+      else { el.classList.add('wrong'); wrong({t:id, why: id==='west' ? 'That’s out in the desert, west of the Euphrates. Babylon was in the land between the two rivers.' : 'That’s east of the Tigris, towards the hills. Babylon was in the land between the two rivers.'}); } }});
+  } else if (q.kind === 'tiles') {
+    const picked = [];
+    const blanks = [h('span',{class:'blank'},' '), h('span',{class:'blank'},' ')];
+    const line = h('div',{class:'blanks'}, 'An', blanks[0], 'for an', blanks[1]);
+    let tilesList = q.tiles; if (isMaeve() && S.easy) tilesList = tilesList.slice(0,2);
+    const tiles = h('div',{class:'tiles'}, tilesList.map(t => { const b = h('button',{class:'tile',type:'button'}, t);
+      b.addEventListener('click', () => { if (finished || picked.length >= 2) return; blanks[picked.length].textContent = t; picked.push(t);
+        if (picked.length === 2) { if (picked[0]===q.answer && picked[1]===q.answer) right();
+          else { wrong({t:picked.join(' / '), why:q.tileWhy}); setTimeout(() => { picked.length = 0; blanks.forEach(x=>x.textContent=' '); }, 900); } } }); return b; }));
+    body = h('div',{class:'stack'}, line, tiles);
+  } else {
+    body = h('div',{class:'opts'}, opts.map(o => { const b = h('button',{class:'opt',type:'button'}, o.icon ? o.icon() : null, h('span',null,o.t));
+      b.addEventListener('click', () => { if (finished) return; if (o.ok) { b.classList.add('right'); right(); } else { b.classList.add('wrong'); b.disabled = true; wrong(o); } }); return b; }));
+  }
+  box.append(h('p',{style:'font-weight:600'}, q.prompt), body, fb, helpBox, helpBtn);
+  return box;
+}
+
+/* ---------- the content ---------- */
+const M = () => isMaeve();
+const LAWS = () => M() ? [
+  {id:'dam', title:'The broken dam', icon:dam, text:'If a farmer is too lazy to keep his dam strong, and it breaks and floods the fields, he must pay for the ruined grain.'},
+  {id:'ox', title:'The borrowed oxen', icon:ox, text:'If someone borrows oxen for pay and kills them by being cruel, he must give the owner oxen for oxen.'},
+  {id:'eye', title:'The eye', icon:eye, text:'If a man puts out another man’s eye, his own eye shall be put out. “An eye for an eye.”'},
+  {id:'sheep', title:'The temple sheep', icon:sheep, text:'If someone steals a sheep that belongs to the temple, he must pay back thirty sheep.'}
+] : [
+  {id:'dam', title:'The broken dam (law 53)', icon:dam, text:'If a man is too lazy to keep his dam in good order, and it breaks and floods the fields, he must make up for the ruined grain, even if he has to be sold to pay for it.'},
+  {id:'sheep', title:'The temple sheep (law 8)', icon:sheep, text:'If someone steals cattle or sheep that belong to a god (the temple) or to the court, he must pay back thirty times as much.'},
+  {id:'eye', title:'The eye (law 196)', icon:eye, text:'“If a man put out the eye of another man, his eye shall be put out.” An eye for an eye.'},
+  {id:'builder', title:'The builder (law 229)', icon:house, text:'If a builder builds a house badly, and it falls down and kills the owner, the builder shall be put to death.'}
+];
+
+const CASES = () => M() ? [
+  {id:'c-dam', who:'A farmer', icon:dam, story:'Nabu never fixed the cracks in his dam. It broke, and water washed away his neighbour’s barley.',
+   q:{item:'Court: the broken dam', concept:'Applying Hammurabi’s laws to a case', prompt:'What does the law on the stone say Nabu must do?',
+      options:[{t:'Pay for the ruined barley',ok:true},{t:'Nothing. It was an accident',why:'The law says a lazy farmer whose dam breaks must make up for the ruined grain.'},{t:'The neighbour must fix the dam',why:'It was Nabu’s dam, and Nabu’s job to keep it strong.'}],
+      hints:['Think of the card with the broken dam.','The neighbour lost his barley. Who should make up for it?','The law says: he must pay for the ruined grain. So Nabu pays for the barley.'],
+      right:'Nabu must pay for his neighbour’s barley, because his lazy dam ruined it.'}},
+  {id:'c-ox', who:'An ox owner', icon:ox, story:'Ili lent his two oxen, for pay, to a man who beat them so cruelly that they died.',
+   q:{item:'Court: the borrowed oxen', concept:'Applying Hammurabi’s laws to a case', prompt:'What must the man give Ili?',
+      options:[{t:'Two oxen',ok:true,icon:()=>ox(46)},{t:'Just say sorry',why:'Saying sorry doesn’t give Ili his oxen back. The law says oxen for oxen.'},{t:'One sheep',why:'A sheep isn’t the same as two oxen. The law says oxen for oxen.'}],
+      hints:['Think of the card with the oxen.','The law says “oxen for ___”.','Oxen for oxen: two oxen died, so he gives Ili two oxen.'],
+      right:'Two oxen. Oxen for oxen.'}},
+  {id:'c-eye', who:'A hurt man', icon:eye, story:'In a fight, a man put out Ashur’s eye.',
+   q:{item:'Court: an eye for an eye', concept:'Eye for an eye', kind:'tiles', prompt:'Finish the saying from Hammurabi’s stone. Tap two words.', tiles:['eye','hand','sheep'], answer:'eye',
+      tileWhy:'Ashur lost an eye. Try the saying again.',
+      hints:['Think of the card with the eye.','What did Ashur lose?','An EYE for an EYE: the man who did it loses his own eye.'],
+      right:'An eye for an eye. The punishment matched the harm.'}},
+  {id:'c-sheep', who:'A temple priest', icon:sheep, story:'A thief stole one sheep from the temple.',
+   q:{item:'Court: the temple sheep', concept:'Applying Hammurabi’s laws to a case', kind:'nums', prompt:'How many sheep must the thief pay back?',
+      options:[{t:'1',why:'Hammurabi’s law asks for much more than that for a temple sheep.'},{t:'2',why:'More than that! Think of the sheep card.'},{t:'30',ok:true}],
+      hints:['Think of the sheep card.','It was a big number, more than ten.','Thirty! One stolen temple sheep means paying back 30 sheep.'],
+      right:'Thirty sheep for one! Stealing from the temple was very serious in Babylon.'}}
+] : [
+  {id:'c-sheep', who:'A temple priest', icon:sheep, story:'A thief stole two sheep from the temple of Shamash.',
+   q:{item:'Court: two temple sheep', concept:'Applying Hammurabi’s laws to a case', kind:'nums', prompt:'How many sheep must the thief pay back?',
+      options:[{t:'2',why:'That would only return what he took. For temple animals the law asks for thirty times as much.'},{t:'30',why:'Thirty times as much as what he stole, and he stole two.'},{t:'60',ok:true},{t:'20',why:'Check the law: thirty times as much.'}],
+      hints:['Think of law 8, the temple sheep.','Thirty times as much as he stole.','2 sheep × 30 = 60 sheep.'],
+      right:'60 sheep: thirty times the two he stole.'}},
+  {id:'c-dam', who:'A farmer', icon:dam, story:'Nabu never mended his dam. It broke, the water flooded his neighbours’ fields, and their barley was ruined. Nabu has no money.',
+   q:{item:'Court: the broken dam, no money', concept:'Applying Hammurabi’s laws to a case', prompt:'What does law 53 say happens?',
+      options:[{t:'He is sold for money, and the money makes up for the ruined grain',ok:true},{t:'Nothing, because he has no money',why:'Law 53 doesn’t let him off. It says he can be sold to pay for the grain.'},{t:'The neighbours must share the loss',why:'The law puts the cost on the man whose dam broke.'}],
+      hints:['Think of the dam card.','The law goes on: “even if he has to…”','He can be sold for money, and that money makes up for the ruined grain.'],
+      right:'Hammurabi’s law was hard: the man is sold, and the money replaces the grain.'}},
+  {id:'c-wall', who:'A homeowner', icon:()=>house(60,true), story:'A builder hasn’t finished Belessunu’s house yet, but its walls are already leaning and about to fall. Nobody has been hurt.',
+   q:{item:'Court: predict the leaning-wall law', concept:'Predicting from Hammurabi’s laws', prompt:'You know law 229, about a house that falls and kills its owner. Predict: what did the stone say about walls that are only leaning?',
+      options:[{t:'The builder must make the walls solid, paying for it himself',ok:true},{t:'Belessunu must pay to fix them',why:'Think about who the builder laws hold responsible for bad building.'},{t:'Nothing, because nobody was hurt',why:'Hammurabi’s laws cared about bad work even before anyone was hurt. Think about who was responsible.'},{t:'The builder is put to death',why:'That was for a house that fell and killed the owner. Here no one is hurt yet, so the law asks something smaller.'}],
+      hints:['Who is responsible when a house is built badly?','No one is hurt, so it won’t be the harshest punishment. But someone must fix it.','Law 233 says the builder must make the walls solid “from his own means”: at his own cost.'],
+      right:'Law 233 says exactly that: the builder must make the walls solid at his own cost. Good prediction.'}},
+  {id:'c-eye', who:'Two hurt men', icon:eye, story:'Two men lost an eye in fights. One was a rich man. The other was a commoner, an ordinary poorer man. Read what the stone says about each:',
+   lawBox:['Law 196: if a man puts out another man’s eye, his own eye shall be put out.','Law 198: if he puts out the eye of a commoner, he pays a set amount of money instead.'],
+   q:{item:'Court: was it the same for everyone?', concept:'Was the law the same for everyone', prompt:'What do these two laws show about Hammurabi’s laws?',
+      options:[{t:'The punishment depended on who was hurt',ok:true},{t:'Everyone got exactly the same punishment',why:'Compare the two laws: one punishment is an eye, the other is money.'},{t:'Only the king had to obey them',why:'These laws are about ordinary people hurting each other.'}],
+      hints:['Compare the two punishments.','Who was hurt in each law?','Hurting a richer man cost an eye; hurting a commoner cost money. So it depended on who was hurt.'],
+      right:'Yes. The laws were written for all to see, but they weren’t the same for everyone: rank mattered in Babylon.'}}
+];
+
+const RECALL = () => {
+  const list = [
+    {id:'r-map', item:'Remember: where was Babylon (no labels)', concept:'Where Babylon was', kind:'map', labels:false, prompt:'No labels now. Tap the place where Babylon was.',
+     hints:['Remember the two rivers.','Babylon was in the land between them.','Tap the circle between the two rivers.'], right:'Babylon was in Mesopotamia, between the Tigris and the Euphrates.'},
+    {id:'r-top', item:'Remember: the picture at the top of the stone', concept:'Hammurabi’s stone', prompt:'Who stands with Hammurabi in the picture at the top of the stone?',
+     options:[{t:'Shamash, the sun god',ok:true},{t:'A pharaoh of Egypt',why:'Pharaohs ruled Egypt. This stone is from Babylon.'},{t:'Sargon',why:'Sargon was a king from chapter 5, long before Hammurabi.'}],
+     hints:['Think of the rays coming from his shoulders.','The Babylonians believed he was the god of justice.','It’s Shamash, the sun god.'], right:'Shamash, the sun god. The Babylonians believed he was the god of justice.'},
+    {id:'r-why', item:'Remember: why the laws were set up in stone for all to see', concept:'Why laws were written where all could see', prompt:'Why did Hammurabi put his laws on a stone where people could see it?',
+     options:[{t:'So everyone could know the laws',ok:true},{t:'To decorate the city',why:'It was more than a decoration. It was covered in laws.'},{t:'So only the king could read them',why:'It stood where everyone could come and see it.'}],
+     hints:['Think about who came to stand in front of it.','Laws written down can’t be changed by whoever is in charge that day.','So that everyone could know the laws.'], right:'So everyone could know the laws, and the strong couldn’t harm the weak.'}
+  ];
+  if (!M()) list.push(
+    {id:'r-weak', item:'Remember: what Hammurabi wanted to stop', concept:'Why laws were written where all could see', prompt:'At the start of the stone, Hammurabi says his laws are “so that the strong should not…”',
+     options:[{t:'…harm the weak',ok:true},{t:'…grow too rich',why:'Not quite. It was about people being hurt or treated unfairly.'},{t:'…travel to other cities',why:'Not this one. Think about the strong and the weak.'}],
+     hints:['The strong and the ___.','What could a strong person do to a weak one?','“So that the strong should not harm the weak.”'], right:'“So that the strong should not harm the weak.”'},
+    {id:'r-script', item:'Remember: the writing on the stone', concept:'Cuneiform writing', prompt:'What kind of writing are the laws carved in?',
+     options:[{t:'Cuneiform',ok:true},{t:'Hieroglyphs',why:'Hieroglyphs were Egypt’s writing.'},{t:'Our alphabet',why:'Our alphabet came much later.'}],
+     hints:['You met it in chapter 3.','Wedge-shaped marks.','Cuneiform, the wedge-shaped writing of Mesopotamia.'], right:'Cuneiform, the wedge-shaped writing you met in chapter 3.'}
+  );
+  return list;
+};
+
+/* ---------- parts ---------- */
+const PARTS = [
+  {id:'city', name:'The city'}, {id:'stone', name:'The stone'}, {id:'laws', name:'The laws'},
+  {id:'court', name:'The court'}, {id:'remember', name:'Remember'}, {id:'film', name:'The film'}, {id:'book', name:'Your book'}
+];
+let started = false;
+function go(i){ S.part = i; save(); render(); window.scrollTo(0,0); }
+function partDone(id){ if (!S.done[id]) { S.done[id] = true; save(); } GR.partDone(PARTS.find(p=>p.id===id).name); }
+function nextBtn(label, i){ return h('button',{class:'btn gold',type:'button',on:{click:()=>go(i)}}, label); }
+
+function topbar(){
+  const dots = h('div',{class:'dots','aria-label':'Progress'}, PARTS.map((p,i) => h('span',{class:'dot'+(S.done[p.id]?' done':'')+(S.part===i?' now':''),title:p.name})));
+  const kids = [h('div',{class:'brand'},'Hammurabi’s Stone'), dots];
+  if (M()) { const e = h('button',{class:'easy'+(S.easy?' on':''),type:'button'}, S.easy ? '✓ Easier is on' : 'Make it easier');
+    e.addEventListener('click', () => { S.easy = !S.easy; save(); render(); }); kids.push(e); }
+  return h('div',{class:'top'}, ...kids);
+}
+
+function render(){
+  stopClock();
+  document.body.classList.toggle('maeve', M());
+  const view = [];
+  if (!P) { $app.replaceChildren(...view, pickPlayer()); return; }
+  if (S.part < 0) { $app.replaceChildren(...view, intro()); return; }
+  const p = PARTS[S.part];
+  if (!started) { GR.start(GAME); started = true; }
+  GR.part(p.name);
+  const fn = {city, stone, laws, court, remember, film, book}[p.id];
+  $app.replaceChildren(...view, topbar(), fn());
+}
+
+function pickPlayer(){
+  return h('div',{class:'card stack',style:'margin-top:30px;text-align:center'}, h('h2',null,'Who is playing?'),
+    h('div',{class:'pick',style:'justify-content:center'},
+      h('button',{class:'btn',type:'button',style:'background:#E2557A;box-shadow:0 4px 0 #a33a58',on:{click:()=>setP('maggie')}},'Maggie'),
+      h('button',{class:'btn',type:'button',style:'background:#16A08F;box-shadow:0 4px 0 #0c6b5f',on:{click:()=>setP('maeve')}},'Maeve')));
+}
+function setP(p){ P = p; try { sessionStorage.setItem('gamesroom-player', p); } catch(e){} load(); render(); }
+
+function intro(){
+  const resume = S.part >= 0;
+  return h('div',{class:'card stack',style:'margin-top:24px'},
+    h('div',{class:'eyebrow'},'Story of the World, chapter 7'),
+    h('h1',null,'Hammurabi’s Stone'),
+    steleMini(),
+    M() ? h('p',null,'A giant black stone stood in Babylon. It was covered in tiny marks. People came to stand in front of it. What did it say?')
+        : h('p',null,'In Babylon stood a black stone taller than a grown-up, covered top to bottom in tiny wedge-shaped marks. People came to stand in front of it. What was written on it, and why would a king want everyone to see it?'),
+    h('p',{class:'note'}, M() ? 'Seven short parts, then a film. You can stop any time. Your place is saved.' : 'Seven short parts, including an 8-minute film. You can stop any time and your place is saved.'),
+    h('button',{class:'btn gold',type:'button',on:{click:()=>go(resume ? S.part : 0)}}, 'Begin'));
+}
+function steleMini(){ return h('div',{style:'max-width:150px'}, svg('0 0 200 340','100%', h('path',{d:'M30 330 L30 90 Q30 14 100 14 Q170 14 170 90 L170 330 Z',fill:'#24272C'}),
+  ...Array.from({length:12}, (_,r) => Array.from({length:8}, (_,c) => h('path',{d:`M${48+c*14+(r%2)*5} ${140+r*14} l8 2 l-8 2z`,fill:'#8D939C'}))).flat(),
+  h('path',{d:'M110 74 l-8 -8 M112 70 l-4 -11 M134 74 l8 -8 M132 70 l4 -11',stroke:'#C2902A','stroke-width':3}))); }
+
+/* Part 1: the city */
+function city(){
+  const out = h('div',{class:'stack'});
+  const q = {id:'p-map', item:'Place Babylon (labels showing)', concept:'Where Babylon was', kind:'map', labels:true,
+    prompt: 'Tap the circle where Babylon belongs: in the land between the two rivers.',
+    hints:['Find the two blue rivers.','The Tigris is on the right, the Euphrates on the left.','Tap circle B, between them.'],
+    right:'That’s where Babylon was: in Mesopotamia, the land between the rivers.'};
+  const next = h('div');
+  out.append(
+    h('div',{class:'card stack',style:'max-width:640px'}, h('div',{class:'eyebrow'},'Part 1 · The city'), h('h2',null,'Long ago in Babylon'),
+      M() ? h('p',null,'Nearly 4,000 years ago, ', h('b',null,'Hammurabi'),' was king of ', h('b',null,'Babylon'),'.')
+          : h('p',null,'Nearly 4,000 years ago, ', h('b',null,'Hammurabi'),' was king of the city of ', h('b',null,'Babylon'),'. He ruled from about 1792 to 1750 BC and made Babylon the centre of a large kingdom.'),
+      M() ? h('p',null,'Babylon was in ', h('b',null,'Mesopotamia'),': the land between two rivers, the ', h('b',null,'Tigris'),' and the ', h('b',null,'Euphrates'),'.')
+          : h('p',null,'Babylon stood on the Euphrates in ', h('b',null,'Mesopotamia'),', “the land between the rivers”: the Tigris and the Euphrates. It’s the same land where Sargon built his empire in chapter 5.'),
+      question(q, () => { partDone('city'); next.replaceChildren(nextBtn('Next: the stone', 1)); }), next));
+  return out;
+}
+
+/* Part 2: the stone */
+function stone(){
+  const facts = {
+    picture: M() ? ['The picture at the top','King Hammurabi stands in front of ', h('b',null,'Shamash'),', the sun god. See the rays? The Babylonians believed Shamash was the god of justice: of what is fair.']
+                 : ['The picture at the top','Hammurabi stands before ', h('b',null,'Shamash'),', the sun god, shown with rays rising from his shoulders. The Babylonians believed Shamash was the god of justice. The picture shows the king receiving the right to judge.'],
+    writing: M() ? ['The tiny marks','These are Hammurabi’s ', h('b',null,'laws'),', carved in ', h('b',null,'cuneiform'),': the wedge writing from chapter 3.']
+                 : ['The writing','Below the picture are Hammurabi’s laws, ', h('b',null,'282'),' of them, carved in ', h('b',null,'cuneiform'),', the wedge-shaped writing you met in chapter 3.'],
+    size: M() ? ['How big?','The stone is black and ', h('b',null,'taller than a grown-up'),'.']
+              : ['How big?','The black stone is ', h('b',null,'over 2.25 metres'),' tall: taller than any grown-up.']
+  };
+  const panel = h('div',{class:'stack'});
+  const after = h('div',{class:'stack'});
+  function showFact(id){
+    S.seen[id] = true; save();
+    const f = facts[id];
+    panel.replaceChildren(h('div',{class:'law'}, h('b',null,f[0]), h('div',null,...f.slice(1))));
+    pic.replaceChildren(steleSVG(showFact, S.seen));
+    if (['picture','writing','size'].every(k => S.seen[k])) finishStone();
+  }
+  function finishStone(){
+    if (after.childNodes.length) return;
+    after.append(h('div',{class:'card stack',style:'background:#F6EEDC'},
+      h('h2',null,'Why put it where everyone could see?'),
+      M() ? h('p',null,'So that ', h('b',null,'everyone could know the laws'),'. Hammurabi wrote that he wanted to stop the strong from hurting the weak.')
+          : h('p',null,'So that ', h('b',null,'everyone could know the laws'),'. At the start of the stone, Hammurabi says his laws are “so that the strong should not harm the weak”.'),
+      M() ? null : h('p',{class:'note'},'Quoted from the stone’s opening, in L. W. King’s translation (1910).'),
+      M() ? null : h('p',null,'Did you know? Nearly 600 years later an enemy king carried the stone off to Susa, in what is now Iran. It was dug up there in 1902 and is now in the Louvre museum in Paris.'),
+      nextBtn('Next: the laws', 2)));
+    partDone('stone');
+  }
+  const pic = h('div',null, steleSVG(showFact, S.seen));
+  panel.append(h('p',null, M() ? 'Tap the three gold circles.' : 'Tap the three gold circles to look closer.'));
+  const out = h('div',{class:'stack'}, h('div',{class:'grid2'},
+    h('div',{class:'card stack'}, h('div',{class:'eyebrow'},'Part 2 · The stone'), h('h2',null,'A stone covered in laws'), panel),
+    h('div',{class:'card'}, pic)), after);
+  if (['picture','writing','size'].every(k => S.seen[k])) setTimeout(finishStone, 0);
+  return out;
+}
+
+/* Part 3: the laws (teaching cards) */
+function laws(){
+  const list = LAWS();
+  const next = h('div');
+  function check(){ if (list.every(l => S.flipped[l.id])) { partDone('laws'); next.replaceChildren(h('p',null, M() ? 'Now the cards go away. Can you remember them?' : 'Next, the cards are put away and people bring you their cases.'), nextBtn('Go to the court', 3)); } }
+  const cards = list.map(l => {
+    const b = h('button',{class:'flip'+(S.flipped[l.id]?' open':''),type:'button'});
+    function draw(){ b.replaceChildren(...(S.flipped[l.id] ? [h('div',{class:'ft'},l.title), h('p',null,l.text)] : [l.icon(70), h('div',{class:'ft'},l.title), h('p',{class:'note'},'Tap to read the law')])); }
+    b.addEventListener('click', () => { S.flipped[l.id] = true; save(); b.classList.add('open'); draw(); check(); });
+    draw(); return b;
+  });
+  setTimeout(check, 0);
+  return h('div',{class:'card stack'}, h('div',{class:'eyebrow'},'Part 3 · The laws'),
+    h('h2',null, M() ? 'Four of Hammurabi’s laws' : 'Four laws from the stone'),
+    h('p',null, M() ? 'Tap each card to read it.' : 'Tap each card. Notice how each punishment fits the harm done. You will need these in the court.'),
+    h('div',{class:'flips'}, cards), M() ? null : h('p',{class:'note'},'Law numbers are the numbers scholars give each law on the stone. Law 196 is quoted from L. W. King’s translation (1910); the others are in our own words.'),
+    next);
+}
+
+/* Part 4: the court (test, choose the order) */
+function court(){
+  const list = CASES();
+  const wrap = h('div',{class:'stack'});
+  function menu(){
+    const all = list.every(c => S.cases[c.id]);
+    wrap.replaceChildren(h('div',{class:'card stack'}, h('div',{class:'eyebrow'},'Part 4 · The court'),
+      h('h2',null, M() ? 'People need your help' : 'Cases at the stone'),
+      h('p',null, all ? 'Every case is judged.' : (M() ? 'Who will you help first? Tap a person.' : 'People have brought their problems to the stone. The law cards are put away. Choose which case to hear first.')),
+      h('div',{class:'cases'}, list.map(c => h('button',{class:'case'+(S.cases[c.id]?' done':''),type:'button',on:{click:()=>open(c)}},
+        c.icon(64), h('b',null,c.who), S.cases[c.id] ? h('span',{class:'tick'},'✓ Judged') : null))),
+      all ? nextBtn('Next: remember', 4) : null));
+    if (all) partDone('court');
+  }
+  function open(c){
+    const next = h('div');
+    const q = Object.assign({id:c.id}, c.q);
+    wrap.replaceChildren(h('div',{class:'card stack'}, h('div',{class:'eyebrow'},'Part 4 · The court'),
+      h('div',{class:'row',style:'display:flex;gap:14px;align-items:center'}, c.icon(80), h('h2',null,c.who)),
+      h('p',null,c.story),
+      c.lawBox ? h('div',{class:'stack'}, c.lawBox.map(t => h('div',{class:'law'},t))) : null,
+      question(q, () => { S.cases[c.id] = true; save(); next.replaceChildren(h('button',{class:'btn gold',type:'button',on:{click:menu}},'Back to the court')); }),
+      next));
+    window.scrollTo(0,0);
+  }
+  menu();
+  return wrap;
+}
+
+/* Part 5: remember (test, answers hidden) */
+function remember(){
+  const list = RECALL();
+  let i = 0; while (i < list.length && S.ok[list[i].id]) i++;
+  const wrap = h('div',{class:'card stack'});
+  function show(){
+    if (i >= list.length) { partDone('remember'); wrap.replaceChildren(h('div',{class:'eyebrow'},'Part 5 · Remember'), h('h2',null,'All remembered!'),
+      h('p',null, M() ? 'Now watch a film about Hammurabi’s laws.' : 'Now a film that asks why we have laws at all.'), nextBtn('Next: the film', 5)); return; }
+    const q = list[i]; const next = h('div');
+    wrap.replaceChildren(h('div',{class:'eyebrow'},`Part 5 · Remember · ${i+1} of ${list.length}`),
+      question(q, () => next.replaceChildren(h('button',{class:'btn gold',type:'button',on:{click:()=>{ i++; show(); }}}, i+1 < list.length ? 'Next question' : 'Finish'))), next);
+  }
+  show();
+  return wrap;
+}
+
+/* Part 6: the film (whole video) */
+let clock = null;
+function stopClock(){ if (clock) { clearInterval(clock); clock = null; save(); } }
+function film(){
+  const need = GR.testing() ? 0 : VIDEO.secs - 15;
+  const src = `https://www.youtube-nocookie.com/embed/${VIDEO.id}?rel=0&playsinline=1&modestbranding=1&start=0`;
+  const barI = h('i'); const barNote = h('p',{class:'note'});
+  const done = h('button',{class:'btn gold',type:'button',disabled: !(S.watched || S.vidSecs >= need)}, 'I’ve watched the whole film');
+  done.addEventListener('click', () => { S.watched = true; save(); partDone('film'); go(6); });
+  function tick(){ const f = Math.min(1, S.vidSecs / Math.max(1, need)); barI.style.width = (f*100).toFixed(0)+'%';
+    barNote.textContent = f >= 1 ? 'Ready when you’ve reached the end.' : 'This button wakes up once the film’s running time has passed.'; if (f >= 1) done.disabled = false; }
+  if (!S.watched) { tick(); clock = setInterval(() => { if (document.visibilityState === 'visible') { S.vidSecs++; if (S.vidSecs % 5 === 0) save(); tick(); } }, 1000); }
+  return h('div',{class:'stack'},
+    h('div',{class:'card stack'}, h('div',{class:'eyebrow'},'Part 6 · The film'),
+      h('h2',null,'Why do we have laws?'),
+      h('p',null, M() ? 'Watch the whole film, from the very start to the end. It is 8 minutes long.' : 'Watch the whole film, from the start to the end (about 8 minutes).'),
+      h('div',{class:'helpbox'}, h('b',null, M() ? 'Listen for: ' : 'Watch for: '), M() ? 'why do people need rules?' : 'what is the difference between a rule and a law?'),
+      h('p',null, h('b',null,'While you watch, think: '), 'what are the three most important things I’m learning?')),
+    h('div',{class:'video'}, h('iframe',{src, title:VIDEO.title, allow:'encrypted-media; picture-in-picture; fullscreen', allowfullscreen:true, referrerpolicy:'strict-origin-when-cross-origin'})),
+    h('div',{class:'card stack'}, S.watched ? null : h('div',{class:'bar'}, barI), S.watched ? null : barNote,
+      S.watched ? nextBtn('Next: your book', 6) : done));
+}
+
+/* Part 7: book and worksheets */
+function book(){
+  if (!S.done.book) { partDone('book'); GR.finish(); }
+  const items = M() ? [
+    ['In your history book, write the ', h('b',null,'three main things'),' you learned from the film.', h('br'), h('span',{class:'note'},'Three short sentences are plenty. Say them out loud to Mum or Dad first.')],
+    ['Do your ', h('b',null,'chapter 7 worksheets'),' from your folder.']
+  ] : [
+    ['In your history book, write the ', h('b',null,'three main things'),' you learned from the film. Write each one as a full sentence.'],
+    ['Complete your ', h('b',null,'chapter 7 worksheets'),' from your folder.']
+  ];
+  const list = h('div',{class:'stack'});
+  function draw(){ list.replaceChildren(...items.map((it,k) => { const b = h('button',{class:'check'+(S.ticks[k]?' done':''),type:'button'}, h('span',{class:'tk'}, S.ticks[k]?'✓':String(k+1)), h('div',null,...it));
+    b.addEventListener('click', () => { S.ticks[k] = !S.ticks[k]; save(); draw(); }); return b; })); }
+  draw();
+  return h('div',{class:'card stack'}, h('div',{class:'eyebrow'},'Part 7 · Your book'),
+    h('h2',null,'Now, away from the screen'),
+    list,
+    h('p',{class:'note'},'Tap each one when it’s done.'),
+    h('div',{class:'helpbox'}, h('b',null,'Tell a grown-up: '), M() ? 'which of Hammurabi’s laws would you most like to have today, and which would you not?' : 'was Hammurabi’s stone fair? Give one reason from the laws you judged.'),
+    h('p',null,'Well done, judge. You’ve finished Hammurabi’s Stone.'));
+}
+
+if (P) load();
+render();
+</script>
+<script src="../../home.js"></script>
+</body>
+</html>
