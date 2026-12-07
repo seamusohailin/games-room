@@ -19,6 +19,17 @@ window.PLAYERS = [
 
 window.GAMES = [
   {
+    id: "wedding-in-athens",
+    title: "A Wedding in Athens",
+    blurb: "Eleni’s family is gathering in Athens from the mountains and the islands. Find out how the land of Greece shapes where its people live.",
+    players: ["maggie"],
+    subject: "Geography",
+    source: "Exploring Europe, Lesson 5: A Wedding in Athens, Greece (ebook pp. 23 to 26; bundle pp. 19 to 23). Opens with the whole Geodiode film Greece: Geography, Economy & Culture (23 minutes) and the reading, then about 10 minutes of revision (seas, Crete, Athens, Olympus, why Greeks live by the sea, rivers, island water, wedding customs, climate) and a fresh island puzzle. Ends with the printed Map Work and her three most interesting things written in her workbook",
+    added: "2026-12-07",
+    colour: "#1D5A9E",
+    href: "games/wedding-in-athens/index.html"
+  },
+  {
     id: "compass-rose",
     title: "Captain Hale’s Compass Rose",
     blurb: "A wave shook the letters off the ship’s compass. Fix it, then steer for the treasure.",
