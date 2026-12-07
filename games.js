@@ -19,6 +19,17 @@ window.PLAYERS = [
 
 window.GAMES = [
   {
+    id: "compass-rose",
+    title: "Captain Hale’s Compass Rose",
+    blurb: "A wave shook the letters off the ship’s compass. Fix it, then steer for the treasure.",
+    players: ["maeve"],
+    subject: "Geography",
+    source: "Earth is Our Home, Lesson 13: The Points of a Compass (Earth pp. 33 to 34; My Earth Notebook p. 18). The four cardinal points, the four in-between points, 90 degrees in each quarter, why the needle swings the other way when you turn, steering by the needle, finding north from a noon shadow (return item), and a 32-point compass rose. About 8 minutes of play in five parts, then she writes three things she learned and tells them to Mum",
+    added: "2026-12-07",
+    colour: "#B5651D",
+    href: "games/compass-rose/index.html"
+  },
+  {
     id: "wobbly-tower",
     title: "The Wobbly Tower",
     blurb: "Your spine is a wobbly stack of bones. Find the muscles that hold it steady, then do a core workout together.",

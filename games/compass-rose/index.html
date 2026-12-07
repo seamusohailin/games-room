@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Captain Hale's Compass Rose</title>
+<script src="../../results.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fraunces:opsz,wght@9..144,700&display=swap">
+<style>
+/* Captain Hale's Compass Rose (Earth is Our Home, Lesson 13: The Points of a Compass).
+   Pictures and moves first, one short line of text per step. Maeve's teal for every action. */
+:root{
+  --bg:#10263a; --bg-deep:#091726; --glow:#f2c75c; --parch:#f8efdc; --parch-2:#e8d9b6; --parch-3:#d6c193;
+  --ink:#2a2118; --muted:#6d5c44; --teal:#16A08F; --teal-deep:#0c6b5f; --wax:#a5302a; --rope:#b0864f;
+  --ok:#2f7d4f; --ok-bg:#e1f1e2; --hmm-bg:#fbecd2; --clue-bg:#fff4d6; --on-dark:#f4ead6; --sea:#2b6f8f; --sea-2:#3d86a8;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Andika","Trebuchet MS",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 90% -5%,rgba(242,199,92,.2),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(22,160,143,.14),transparent 50%);
+  color:var(--on-dark);font-family:var(--body);font-size:1.15rem;line-height:1.4;min-height:100vh;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:max(12px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(90px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+svg text{font-family:var(--body);pointer-events:none;user-select:none;-webkit-user-select:none}
+
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:12px;border-bottom:2px dashed rgba(242,199,92,.35)}
+.top h1{color:var(--glow);font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.05}
+.status{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pips{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.pips li{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem;border:2px solid var(--parch-3);color:var(--parch-3)}
+.pips li.done{background:var(--teal);border-color:var(--teal);color:#fff}
+.pips li.now{background:var(--glow);border-color:var(--glow);color:var(--ink)}
+.toggle{display:inline-flex;align-items:center;gap:8px;background:var(--bg-deep);border:2px solid var(--parch-3);border-radius:999px;padding:6px 14px;min-height:46px;cursor:pointer;font-size:.95rem}
+.toggle .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--parch-3);display:grid;place-items:center}
+.toggle[aria-pressed="true"]{border-color:var(--teal)}
+.toggle[aria-pressed="true"] .box{background:var(--teal);border-color:var(--teal)}
+.toggle[aria-pressed="true"] .box::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+
+.panel{background:var(--parch);color:var(--ink);border-radius:14px;padding:14px 16px 16px;box-shadow:0 6px 0 var(--bg-deep)}
+.panel h2{color:var(--wax);font-size:clamp(1.3rem,4vw,1.7rem)}
+.bubble{display:flex;gap:10px;align-items:center;margin:10px 0 0;min-height:52px}
+.who{flex:none;width:52px;height:52px;border-radius:50%;background:var(--bg);display:grid;place-items:center;border:2px solid var(--rope)}
+.who svg{width:42px;height:42px}
+.bubble p{flex:1;margin:0;font-size:1.3rem;line-height:1.35;font-weight:700;background:#fff;border-radius:14px;padding:8px 14px;border:2px solid var(--parch-2)}
+.qbtn{flex:none;width:50px;height:50px;border-radius:50%;border:2px solid #E3BE5C;background:var(--clue-bg);font-weight:700;font-size:1.35rem;cursor:pointer;color:var(--ink)}
+.qbtn[disabled]{opacity:.3;cursor:default}
+.clue{margin:8px 0 0 62px;background:var(--clue-bg);border-radius:12px;padding:8px 12px;font-size:1.1rem}
+.clue[hidden]{display:none}
+.scene{position:relative;margin:12px auto 0;max-width:460px}
+.scene svg{display:block;width:100%;height:auto;touch-action:none}
+.fb{min-height:0;margin:10px auto 0;max-width:560px;text-align:center;font-weight:700;font-size:1.2rem;border-radius:12px;padding:0 12px}
+.fb.ok{background:var(--ok-bg);color:var(--ok);padding:8px 12px}
+.fb.hmm{background:var(--hmm-bg);color:#8a4b12;padding:8px 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.btn{min-height:56px;padding:8px 22px;border-radius:14px;border:3px solid var(--teal-deep);background:var(--teal);color:#fff;font-weight:700;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 0 var(--teal-deep)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--teal-deep)}
+.btn.soft{background:#fff;color:var(--teal-deep)}
+.btn.small{min-height:44px;font-size:1rem;padding:6px 14px}
+.btn[disabled]{opacity:.35;cursor:default}
+.tray{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px;min-height:72px}
+.tile{width:70px;height:70px;border-radius:14px;border:3px solid var(--teal-deep);background:#fff;color:var(--ink);font-weight:700;font-size:1.9rem;cursor:grab;touch-action:none;box-shadow:0 4px 0 var(--teal-deep);user-select:none;-webkit-user-select:none}
+.tile.sel{background:var(--glow);border-color:#b98c1d;box-shadow:0 4px 0 #b98c1d}
+.tile.two{font-size:1.5rem}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);opacity:.9}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.pick button{background:#fff;border:3px solid var(--parch-3);border-radius:14px;padding:10px;cursor:pointer;font-weight:700;font-size:1.15rem;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink)}
+.pick button svg{width:110px;height:80px}
+.pick button.chosen{border-color:var(--teal);background:#e6f6f3}
+.pad{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(3,64px);gap:8px;justify-content:center;margin-top:12px}
+.pad button{border-radius:12px;border:3px solid var(--teal-deep);background:#fff;font-weight:700;font-size:1.35rem;cursor:pointer;box-shadow:0 3px 0 var(--teal-deep);color:var(--ink)}
+.pad .mid{border:none;background:none;box-shadow:none;cursor:default}
+.pad .hide{visibility:hidden}
+.chip{display:inline-flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--wax);border-radius:14px;padding:6px 16px;font-weight:700;font-size:1.5rem;color:var(--wax)}
+.chip:empty{display:none}
+.chip .sq{display:inline-flex;gap:4px}
+.chip .sq i{width:16px;height:16px;border:2px solid var(--wax);border-radius:3px;display:block}
+.chip .sq i.on{background:var(--wax)}
+.center{text-align:center}
+.deck{position:relative;max-width:420px;margin:12px auto 0;padding:56px}
+.deck .arr{position:absolute;width:52px;height:52px;border-radius:50%;border:3px solid var(--teal-deep);background:#fff;font-size:1.5rem;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--teal-deep);color:var(--teal-deep)}
+.deck .a0{top:0;left:50%;transform:translateX(-50%)} .deck .a1{right:0;top:50%;transform:translateY(-50%)}
+.deck .a2{bottom:0;left:50%;transform:translateX(-50%)} .deck .a3{left:0;top:50%;transform:translateY(-50%)}
+.todo{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
+.todo button{width:100%;display:flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--parch-3);border-radius:14px;padding:10px 14px;cursor:pointer;text-align:left;font-weight:700;font-size:1.25rem;color:var(--ink)}
+.todo button svg.pic{width:90px;height:68px;flex:none}
+.todo small{display:block;font-weight:400;font-size:1rem;color:var(--muted)}
+.todo .box2{margin-left:auto;flex:none;width:40px;height:40px;border-radius:10px;border:3px solid var(--parch-3);display:grid;place-items:center}
+.todo button[aria-pressed="true"]{border-color:var(--teal);background:#e6f6f3}
+.todo button[aria-pressed="true"] .box2{background:var(--teal);border-color:var(--teal)}
+.todo button[aria-pressed="true"] .box2::after{content:"";width:16px;height:9px;border:solid #fff;border-width:0 0 4px 4px;transform:rotate(-45deg) translate(2px,-2px)}
+.ideas{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:1rem}
+.ideas svg{width:64px;height:64px;background:#fff;border-radius:12px;border:2px solid var(--parch-2)}
+.note{font-size:.95rem;color:var(--muted);text-align:center;margin-top:10px}
+.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.spin{transition:transform .6s ease}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}.spin{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Captain Hale's Compass Rose</h1>
+    <div class="status">
+      <ol class="pips" id="pips" aria-label="Progress"></ol>
+      <button class="toggle" id="easy" aria-pressed="false"><span class="box"></span>Calm seas (easier)</button>
+    </div>
+  </header>
+  <main id="stage"></main>
+</div>
+<script>
+(function(){
+'use strict';
+var GAME='compass-rose';
+var KEY=GR.key('compass-rose-v1');
+var DIRS=['N','NE','E','SE','S','SW','W','NW'];
+var NAMES={N:'north',NE:'north-east',E:'east',SE:'south-east',S:'south',SW:'south-west',W:'west',NW:'north-west'};
+var PARTS=['The four main points','In-between points','The wobbly needle','Sail for treasure','Quick check'];
+var S=load(), started=false;
+function load(){var d={part:0,easy:false,ticks:[],done:[]};try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)for(var k in d)if(k in s)d[k]=s[k];}catch(e){}return d;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function ang(d){return DIRS.indexOf(d)*45;}
+function pos(a,r,c){if(c==null)c=170;var t=a*Math.PI/180;return [c+r*Math.sin(t),c-r*Math.cos(t)];}
+function mod(a){return ((a%360)+360)%360;}
+function dirAt(h){h=mod(h);if(h%45===0)return DIRS[h/45];var i=Math.floor(h/45);return 'between '+DIRS[i]+' and '+DIRS[(i+1)%8];}
+var stage=$('#stage');
+
+/* ---------- pictures ---------- */
+var HALE='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="28" r="13" fill="#f1c9a0"/><path d="M8 20 Q24 4 40 20 Z" fill="#1f2a4d"/><rect x="7" y="19" width="34" height="4" rx="2" fill="#1f2a4d"/><circle cx="24" cy="13" r="2.5" fill="#f2c75c"/><circle cx="19.5" cy="28" r="1.8" fill="#2a2118"/><circle cx="28.5" cy="28" r="1.8" fill="#2a2118"/><path d="M18 34 Q24 39 30 34" stroke="#7a3b22" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 35 Q24 46 34 35 Q32 44 24 44 Q16 44 14 35Z" fill="#8a5a2b"/></svg>';
+function needle(cx,cy,len,rot,cls){
+  cx=cx||170;cy=cy||170;len=len||62;
+  return '<g class="'+(cls||'')+'" id="needle" style="transform:rotate('+(rot||0)+'deg);transform-origin:'+cx+'px '+cy+'px">'+
+    '<polygon points="'+cx+','+(cy-len)+' '+(cx+9)+','+cy+' '+(cx-9)+','+cy+'" fill="#c0392b" stroke="#7a1f16" stroke-width="1.5"/>'+
+    '<polygon points="'+cx+','+(cy+len)+' '+(cx+9)+','+cy+' '+(cx-9)+','+cy+'" fill="#f4f1ea" stroke="#8a7a60" stroke-width="1.5"/>'+
+    '<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="#b0864f" stroke="#5c4223" stroke-width="2"/></g>';
+}
+/* The compass card. o.placed: letters shown; o.slots: empty spaces she fills; o.ghost: faint letters; o.glow: letters lit */
+function roseSVG(o){
+  o=o||{};var placed=o.placed||[],slots=o.slots||[],ghost=o.ghost||[],glow=o.glow||[];
+  var s='<svg viewBox="0 0 340 340" id="rose" role="img" aria-label="Compass card">';
+  s+='<circle cx="170" cy="170" r="164" fill="#c9a86a" stroke="#7a5a2c" stroke-width="5"/>';
+  s+='<circle cx="170" cy="170" r="146" fill="#f8efdc" stroke="#b0864f" stroke-width="2"/>';
+  for(var i=0;i<32;i++){var a=i*11.25,L=i%8===0?16:i%4===0?12:i%2===0?8:5;var p1=pos(a,146),p2=pos(a,146-L);
+    s+='<line x1="'+p1[0]+'" y1="'+p1[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'" stroke="#8a7a60" stroke-width="'+(i%8===0?3:1.5)+'"/>';}
+  /* faint star */
+  var st=[];for(var k=0;k<16;k++){var pp=pos(k*22.5,k%2===0?(k%4===0?78:58):22);st.push(pp[0].toFixed(1)+','+pp[1].toFixed(1));}
+  s+='<polygon points="'+st.join(' ')+'" fill="#efe2c4" stroke="#d6c193" stroke-width="1.5"/>';
+  if(o.sector!=null){s+=sector(o.sector);}
+  DIRS.forEach(function(d){
+    var card=d.length===1,r=card?108:104,p=pos(ang(d),r),fs=card?36:24;
+    var isN=d==='N';
+    if(placed.indexOf(d)>=0){
+      if(glow.indexOf(d)>=0)s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(card?28:24)+'" fill="#f2c75c" opacity=".55"/>';
+      s+='<text x="'+p[0]+'" y="'+(p[1]+fs*0.35)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="'+(isN?'#a5302a':'#2a2118')+'">'+d+'</text>';
+    } else if(slots.indexOf(d)>=0){
+      s+='<g data-slot="'+d+'" style="cursor:pointer"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="38" fill="transparent"/><circle class="slotc" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(card?27:24)+'" fill="#fff" fill-opacity=".8" stroke="#16A08F" stroke-width="3" stroke-dasharray="6 5"/></g>';
+      if(ghost.indexOf(d)>=0)s+='<text x="'+p[0]+'" y="'+(p[1]+fs*0.35)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#2a2118" opacity=".22">'+d+'</text>';
+    }
+  });
+  if(o.arm!=null)s+=armSVG(o.arm);
+  if(o.needle!==false)s+=needle(170,170,62,0,o.needleCls);
+  s+='</svg>';return s;
+}
+function sector(a){
+  if(a<=0)return '';
+  if(a>=359.9)return '<circle cx="170" cy="170" r="126" fill="#f2c75c" opacity=".35"/>';
+  var p=pos(a,126),large=a>180?1:0;
+  return '<path d="M170 170 L170 44 A126 126 0 '+large+' 1 '+p[0].toFixed(1)+' '+p[1].toFixed(1)+' Z" fill="#f2c75c" opacity=".38"/>';
+}
+function armSVG(a){
+  var p=pos(a,128);
+  return '<g id="arm"><line x1="170" y1="170" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#b98c1d" stroke-width="7" stroke-linecap="round"/>'+
+    '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="18" fill="#f2c75c" stroke="#7a5a12" stroke-width="3"/>'+
+    '<text x="170" y="236" text-anchor="middle" font-size="30" font-weight="700" fill="#7a5a12">'+Math.round(a)+'°</text></g>';
+}
+function shipSVG(cx,cy,sc,rot){
+  return '<g style="transform:translate('+cx+'px,'+cy+'px) rotate('+(rot||0)+'deg) scale('+(sc||1)+')" class="spin">'+
+    '<path d="M0 -34 C14 -18 16 6 13 30 L-13 30 C-16 6 -14 -18 0 -34Z" fill="#8a5a2b" stroke="#4a2f15" stroke-width="2.5"/>'+
+    '<path d="M0 -26 C9 -14 10 4 8 24 L-8 24 C-10 4 -9 -14 0 -26Z" fill="#c8995c"/>'+
+    '<rect x="-15" y="-6" width="30" height="5" rx="2" fill="#4a2f15"/><circle cx="0" cy="-4" r="4" fill="#4a2f15"/></g>';
+}
+function stormPic(){
+  return '<svg viewBox="0 0 400 230" role="img" aria-label="A ship in a storm with compass letters flying off">'+
+  '<rect width="400" height="230" rx="14" fill="#1b3550"/>'+
+  '<path d="M0 60 Q60 20 120 50 T240 40 T400 50 V0 H0Z" fill="#0e2033"/>'+
+  '<path d="M250 20 l-14 30 h14 l-10 26" stroke="#f2c75c" stroke-width="4" fill="none"/>'+
+  '<path d="M0 170 Q50 130 100 165 T200 160 T300 150 T400 165 V230 H0Z" fill="#2b6f8f"/>'+
+  '<path d="M0 195 Q60 170 120 195 T240 190 T400 195 V230 H0Z" fill="#3d86a8"/>'+
+  '<g transform="translate(150 150) rotate(-12)"><path d="M-70 0 H70 L50 30 H-50Z" fill="#8a5a2b" stroke="#4a2f15" stroke-width="3"/><rect x="-4" y="-90" width="8" height="90" fill="#4a2f15"/><path d="M4 -86 L60 -40 L4 -30Z" fill="#f4ead6"/><path d="M-4 -80 L-50 -36 L-4 -30Z" fill="#e8d9b6"/>'+
+  '<circle cx="-30" cy="-6" r="13" fill="#f8efdc" stroke="#7a5a2c" stroke-width="3"/><line x1="-30" y1="-16" x2="-30" y2="4" stroke="#c0392b" stroke-width="3"/></g>'+
+  '<g font-family="Andika,sans-serif" font-weight="700" fill="#f2c75c"><text x="250" y="110" font-size="40" transform="rotate(18 250 110)">E</text><text x="300" y="70" font-size="34" transform="rotate(-20 300 70)">S</text><text x="330" y="130" font-size="38" transform="rotate(30 330 130)">W</text><text x="215" y="70" font-size="30" transform="rotate(-8 215 70)">N</text></g>'+
+  '<path d="M200 120 q20 -10 30 -2 M262 86 q16 -14 30 -10 M300 105 q14 0 22 10" stroke="#f4ead6" stroke-width="2" fill="none" stroke-dasharray="3 5"/></svg>';
+}
+
+/* ---------- frame ---------- */
+function pips(){
+  var ol=$('#pips');ol.innerHTML='';
+  PARTS.forEach(function(p,i){var li=document.createElement('li');li.textContent=i+1;li.title=p;
+    if(S.done.indexOf(i+1)>=0)li.className='done';else if(S.part===i+1)li.className='now';ol.appendChild(li);});
+}
+var easyBtn=$('#easy');
+function easyUI(){easyBtn.setAttribute('aria-pressed',S.easy?'true':'false');}
+easyBtn.addEventListener('click',function(){S.easy=!S.easy;save();easyUI();render();});
+
+var help={levels:[],i:0,onHint:null};
+function frame(title){
+  stage.innerHTML='<section class="panel"><h2></h2>'+
+   '<div class="bubble"><div class="who">'+HALE+'</div><p id="say"></p><button class="qbtn" id="qb" aria-label="Help">?</button></div>'+
+   '<div class="clue" id="clue" hidden></div><div class="scene" id="scene"></div><div class="tray" id="tray"></div>'+
+   '<div class="fb" id="fb" aria-live="polite"></div><div class="row" id="ctrl"></div></section>';
+  $('h2',stage).textContent=title;
+  $('#qb').addEventListener('click',function(){
+    if(!help.levels.length)return;
+    var lv=help.levels[Math.min(help.i,help.levels.length-1)];
+    if(help.onHint)help.onHint();
+    var c=$('#clue');c.hidden=false;
+    if(typeof lv==='function'){c.textContent=lv()||'';}else c.textContent=lv;
+    help.i++; if(help.i>=help.levels.length)$('#qb').disabled=true;
+  });
+  setHelp([]);
+}
+function say(t){$('#say').textContent=t;}
+function fb(t,k){var f=$('#fb');f.textContent=t||'';f.className='fb'+(t?' '+(k||'ok'):'');}
+function setHelp(levels,onHint){help={levels:levels||[],i:0,onHint:onHint||null};var c=$('#clue');if(c){c.hidden=true;c.textContent='';}var q=$('#qb');if(q)q.disabled=!levels||!levels.length;}
+function ctrl(html){$('#ctrl').innerHTML=html||'';}
+function nextBtn(label,fn){ctrl('<button class="btn" id="nx">'+(label||'Next ⟶')+'</button>');$('#nx').addEventListener('click',fn);}
+function beginPart(n){
+  if(!started){GR.start(GAME);started=true;}
+  GR.part(PARTS[n-1]);
+}
+function finishPart(n){
+  GR.partDone(PARTS[n-1]);
+  if(S.done.indexOf(n)<0)S.done.push(n);
+  S.part=n+1;save();render();window.scrollTo(0,0);
+}
+
+/* ---------- drag or tap a tile onto a slot ---------- */
+function makeTile(d,onDrop,onTap){
+  var b=document.createElement('button');b.className='tile'+(d.length>1?' two':'');b.textContent=d;b.dataset.d=d;b.type='button';
+  var id=null,sx=0,sy=0,g=null;
+  b.addEventListener('pointerdown',function(e){id=e.pointerId;sx=e.clientX;sy=e.clientY;try{b.setPointerCapture(id);}catch(_){}});
+  b.addEventListener('pointermove',function(e){if(e.pointerId!==id)return;
+    if(!g&&Math.hypot(e.clientX-sx,e.clientY-sy)>10){g=b.cloneNode(true);g.classList.add('ghost','sel');document.body.appendChild(g);}
+    if(g){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';}});
+  b.addEventListener('pointerup',function(e){if(e.pointerId!==id)return;id=null;
+    if(g){g.remove();g=null;var t=document.elementFromPoint(e.clientX,e.clientY);var sl=t&&t.closest&&t.closest('[data-slot]');onDrop(b,sl?sl.getAttribute('data-slot'):null);}
+    else onTap(b);});
+  b.addEventListener('pointercancel',function(){if(g){g.remove();g=null;}id=null;});
+  return b;
+}
+/* A placing round: tiles go into their own slots on the rose. */
+function placeRound(o){
+  /* o: {letters, base(placed list), ghosts(bool), concept, wrong(d)->msg, onDone} */
+  var placed=o.base.slice(),left=o.letters.slice(),sel=null,asks={};
+  function ask(d){if(!asks[d])asks[d]=GR.ask({item:'Place '+d+' on the compass card',concept:o.concept,area:'HSS'});return asks[d];}
+  function draw(extraGhost){
+    $('#scene').innerHTML=roseSVG({placed:placed,slots:left,ghost:o.ghosts?left:(extraGhost?[extraGhost]:[])});
+    $$('#rose [data-slot]').forEach(function(g){g.addEventListener('click',function(){if(sel)tryPlace(sel,g.getAttribute('data-slot'));});});
+  }
+  function tray(){
+    var t=$('#tray');t.innerHTML='';
+    shuffleOnce.forEach(function(d){if(left.indexOf(d)<0)return;
+      t.appendChild(makeTile(d,function(b,slot){if(slot)tryPlace(d,slot);},function(b){sel=d;$$('.tile').forEach(function(x){x.classList.toggle('sel',x.dataset.d===d);});}));});
+    $$('.tile').forEach(function(x){x.classList.toggle('sel',x.dataset.d===sel);});
+  }
+  function tryPlace(d,slot){
+    var q=ask(d);
+    if(slot===d){q.done();placed.push(d);left.splice(left.indexOf(d),1);sel=null;fb('');
+      draw();tray();setHelp(o.help,markHint);
+      if(!left.length)o.onDone(placed);}
+    else{q.miss(slot);fb(o.wrong(d),'hmm');}
+  }
+  function target(){return sel||left[0];}
+  function markHint(){var d=target();if(d)ask(d).hint();}
+  var shuffleOnce=shuffle(o.letters);
+  o.help=o.help.map(function(lv){return lv==='GHOST'?function(){var d=target();draw(d);return d+' goes in the faint space.';}:lv;});
+  setHelp(o.help,markHint);draw();tray();
+}
+
+/* ---------- intro ---------- */
+function intro(){
+  stage.innerHTML='<section class="panel center"><div id="pic"></div>'+
+   '<div class="bubble"><div class="who">'+HALE+'</div><p>A big wave shook the letters off my compass! Can you fix it and find the treasure?</p></div>'+
+   '<div class="row" id="ctrl"></div><p class="note">A made-up story about a real compass. You can stop any time: your place is saved.</p></section>';
+  $('#pic').innerHTML=stormPic();
+  var resume=S.part>0&&S.part<6;
+  if(resume){ctrl('<button class="btn" id="go">Carry on ⟶</button><button class="btn soft small" id="again">Start again</button>');
+    $('#again').addEventListener('click',function(){welcome=false;S.part=1;S.done=[];S.ticks=[];save();render();});}
+  else ctrl('<button class="btn" id="go">Fix the compass ⟶</button>');
+  $('#go').addEventListener('click',function(){welcome=false;if(!resume){S.part=1;}save();render();});
+}
+
+/* ---------- part 1: the four cardinal points ---------- */
+function part1(){
+  beginPart(1);frame('1. The four main points');
+  say('Tap the needle.');
+  $('#scene').innerHTML=roseSVG({needleCls:'pulse'});
+  var nd=$('#needle');nd.style.cursor='pointer';
+  nd.addEventListener('click',function(){
+    nd.classList.remove('pulse');
+    fb('The needle is a magnet. It always points north.');
+    say('N goes where the red tip points. Put it there.');
+    var q=GR.ask({item:'Put N where the needle points',concept:'The compass needle points north',area:'SC'});
+    var placed=[];
+    function drawN(){$('#scene').innerHTML=roseSVG({placed:placed,slots:placed.length?[]:['N','S']});
+      $$('#rose [data-slot]').forEach(function(g){g.addEventListener('click',function(){if(sel)put(g.getAttribute('data-slot'));});});}
+    var sel=false;
+    function put(slot){if(slot==='N'){q.done();placed=['N'];drawN();$('#tray').innerHTML='';fb('North!');setTimeout(mnemonic,700);}
+      else{q.miss(slot);fb('That end is white. N goes by the red tip.','hmm');}}
+    drawN();
+    var t=$('#tray');t.innerHTML='';
+    t.appendChild(makeTile('N',function(b,slot){if(slot)put(slot);},function(b){sel=true;b.classList.add('sel');}));
+    setHelp(['Look for the red tip of the needle.','The red tip points up. N goes at the top.'],function(){q.hint();});
+  },{once:true});
+}
+function mnemonic(){
+  say('Go round like a clock: N, E, S, W.');fb('');setHelp([]);
+  var order=['N','E','S','W'],words=['Never','Eat','Soggy','Weet-Bix'],k=0;
+  $('#scene').innerHTML=roseSVG({placed:['N'],glow:['N']});
+  $('#tray').innerHTML='<div class="chip" id="mn" style="font-size:1.3rem"></div>';
+  function step(){
+    var shown=order.slice(0,k+1);
+    $('#scene').innerHTML=roseSVG({placed:shown,glow:[order[k]]});
+    $('#mn').innerHTML=words.slice(0,k+1).map(function(w,i){return '<span><b style="font-size:1.6rem">'+w[0]+'</b>'+w.slice(1)+'</span>';}).join(' ');
+    k++;
+    if(k<4)nextBtn('Next letter ⟶',step);
+    else nextBtn('Now you try ⟶',placeCardinals);
+  }
+  nextBtn('Show me ⟶',step);
+}
+function placeCardinals(){
+  say('Put the letters back on the card.');ctrl('');$('#tray').innerHTML='';
+  placeRound({letters:['E','S','W'],base:['N'],ghosts:S.easy,concept:'Compass directions',
+    wrong:function(d){return {E:'E comes next after N, going round like a clock.',S:'S is opposite N.',W:'W is opposite E.'}[d];},
+    help:['Go round like a clock from N.','Never Eat Soggy Weet-Bix: N, E, S, W.','GHOST'],
+    onDone:function(p){
+      $('#scene').innerHTML=roseSVG({placed:p,glow:['N','E','S','W']});
+      say('These 4 are the cardinal points.');fb('Cardinal means main. N, E, S, W are the main points.');setHelp([]);
+      nextBtn('Next ⟶',function(){finishPart(1);});
+    }});
+}
+
+/* ---------- part 2: in-between points and degrees ---------- */
+function part2(){
+  beginPart(2);frame('2. In-between points');
+  var base=['N','E','S','W'];
+  say('Tap the space halfway between N and E.');
+  $('#scene').innerHTML=roseSVG({placed:base,slots:['NE','SE','SW','NW']});
+  var ne=$('#rose [data-slot="NE"] .slotc');ne.classList.add('pulse');
+  var q=GR.ask({item:'Find the point halfway between N and E',concept:'Points between the cardinal points',area:'HSS'});
+  setHelp(['Find N. Find E. Look between them.','It is the space on the top right.'],function(){q.hint();});
+  $$('#rose [data-slot]').forEach(function(g){g.addEventListener('click',function(){
+    var d=g.getAttribute('data-slot');
+    if(d!=='NE'){q.miss(d);fb('That space is not between N and E.','hmm');return;}
+    q.done();
+    $('#scene').innerHTML=roseSVG({placed:base.concat(['NE']),slots:['SE','SW','NW'],glow:['NE']});
+    fb('Between North and East is North-East: NE.');say('NE is made of N + E.');setHelp([]);
+    nextBtn('Next ⟶',function(){ctrl('');fb('');say('Fill in the other in-between points.');
+      placeRound({letters:['SE','SW','NW'],base:base.concat(['NE']),ghosts:S.easy,concept:'Points between the cardinal points',
+        wrong:function(d){return d+' sits between '+d[0]+' and '+d[1]+'.';},
+        help:['Read the two letters in the name.','SE sits between S and E. SW between S and W. NW between N and W.','GHOST'],
+        onDone:function(p){
+          say('8 points. Well steered!');fb('N, NE, E, SE, S, SW, W, NW.');setHelp([]);
+          $('#scene').innerHTML=roseSVG({placed:p,glow:['NE','SE','SW','NW']});
+          nextBtn('Next ⟶',degrees);
+        }});
+    });
+  });});
+}
+function degrees(){
+  ctrl('');fb('');$('#tray').innerHTML='';
+  say('Drag the gold arm round from N to E.');
+  var a=0,dragging=false,doneQ=false;
+  var q=GR.ask({item:'Drag the arm from N to E and read the degrees',concept:'Each quarter of the compass is 90 degrees',area:'MA'});
+  setHelp(['E is a quarter of the way round.','Drag the gold ball right, until the arm points at E.'],function(){q.hint();});
+  function draw(){$('#scene').innerHTML=roseSVG({placed:DIRS,sector:a,arm:a,needle:false});}
+  draw();
+  var sc=$('#scene');
+  function angle(e){var svg=$('#rose');var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var p=pt.matrixTransform(svg.getScreenCTM().inverse());
+    return mod(Math.atan2(p.x-170,-(p.y-170))*180/Math.PI);}
+  sc.onpointerdown=function(e){if(doneQ)return;dragging=true;try{sc.setPointerCapture(e.pointerId);}catch(_){}move(e);};
+  sc.onpointermove=function(e){if(dragging)move(e);};
+  sc.onpointerup=function(){if(!dragging)return;dragging=false;check();};
+  function move(e){var v=angle(e);if(v>300)v=0;a=Math.round(v/5)*5;if(Math.abs(a-90)<=6)a=90;draw();}
+  function check(){
+    if(a===90){doneQ=true;q.done();sc.onpointerdown=sc.onpointermove=sc.onpointerup=null;
+      fb('N to E is 90 degrees. Each quarter is 90!');
+      if(S.easy){nextBtn('Next ⟶',function(){finishPart(2);});}
+      else nextBtn('Next ⟶',half);}
+    else if(a>20){q.miss(a+'°');fb(a<90?'Keep going: the arm isn’t at E yet.':'Too far! Come back to E.','hmm');}
+  }
+}
+function half(){
+  ctrl('');fb('');say('So how far is it from N to S?');
+  var q=GR.ask({item:'How many degrees from N to S?',concept:'Degrees on a compass',area:'MA'});
+  setHelp(['N to S is two quarters.','90 and 90 more.'],function(){q.hint();});
+  $('#scene').innerHTML=roseSVG({placed:DIRS,sector:180,needle:false,glow:['N','S']});
+  ctrl(['90°','180°','360°'].map(function(v){return '<button class="btn soft" data-v="'+v+'">'+v+'</button>';}).join(''));
+  $$('#ctrl [data-v]').forEach(function(b){b.addEventListener('click',function(){
+    var v=b.getAttribute('data-v');
+    if(v==='180°'){q.done();fb('Two quarters: 180 degrees. All the way round is 360.');nextBtn('Next ⟶',function(){finishPart(2);});}
+    else{q.miss(v);fb(v==='90°'?'90 only gets you to E. Keep going to S.':'360 is the whole way round, back to N.','hmm');}
+  });});
+}
+
+/* ---------- part 3: the wobbly needle ---------- */
+var H=0; /* the ship's heading, kept unwrapped so turns animate the short way */
+function seaSVG(showAll,glowD){
+  var s='<svg viewBox="0 0 340 340" id="sea" role="img" aria-label="Captain Hale’s ship from above, with the compass on deck">';
+  s+='<defs><clipPath id="cl"><circle cx="170" cy="170" r="164"/></clipPath></defs>';
+  s+='<g clip-path="url(#cl)"><g id="world" class="spin" style="transform:rotate('+(-H)+'deg);transform-origin:170px 170px">';
+  s+='<rect x="-60" y="-60" width="460" height="460" fill="#2b6f8f"/>';
+  for(var i=0;i<14;i++){var x=(i*53)%340,y=(i*97)%340;s+='<path d="M'+x+' '+y+' q10 -8 20 0 t20 0" stroke="#5aa3c4" stroke-width="3" fill="none" opacity=".7"/>';}
+  /* lighthouse island to the north */
+  s+='<g><ellipse cx="170" cy="22" rx="34" ry="14" fill="#d9c48f"/><rect x="164" y="0" width="12" height="20" fill="#f4ead6" stroke="#a5302a" stroke-width="2"/></g>';
+  DIRS.forEach(function(d){var p=pos(ang(d),136);var show=showAll||d===glowD;
+    if(!show)return;
+    var gl=d===glowD;
+    s+='<g style="transform:rotate('+H+'deg);transform-origin:'+p[0]+'px '+p[1]+'px" class="spin rl">'+
+      (gl?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="22" fill="#f2c75c"/>':'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="19" fill="#0e3b52" opacity=".75"/>')+
+      '<text x="'+p[0]+'" y="'+(p[1]+(d.length>1?7:9))+'" text-anchor="middle" font-size="'+(d.length>1?18:24)+'" font-weight="700" fill="'+(gl?'#2a2118':'#f4ead6')+'">'+d+'</text></g>';});
+  s+='</g></g>';
+  s+='<circle cx="170" cy="170" r="164" fill="none" stroke="#7a5a2c" stroke-width="6"/>';
+  /* the ship, fixed with its front (bow) at the top */
+  s+='<g transform="translate(170 178) scale(2.7)"><path d="M0 -34 C14 -18 16 6 13 30 L-13 30 C-16 6 -14 -18 0 -34Z" fill="#8a5a2b" stroke="#4a2f15" stroke-width="1.5"/><path d="M0 -27 C9 -14 10 4 8 24 L-8 24 C-10 4 -9 -14 0 -27Z" fill="#c8995c"/></g>';
+  s+='<path d="M170 62 l-12 18 h24z" fill="#f2c75c" stroke="#7a5a12" stroke-width="2"/>';
+  /* compass on deck */
+  s+='<circle cx="170" cy="190" r="44" fill="#f8efdc" stroke="#4a2f15" stroke-width="4"/>';
+  s+='<line x1="170" y1="146" x2="170" y2="156" stroke="#4a2f15" stroke-width="3"/>';
+  s+=needle(170,190,34,-H,'spin');
+  s+='</svg>';return s;
+}
+function setHeading(nh,anim){
+  H=nh;var w=$('#world'),n=$('#needle');
+  if(!w)return;
+  [w,n].concat($$('#sea .rl')).forEach(function(el){el.classList.toggle('spin',anim!==false);});
+  w.style.transform='rotate('+(-H)+'deg)';n.style.transform='rotate('+(-H)+'deg)';
+  $$('#sea .rl').forEach(function(el){var o=el.style.transformOrigin;el.style.transform='rotate('+H+'deg)';el.style.transformOrigin=o;});
+}
+function part3(){
+  beginPart(3);frame('3. The wobbly needle');H=0;
+  $('#scene').innerHTML=seaSVG(true);
+  say('We face N. I turn RIGHT. Which way will the needle swing?');
+  var q=GR.ask({item:'Predict: turn right, which way does the needle swing?',concept:'The needle swings the other way when you turn',area:'SC'});
+  var cw='<svg viewBox="0 0 110 80"><circle cx="55" cy="42" r="30" fill="#f8efdc" stroke="#4a2f15" stroke-width="3"/><path d="M40 16 A30 30 0 0 1 82 30" stroke="#16A08F" stroke-width="6" fill="none"/><path d="M84 18 l2 18 l-16 -6z" fill="#16A08F"/><line x1="55" y1="42" x2="55" y2="18" stroke="#c0392b" stroke-width="5"/></svg>';
+  var ccw='<svg viewBox="0 0 110 80"><circle cx="55" cy="42" r="30" fill="#f8efdc" stroke="#4a2f15" stroke-width="3"/><path d="M70 16 A30 30 0 0 0 28 30" stroke="#16A08F" stroke-width="6" fill="none"/><path d="M26 18 l-2 18 l16 -6z" fill="#16A08F"/><line x1="55" y1="42" x2="55" y2="18" stroke="#c0392b" stroke-width="5"/></svg>';
+  $('#tray').innerHTML='<div class="pick" style="width:100%;max-width:420px"><button data-p="same">'+cw+'Right, with the ship</button><button data-p="other">'+ccw+'Left, the other way</button></div>';
+  var guess=null;
+  $$('#tray [data-p]').forEach(function(b){b.addEventListener('click',function(){
+    if(guess)return;guess=b.getAttribute('data-p');b.classList.add('chosen');
+    if(guess!=='other')q.miss('swings with the ship');
+    say('Let’s see! Tap Turn right.');
+    ctrl('<button class="btn" id="tr">Turn right ⟳</button>');
+    $('#tr').addEventListener('click',function(){
+      setHeading(90);ctrl('');
+      setTimeout(function(){
+        q.done();
+        fb(guess==='other'?'You were right! The needle swung left.':'It swung LEFT, the other way!' ,guess==='other'?'ok':'hmm');
+        say('It’s not broken. The needle keeps pointing north, so it swings the other way.');
+        nextBtn('Next ⟶',steer);
+      },700);
+    });
+  });});
+}
+function steer(){
+  $('#tray').innerHTML='';fb('');
+  var targets=S.easy?['E','W']:['E','S','NW'],ti=0;
+  H=0;$('#scene').innerHTML=seaSVG(S.easy);
+  function round(){
+    var t=targets[ti];
+    var q=GR.ask({item:'Turn the ship to face '+t,concept:'Reading a compass to face a direction',area:'HSS'});
+    say('Steer the ship to face '+t+'.');
+    setHelp(S.easy?['Find '+t+' on the ring.','Turn until '+t+' is at the gold arrow.']:
+      ['The red tip always points to N. Where must N be if you face '+t+'?',
+       {E:'Facing E, N is on your left.',S:'Facing S, N is behind you.',NW:'Facing NW, N is a little to your right.'}[t],
+       function(){$('#scene').innerHTML=seaSVG(true,t);bindDrag();return 'Turn until the gold '+t+' is at the gold arrow.';}],
+      function(){q.hint();});
+    ctrl('<button class="btn soft" id="tl" aria-label="Turn left">⟲ Left</button><button class="btn" id="ck">Facing '+t+'!</button><button class="btn soft" id="tr" aria-label="Turn right">Right ⟳</button>');
+    $('#tl').onclick=function(){setHeading(H-15);};
+    $('#tr').onclick=function(){setHeading(H+15);};
+    $('#ck').onclick=function(){
+      var h=mod(H),want=ang(t);
+      if(h===want){q.done();fb('Facing '+t+'! The red tip still points north.');ti++;
+        if(ti<targets.length)nextBtn('Next ⟶',function(){fb('');round();});
+        else{say('You can steer by the needle.');nextBtn('Next ⟶',function(){finishPart(3);});}}
+      else{q.miss(dirAt(h));fb('The ship points '+dirAt(h)+'. Keep turning.','hmm');}
+    };
+  }
+  function bindDrag(){
+    var sc=$('#scene'),last=null;
+    function a(e){var svg=$('#sea');var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var p=pt.matrixTransform(svg.getScreenCTM().inverse());return Math.atan2(p.x-170,-(p.y-170))*180/Math.PI;}
+    var raw=0;
+    sc.onpointerdown=function(e){last=a(e);raw=H;try{sc.setPointerCapture(e.pointerId);}catch(_){}};
+    sc.onpointermove=function(e){if(last==null)return;var now=a(e),d=now-last;if(d>180)d-=360;if(d<-180)d+=360;last=now;raw-=d;setHeading(Math.round(raw/15)*15,false);};
+    sc.onpointerup=sc.onpointercancel=function(){last=null;};
+  }
+  bindDrag();round();
+}
+
+/* ---------- part 4: sail for treasure ---------- */
+var CELL=56,OX=10,OY=10;
+var DV={N:[0,-1],NE:[1,-1],E:[1,0],SE:[1,1],S:[0,1],SW:[-1,1],W:[-1,0],NW:[-1,-1]};
+var ROCKS=[[2,4],[3,4],[5,3],[3,0],[5,1],[1,1],[1,0]];
+var ROUTES={
+  whale:{label:'Whale way',hard:[['NE',2],['E',2]],easy:[['N',1],['E',4],['N',1]]},
+  light:{label:'Lighthouse way',hard:[['N',1],['NE',1],['E',3]],easy:[['N',2],['E',4]]}
+};
+function cxy(c,r){return [OX+c*CELL+CELL/2,OY+r*CELL+CELL/2];}
+function mapSVG(ship,trail,rot){
+  var s='<svg viewBox="0 0 356 300" id="map" role="img" aria-label="Sea map with the treasure island">';
+  s+='<rect x="0" y="0" width="356" height="300" rx="12" fill="#e8d9b6"/><rect x="10" y="10" width="336" height="280" fill="#cfe3e8"/>';
+  for(var c=0;c<=6;c++)s+='<line x1="'+(OX+c*CELL)+'" y1="10" x2="'+(OX+c*CELL)+'" y2="290" stroke="#9fc1cb" stroke-width="1.5"/>';
+  for(var r=0;r<=5;r++)s+='<line x1="10" y1="'+(OY+r*CELL)+'" x2="346" y2="'+(OY+r*CELL)+'" stroke="#9fc1cb" stroke-width="1.5"/>';
+  ROCKS.forEach(function(k){var p=cxy(k[0],k[1]);s+='<path d="M'+(p[0]-18)+' '+(p[1]+12)+' l8 -18 l7 8 l6 -12 l13 22z" fill="#7d7468" stroke="#4d463e" stroke-width="2"/>';});
+  /* whale and lighthouse */
+  var w=cxy(2,3);s+='<g transform="translate('+(w[0]+4)+' '+(w[1]+4)+')"><path d="M-20 0 Q-4 -16 14 -2 Q18 2 14 6 Q-4 14 -20 0Z" fill="#4e6d8c"/><path d="M14 0 l10 -8 l-2 10 l2 10z" fill="#4e6d8c"/><circle cx="-10" cy="-2" r="2" fill="#fff"/><path d="M-6 -12 q-2 -8 2 -10 M-6 -12 q4 -8 8 -6" stroke="#4e6d8c" stroke-width="2" fill="none"/></g>';
+  var l=cxy(0,1);s+='<g><ellipse cx="'+l[0]+'" cy="'+(l[1]+16)+'" rx="22" ry="8" fill="#d9c48f"/><rect x="'+(l[0]-6)+'" y="'+(l[1]-18)+'" width="12" height="32" fill="#fff" stroke="#a5302a" stroke-width="2"/><rect x="'+(l[0]-6)+'" y="'+(l[1]-6)+'" width="12" height="6" fill="#a5302a"/><path d="M'+(l[0]-10)+' '+(l[1]-18)+' h20 l-10 -9z" fill="#a5302a"/></g>';
+  /* treasure island */
+  var t=cxy(4,0);s+='<ellipse cx="'+t[0]+'" cy="'+(t[1]+4)+'" rx="30" ry="20" fill="#e6c97a" stroke="#b08a3a" stroke-width="2"/><path d="M'+(t[0]-9)+' '+(t[1]-5)+' l18 18 M'+(t[0]+9)+' '+(t[1]-5)+' l-18 18" stroke="#a5302a" stroke-width="5" stroke-linecap="round"/>';
+  /* small compass rose: north at the top of the map */
+  s+='<g transform="translate(316 262)"><circle r="22" fill="#f8efdc" stroke="#7a5a2c" stroke-width="2"/><path d="M0 -18 L5 0 L0 18 L-5 0Z" fill="#2a2118"/><path d="M0 -18 L5 0 L-5 0Z" fill="#c0392b"/><text y="-24" text-anchor="middle" font-size="14" font-weight="700" fill="#a5302a">N</text></g>';
+  if(trail&&trail.length>1)s+='<polyline points="'+trail.map(function(k){var p=cxy(k[0],k[1]);return p.join(',');}).join(' ')+'" fill="none" stroke="#a5302a" stroke-width="3" stroke-dasharray="6 6"/>';
+  var p=cxy(ship[0],ship[1]);
+  s+='<g id="mship">'+shipSVG(p[0],p[1],0.62,rot||0)+'</g>';
+  s+='</svg>';return s;
+}
+function part4(){
+  beginPart(4);frame('4. Sail for treasure');
+  var ship=[0,4],trail=[[0,4]],rot=0;
+  $('#scene').innerHTML=mapSVG(ship,trail,rot);
+  say('The X is the treasure. Which way will you sail?');
+  var mini=function(k){return k==='whale'?'<svg viewBox="0 0 110 80"><rect width="110" height="80" rx="10" fill="#cfe3e8"/><g transform="translate(55 42) scale(1.6)"><path d="M-20 0 Q-4 -16 14 -2 Q18 2 14 6 Q-4 14 -20 0Z" fill="#4e6d8c"/><path d="M14 0 l10 -8 l-2 10 l2 10z" fill="#4e6d8c"/><circle cx="-10" cy="-2" r="2" fill="#fff"/></g></svg>':
+    '<svg viewBox="0 0 110 80"><rect width="110" height="80" rx="10" fill="#cfe3e8"/><ellipse cx="55" cy="66" rx="30" ry="8" fill="#d9c48f"/><rect x="47" y="18" width="16" height="46" fill="#fff" stroke="#a5302a" stroke-width="2"/><rect x="47" y="34" width="16" height="8" fill="#a5302a"/><path d="M42 18 h26 l-13 -12z" fill="#a5302a"/></svg>';};
+  $('#tray').innerHTML='<div class="pick" style="width:100%;max-width:420px">'+['whale','light'].map(function(k){var R=ROUTES[k];return '<button data-r="'+k+'">'+mini(k)+R.label+'<span style="font-size:1rem;color:#a5302a">'+(S.easy?R.easy:R.hard).map(function(x){return x[1]+' '+x[0];}).join(' · ')+'</span></button>';}).join('')+'</div>';
+  $$('#tray [data-r]').forEach(function(b){b.addEventListener('click',function(){sail((S.easy?ROUTES[b.getAttribute('data-r')].easy:ROUTES[b.getAttribute('data-r')].hard).slice());});});
+
+  function pad(onDir){
+    var lay=['NW','N','NE','W','*','E','SW','S','SE'];
+    $('#tray').innerHTML='<div class="pad">'+lay.map(function(d){if(d==='*')return '<button class="mid" tabindex="-1" aria-hidden="true"><svg viewBox="-20 -36 40 72" width="34">'+'<path d="M0 -34 C14 -18 16 6 13 30 L-13 30 C-16 6 -14 -18 0 -34Z" fill="#8a5a2b"/></svg></button>';
+      var hide=S.easy&&d.length>1;return '<button data-d="'+d+'" class="'+(hide?'hide':'')+'">'+d+'</button>';}).join('')+'</div>';
+    $$('.pad [data-d]').forEach(function(b){b.addEventListener('click',function(){onDir(b.getAttribute('data-d'));});});
+  }
+  function sail(legs,after){
+    var li=0;
+    function leg(){
+      var L=legs[li],n=0,dir=L[0];
+      var q=GR.ask({item:'Sail '+L[1]+' '+dir,concept:'Following compass directions',area:'HSS'});
+      function chip(){ctrl('<div class="chip">Sail '+L[1]+' × '+dir+'<span class="sq">'+Array.from({length:L[1]},function(_,i){return '<i class="'+(i<n?'on':'')+'"></i>';}).join('')+'</span></div>');}
+      chip();say('Tap '+dir+' once for each square.');fb('');
+      setHelp(['N is the top of the map. Find '+dir+' on the buttons.',
+        dir.length>1?dir+' is between '+dir[0]+' and '+dir[1]+'.':{N:'N goes up the map.',S:'S goes down the map.',E:'E goes right.',W:'W goes left.'}[dir],
+        function(){$$('.pad [data-d]').forEach(function(b){b.style.background=b.getAttribute('data-d')===dir?'#f2c75c':'';});return 'Tap the gold button.';}],
+        function(){q.hint();});
+      pad(function(d){
+        if(d!==dir){q.miss(d);fb('That way is '+NAMES[d]+'. The note says '+dir+'.','hmm');return;}
+        fb('');n++;ship=[ship[0]+DV[d][0],ship[1]+DV[d][1]];trail.push(ship.slice());rot=ang(d);
+        $('#scene').innerHTML=mapSVG(ship,trail,rot);chip();
+        if(n===L[1]){q.done();li++;
+          if(li<legs.length)setTimeout(leg,450);
+          else setTimeout(after||shadow,500);}
+      });
+    }
+    leg();
+  }
+  function shadow(){
+    ctrl('');$('#tray').innerHTML='';setHelp([]);
+    var rot2=S.easy?0:[90,180,270][Math.floor(Math.random()*3)];
+    var north=rot2/90; /* which screen side north is on: 0 top, 1 right, 2 bottom, 3 left */
+    say('Splash! The compass fell in. It’s noon. Tap the way to N.');
+    fb('');
+    var q=GR.ask({item:'Noon shadow on deck: tap the way to north',concept:'Finding north from the Sun',area:'HSS'});
+    $('#scene').innerHTML='<div class="deck"><svg viewBox="-36 -36 332 332" id="deckv" role="img" aria-label="The deck from above at noon, with the mast’s short shadow">'+
+      '<g style="transform:rotate('+rot2+'deg);transform-origin:130px 130px">'+
+      '<rect x="20" y="20" width="220" height="220" rx="12" fill="#c8995c" stroke="#4a2f15" stroke-width="4"/>'+
+      [50,80,110,140,170,200].map(function(x){return '<line x1="'+x+'" y1="20" x2="'+x+'" y2="240" stroke="#a87a42" stroke-width="2"/>';}).join('')+
+      '<path d="M120 132 L140 132 L136 182 L124 182Z" fill="#2a2118" opacity=".55"/>'+
+      '<circle cx="130" cy="130" r="12" fill="#4a2f15"/>'+
+      '<g transform="translate(130 -4)"><circle r="16" fill="#f2c75c" stroke="#b98c1d" stroke-width="3"/>'+[0,45,90,135,180,225,270,315].map(function(a){var p=pos(a,24,0),p2=pos(a,30,0);return '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'" stroke="#b98c1d" stroke-width="3"/>';}).join('')+'</g>'+
+      '<g id="hintArrow" style="display:none"><path d="M130 112 V40" stroke="#16A08F" stroke-width="6" stroke-dasharray="8 6"/><path d="M118 52 L130 34 L142 52Z" fill="#16A08F"/></g>'+
+      '</g></svg>'+['↑','→','↓','←'].map(function(c,i){return '<button class="arr a'+i+'" data-s="'+i+'" aria-label="This way">'+c+'</button>';}).join('')+'</div>';
+    setHelp(['At noon here, shadows point south.','North is the other way: towards the Sun.',function(){$('#hintArrow').style.display='';return 'Follow the dotted arrow.';}],function(){q.hint();});
+    $$('.deck .arr').forEach(function(b){b.addEventListener('click',function(){
+      var sd=+b.getAttribute('data-s');
+      if(sd===north){q.done();fb('Yes! The shadow points south, so north is the other way.');
+        say('Now we know north again.');
+        nextBtn('Sail on ⟶',function(){$('#scene').innerHTML=mapSVG(ship,trail,rot);fb('');sail([['N',2]],treasure);});}
+      else{var opp=(north+2)%4;q.miss(['top','right','bottom','left'][sd]);
+        fb(sd===opp?'That’s the way the shadow points: south. North is the other way.':'Shadows point away from the Sun. Look at the shadow again.','hmm');}
+    });});
+  }
+  function treasure(){
+    ctrl('');$('#tray').innerHTML='';setHelp([]);
+    say('Treasure! Look what’s inside.');
+    var s='<svg viewBox="0 0 340 340" role="img" aria-label="An old 32-point compass rose"><circle cx="170" cy="170" r="160" fill="#c9a86a" stroke="#7a5a2c" stroke-width="5"/><circle cx="170" cy="170" r="146" fill="#f8efdc"/>';
+    for(var i=0;i<32;i++){var a=i*11.25,len=i%8===0?132:i%4===0?110:i%2===0?88:72,w=i%8===0?14:i%4===0?11:i%2===0?8:6;
+      var tip=pos(a,len),l=pos(a-90,w),r=pos(a+90,w);
+      s+='<polygon points="'+tip.join(',')+' '+l.join(',')+' '+r.join(',')+'" fill="'+(i%8===0?'#a5302a':i%4===0?'#2a2118':i%2===0?'#16A08F':'#b0864f')+'" opacity=".9"/>';}
+    s+='<circle cx="170" cy="170" r="10" fill="#f2c75c" stroke="#7a5a12" stroke-width="3"/></svg>';
+    $('#scene').innerHTML=s;
+    fb('An old sailor’s compass rose: 32 points! You know the 8 most important ones.');
+    nextBtn('Next ⟶',function(){finishPart(4);});
+  }
+}
+
+/* ---------- part 5: quick check (answers hidden) ---------- */
+function part5(){
+  beginPart(5);frame('5. Quick check');
+  var items=S.easy?['W','CARD']:['W','SE','CARD'],ii=0,shown=[];
+  function draw(){$('#scene').innerHTML=roseSVG({placed:shown,slots:DIRS.filter(function(d){return shown.indexOf(d)<0;})});}
+  function item(){
+    var it=items[ii];draw();fb('');
+    if(it!=='CARD'){
+      var q=GR.ask({item:'Recall: tap where '+it+' goes',concept:it.length>1?'Points between the cardinal points':'Compass directions',area:'HSS'});
+      say('No letters this time. Tap where '+it+' goes.');
+      setHelp([it.length>1?'Read the two letters: '+it[0]+' and '+it[1]+'.':'Never Eat Soggy Weet-Bix, round from the top.',
+        it==='W'?'W is on the left.':'SE is between the bottom and the right.'],function(){q.hint();});
+      bind(function(d){if(d===it){q.done();shown.push(d);draw();fb('Yes, '+it+'!');next();}
+        else{q.miss(d);fb('That one is '+d+'. Try again.','hmm');}});
+    } else {
+      var need=['N','E','S','W'].filter(function(d){return shown.indexOf(d)<0;});
+      var q2=GR.ask({item:'Recall: tap all 4 cardinal points',concept:'Cardinal points are the four main points',area:'HSS'});
+      say('Tap all '+need.length+' cardinal points'+(need.length<4?' left':'')+'.');
+      setHelp(['Cardinal means main.','The main points are N, E, S and W.'],function(){q2.hint();});
+      bind(function onCard(d){
+        if(need.indexOf(d)>=0){need.splice(need.indexOf(d),1);shown.push(d);draw();bind(onCard);
+          if(!need.length){q2.done();fb('N, E, S, W: the cardinal points!');next();}}
+        else{q2.miss(d);fb(d+' is an in-between point.','hmm');}});
+    }
+  }
+  function bind(fn){$$('#rose [data-slot]').forEach(function(g){g.addEventListener('click',function(){fn(g.getAttribute('data-slot'));});});}
+  function next(){ii++;setHelp([]);if(ii<items.length)nextBtn('Next ⟶',function(){ctrl('');item();});else nextBtn('Finish ⟶',function(){finishPart(5);});}
+  item();
+}
+
+/* ---------- the end ---------- */
+function ending(){
+  if(started){GR.finish();started=false;}
+  var paper='<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><rect x="22" y="6" width="76" height="80" rx="6" fill="#fff" stroke="#b0864f" stroke-width="3"/>'+
+    [28,48,68].map(function(y,i){return '<text x="32" y="'+(y+5)+'" font-size="16" font-weight="700" fill="#a5302a">'+(i+1)+'</text><line x1="46" y1="'+(y+4)+'" x2="88" y2="'+(y+4)+'" stroke="#8a7a60" stroke-width="2"/>';}).join('')+
+    '<path d="M100 20 l12 -12 l6 6 l-12 12z M100 20 l-4 10 l10 -4" fill="#f2c75c" stroke="#7a5a12" stroke-width="2"/></svg>';
+  var talk='<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><circle cx="34" cy="40" r="14" fill="#f1c9a0"/><path d="M18 36 Q34 16 50 36 Q50 26 34 22 Q18 26 18 36Z" fill="#6b4226"/><path d="M14 86 Q34 56 54 86Z" fill="#16A08F"/>'+
+    '<circle cx="86" cy="34" r="16" fill="#f1c9a0"/><path d="M68 34 Q86 8 104 34 Q106 50 100 56 Q98 30 86 26 Q72 30 72 56 Q66 50 68 34Z" fill="#b5713a"/><path d="M64 88 Q86 54 108 88Z" fill="#a5302a"/>'+
+    '<path d="M48 14 h22 a6 6 0 0 1 6 6 v8 a6 6 0 0 1 -6 6 h-12 l-6 6 v-6 h-4 a6 6 0 0 1 -6 -6 v-8 a6 6 0 0 1 6 -6z" fill="#fff" stroke="#16A08F" stroke-width="2"/><text x="59" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#16A08F">1 2 3</text></svg>';
+  stage.innerHTML='<section class="panel"><h2>The compass works again!</h2>'+
+    '<div class="bubble"><div class="who">'+HALE+'</div><p>Thank you, navigator! Two last jobs.</p></div>'+
+    '<ol class="todo">'+
+    '<li><button data-k="write" aria-pressed="false">'+paper+'<span>Write 3 things you learned.<small>On paper. A few words each is fine.</small></span><span class="box2"></span></button></li>'+
+    '<li><button data-k="tell" aria-pressed="false">'+talk+'<span>Tell them to Mum.</span><span class="box2"></span></button></li></ol>'+
+    '<div class="ideas"><span>Stuck? Think about:</span>'+
+      '<svg viewBox="0 0 64 64" aria-label="the letters"><circle cx="32" cy="32" r="24" fill="#f8efdc" stroke="#7a5a2c" stroke-width="3"/><text x="32" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#a5302a">N</text><text x="50" y="36" text-anchor="middle" font-size="11" font-weight="700">E</text><text x="32" y="53" text-anchor="middle" font-size="11" font-weight="700">S</text><text x="14" y="36" text-anchor="middle" font-size="11" font-weight="700">W</text></svg>'+
+      '<svg viewBox="0 0 64 64" aria-label="the needle"><circle cx="32" cy="32" r="24" fill="#f8efdc" stroke="#7a5a2c" stroke-width="3"/><polygon points="32,12 37,32 27,32" fill="#c0392b"/><polygon points="32,52 37,32 27,32" fill="#ddd"/><path d="M50 14 a26 26 0 0 0 -12 -6" stroke="#16A08F" stroke-width="3" fill="none"/></svg>'+
+      '<svg viewBox="0 0 64 64" aria-label="the treasure map"><rect x="8" y="10" width="48" height="44" rx="4" fill="#e8d9b6" stroke="#7a5a2c" stroke-width="2"/><path d="M18 44 L28 30 L44 30 L44 20" stroke="#a5302a" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/><path d="M40 16 l8 8 M48 16 l-8 8" stroke="#a5302a" stroke-width="3"/></svg>'+
+    '</div><div class="fb" id="fb"></div>'+
+    '<div class="row"><button class="btn soft small" id="again">Play again</button></div></section>';
+  function sync(){$$('.todo [data-k]').forEach(function(b){b.setAttribute('aria-pressed',S.ticks.indexOf(b.getAttribute('data-k'))>=0?'true':'false');});
+    if(S.ticks.length>=2)fb('All done. Well navigated!');else fb('');}
+  $$('.todo [data-k]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-k'),i=S.ticks.indexOf(k);if(i>=0)S.ticks.splice(i,1);else S.ticks.push(k);save();sync();});});
+  $('#again').addEventListener('click',function(){S.part=1;S.done=[];S.ticks=[];save();render();window.scrollTo(0,0);});
+  sync();
+}
+
+var welcome=S.part>0&&S.part<6;
+function render(){
+  pips();easyUI();
+  var p=S.part;
+  if(p===0||welcome)intro();else if(p===1)part1();else if(p===2)part2();else if(p===3)part3();else if(p===4)part4();else if(p===5)part5();else ending();
+}
+/* Opening again mid-game shows the welcome with "Carry on". */
+render();
+})();
+</script>
+<script src="../../home.js"></script>
+</body>
+</html>
